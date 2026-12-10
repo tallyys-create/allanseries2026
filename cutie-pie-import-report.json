@@ -1,0 +1,82 @@
+{
+  "cutie-pie": {
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/394/985105.jpg",
+    "scenes": [
+      {
+        "episode": 1,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/396/991867.jpg",
+        "path": "assets/series/cutie-pie/cenas/01.webp"
+      },
+      {
+        "episode": 2,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/397/994247.jpg",
+        "path": "assets/series/cutie-pie/cenas/02.webp"
+      },
+      {
+        "episode": 3,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/398/996555.jpg",
+        "path": "assets/series/cutie-pie/cenas/03.webp"
+      },
+      {
+        "episode": 4,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/399/998565.jpg",
+        "path": "assets/series/cutie-pie/cenas/04.webp"
+      },
+      {
+        "episode": 5,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001266.jpg",
+        "path": "assets/series/cutie-pie/cenas/05.webp"
+      },
+      {
+        "episode": 6,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/401/1003791.jpg",
+        "path": "assets/series/cutie-pie/cenas/06.webp"
+      },
+      {
+        "episode": 7,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/402/1006772.jpg",
+        "path": "assets/series/cutie-pie/cenas/07.webp"
+      },
+      {
+        "episode": 8,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/403/1009289.jpg",
+        "path": "assets/series/cutie-pie/cenas/08.webp"
+      },
+      {
+        "episode": 9,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/406/1015358.jpg",
+        "path": "assets/series/cutie-pie/cenas/09.webp"
+      },
+      {
+        "episode": 10,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/407/1018294.jpg",
+        "path": "assets/series/cutie-pie/cenas/10.webp"
+      }
+    ]
+  },
+  "cutie-pie-2-you": {
+    "poster": "https://m.media-amazon.com/images/M/MV5BYzRlNDE1YjAtMmNmZi00YjcwLTg1Y2EtOTQyYTg5NTc2MGJkXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
+    "scenes": [
+      {
+        "episode": 1,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/439/1099793.jpg",
+        "path": "assets/series/cutie-pie-2-you/cenas/01.webp"
+      },
+      {
+        "episode": 2,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/441/1103871.jpg",
+        "path": "assets/series/cutie-pie-2-you/cenas/02.webp"
+      },
+      {
+        "episode": 3,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/443/1107544.jpg",
+        "path": "assets/series/cutie-pie-2-you/cenas/03.webp"
+      },
+      {
+        "episode": 4,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/444/1110071.jpg",
+        "path": "assets/series/cutie-pie-2-you/cenas/04.webp"
+      }
+    ]
+  }
+}
