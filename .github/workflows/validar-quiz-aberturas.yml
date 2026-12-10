@@ -1,0 +1,111 @@
+name: Validar quiz de aberturas
+on:
+  push:
+    branches: [codex/teste-quiz-aberturas]
+    paths: [.github/workflows/validar-quiz-aberturas.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Testar mídia, pontuação e os dois tamanhos de tela
+        run: |
+          python3 -m http.server 8100 --bind 127.0.0.1 > /tmp/quiz-http.log 2>&1 &
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFile } from 'node:fs/promises';
+          import { chromium, devices } from 'playwright';
+
+          const origin = 'http://127.0.0.1:8100';
+          const manifest = JSON.parse(await readFile('assets/quizzes/aberturas-series/perguntas.json', 'utf8'));
+          assert.equal(manifest.length, 21);
+          const rounds = ['cassandra', 'fate-saga-winx', 'cutie-pie'].map(id => manifest.find(q => q.answerId === id));
+          const browser = await chromium.launch();
+          const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['clipboard-read','clipboard-write'] });
+          const page = await desktop.newPage();
+          const errors = [];
+          page.on('pageerror', e => errors.push(e.message));
+          await page.addInitScript(() => {
+            Math.random = () => .999;
+            Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+          });
+          await page.goto(origin);
+          await page.getByRole('link', { name: /Aberturas de Séries/ }).click();
+          await page.getByText('Edição de teste · 21 rodadas', { exact: true }).waitFor();
+          await page.route('**/perguntas.json', route => route.fulfill({ json: rounds }));
+          await page.reload();
+          await page.getByRole('button', { name: /Jogar/, exact: false }).click();
+          const search = page.getByRole('searchbox', { name: 'Buscar série' });
+          const listen = duration => page.locator(`button[data-seconds="${duration}"]`).click();
+          async function answer(label) {
+            await search.fill(label);
+            await page.getByRole('button', { name: label, exact: true }).click();
+            await page.getByRole('button', { name: /Confirmar resposta/ }).click();
+          }
+
+          assert.equal(await page.locator('button[data-seconds]').count(), 2);
+          await listen(5);
+          await page.getByText('Esta resposta vale 100 pontos.').waitFor();
+          await listen(10);
+          await page.getByText('Esta resposta vale 75 pontos.').waitFor();
+          await listen(5);
+          await page.getByText('Tocando 5 s…').waitFor();
+          await page.getByRole('button', { name: /Repetir trecho/ }).click();
+          await answer('Cassandra');
+          await page.getByText('+75 pts', { exact: true }).waitFor();
+          await page.waitForFunction(() => {
+            const player = document.querySelector('video');
+            return player.currentTime > .05 && !player.paused;
+          });
+          await page.getByRole('button', { name: /Próxima pergunta/ }).click();
+          assert.equal(await page.locator('button[data-seconds]').count(), 2);
+          await listen(5);
+          await page.getByText('Esta resposta vale 100 pontos.').waitFor();
+          await answer('Cassandra');
+          await page.getByText('Você errou!', { exact: true }).waitFor();
+          await page.getByText('+0 pts', { exact: true }).waitFor();
+          await page.getByRole('button', { name: /Próxima pergunta/ }).click();
+          assert.equal(await page.locator('button[data-seconds]').count(), 4);
+          await listen(30);
+          await page.getByText('Esta resposta vale 25 pontos.').waitFor();
+          await answer('Cutie Pie');
+          await page.getByRole('button', { name: /Ver pontuação/ }).click();
+          await page.getByText('2 de 3 aberturas acertadas').waitFor();
+          assert.equal(await page.locator('#total').innerText(), '100 pts');
+          await page.getByRole('button', { name: /Compartilhar pontuação/ }).click();
+          await page.getByText('Pontuação copiada para compartilhar.').waitFor();
+          assert.match(await page.evaluate(() => navigator.clipboard.readText()), /100 pontos.*2 de 3/);
+          await page.getByRole('button', { name: /Jogar de novo/ }).click();
+          await page.getByText('Pergunta 1 de 3').waitFor();
+          assert.deepEqual(errors, []);
+
+          const phone = await browser.newContext({ ...devices['iPhone 13'], defaultBrowserType: 'chromium' });
+          const mobile = await phone.newPage();
+          await mobile.goto(origin + '/quiz-aberturas.html');
+          await mobile.getByRole('button', { name: /Jogar/, exact: false }).click();
+          await mobile.getByText('Pergunta 1 de 21').waitFor();
+          assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+          const rail = mobile.locator('#posters');
+          assert.equal(await rail.evaluate(el => el.scrollWidth > el.clientWidth), true);
+          await mobile.getByRole('button', { name: /Ver próximas capas/ }).click();
+          await mobile.waitForFunction(() => document.querySelector('#posters').scrollLeft > 0);
+          await mobile.getByRole('searchbox', { name: 'Buscar série' }).fill('Cutie Pie');
+          assert.equal(await mobile.locator('#posters button').count(), 2);
+          const click = mobile.locator('button[data-seconds="5"]');
+          await click.tap();
+          await mobile.getByText('Esta resposta vale 100 pontos.').waitFor();
+          await mobile.getByRole('button', { name: 'Cutie Pie', exact: true }).tap();
+          await mobile.getByRole('button', { name: /Confirmar resposta/ }).tap();
+          await mobile.locator('#reveal-title').waitFor();
+          assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+          await browser.close();
+          console.log('Desktop e celular: áudio, vídeo, navegação, pontuação e compartilhamento verificados.');
+          JS
