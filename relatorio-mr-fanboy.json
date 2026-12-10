@@ -1,0 +1,45 @@
+{
+  "poster": "https://pic3.iqiyipic.com/image/20260827/e7/e6/a_101368218_m_600_en_440_608.webp",
+  "scenes": [
+    {
+      "episode": 1,
+      "path": "assets/series/mr-fanboy/cenas/01.webp",
+      "url": "https://static.tvmaze.com/uploads/images/original_untouched/639/1598509.jpg"
+    },
+    {
+      "episode": 2,
+      "path": "assets/series/mr-fanboy/cenas/02.webp",
+      "url": "https://static.tvmaze.com/uploads/images/original_untouched/640/1600425.jpg"
+    },
+    {
+      "episode": 3,
+      "path": "assets/series/mr-fanboy/cenas/03.webp",
+      "url": "https://static.tvmaze.com/uploads/images/original_untouched/641/1603052.jpg"
+    },
+    {
+      "episode": 4,
+      "path": "assets/series/mr-fanboy/cenas/04.webp",
+      "url": "https://static.tvmaze.com/uploads/images/original_untouched/645/1613905.jpg"
+    },
+    {
+      "episode": 5,
+      "path": "assets/series/mr-fanboy/cenas/05.webp",
+      "url": "https://static.tvmaze.com/uploads/images/original_untouched/645/1613948.jpg"
+    },
+    {
+      "episode": 6,
+      "path": "assets/series/mr-fanboy/cenas/06.webp",
+      "url": "https://static.tvmaze.com/uploads/images/original_untouched/645/1613959.jpg"
+    },
+    {
+      "episode": 7,
+      "path": "assets/series/mr-fanboy/cenas/07.webp",
+      "url": "https://static.tvmaze.com/uploads/images/original_untouched/645/1614277.jpg"
+    },
+    {
+      "episode": 8,
+      "path": "assets/series/mr-fanboy/cenas/08.webp",
+      "url": "https://static.tvmaze.com/uploads/images/original_untouched/646/1616805.jpg"
+    }
+  ]
+}
