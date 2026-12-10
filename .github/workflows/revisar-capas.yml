@@ -1,0 +1,128 @@
+name: Atualizar capas selecionadas
+on:
+  push:
+    branches: [codex/revisao-visual-tiers]
+    paths: [.github/workflows/revisar-capas.yml]
+permissions:
+  contents: write
+jobs:
+  capas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --disable-pip-version-check pillow requests
+      - name: Preparar e conferir as capas
+        run: |
+          python - <<'PY'
+          import io
+          import json
+          from pathlib import Path
+          
+          import requests
+          from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
+          
+          direct = [["series","kallys-mashup","https://image.tmdb.org/t/p/original/aoxVswqM5Tp1f8tEcSRPY2NjQ4A.jpg"],["series","rebelde-way-erreway","https://image.tmdb.org/t/p/original/3ROiiGuYqXkm1CKX1h3KtmSvI8z.jpg"],["series","once-upon-a-time","https://de.web.img3.acsta.net/medias/nmedia/18/84/42/26/20161082.jpg"],["series","khemjira-forever","https://pic9.iqiyipic.com/image/20261030/37/77/a_101656010_m_600_en_440_608.webp"],["filmes","zombies-2","https://lumiere-a.akamaihd.net/v1/images/p_zombies2_19238_7f505d83.jpeg?region=0%2C0%2C540%2C810"],["filmes","a-saga-crepusculo-o-eclipse","https://image.tmdb.org/t/p/original/vddG4Vzq2ja48UBg4mo7u4zvoBp.jpg"],["filmes","the-moment-charli-xcx","https://api-asset-production.s3.amazonaws.com/media/images/theatrical_poster_The_Moment_Payoff.jpg","https://s3.amazonaws.com/nightjarprod/content/uploads/sites/340/2026/01/14222208/A24_THEMOMENT_PHOTO-scaled.jpg"],["filmes","aminimigos-frenemies","https://m.media-amazon.com/images/M/MV5BYzI1ZjQxZmMtZDE4Ny00MWZlLTkyYzMtZjBkNTk2MTIyOWRlXkEyXkFqcGc%40._V1_.jpg"]]
+          framed = [["series","la-banda",["LA BANDA"],"2015","#fb674f",""],["series","malhacao-2002",["MALHAÇÃO"],"MÚLTIPLA ESCOLHA • 2002","#ffbe68",""],["series","malhacao-2018",["MALHAÇÃO"],"VIDAS BRASILEIRAS • 2018","#8ce3c9",""],["series","a-usurpadollra",["A USURPADOLLRA"],"2026","#f0c887",""],["series","corrida-das-blogueiras-8",["CORRIDA DAS","BLOGUEIRAS"],"ANO 8","#ffb6e2",""],["series","the-glee-project",["THE GLEE","PROJECT"],"2011","#fce06b","https://artworks.thetvdb.com/banners/seasons/221391-1.jpg"]]
+          root = Path("assets")
+          out = Path("revisao-visual")
+          session = requests.Session()
+          session.headers["User-Agent"] = "Mozilla/5.0 (compatible; AllanWoodTV artwork review)"
+          changed = []
+          rows = []
+          errors = []
+          
+          def open_image(file):
+              with Image.open(file) as original:
+                  return ImageOps.exif_transpose(original).convert("RGB")
+          
+          def download(url):
+              response = session.get(url, timeout=18)
+              response.raise_for_status()
+              return open_image(io.BytesIO(response.content))
+          
+          def textbox(draw, value, y, limit, color, heavy=True):
+              name = "DejaVuSans-Bold.ttf" if heavy else "DejaVuSans.ttf"
+              for size in range(limit, 17, -1):
+                  font = ImageFont.truetype(name, size)
+                  if draw.textlength(value, font=font) < 544:
+                      break
+              draw.text((300,y), value, font=font, fill=color, anchor="mt")
+              return size
+          
+          def frame(photo, title, subtitle, color):
+              # Preserve the known source image without cutting people out of wide key art.
+              background = ImageOps.fit(photo, (600,900)).filter(ImageFilter.GaussianBlur(34))
+              background = ImageEnhance.Brightness(background).enhance(.38)
+              fade = Image.new("RGBA", (600,900))
+              grad = ImageDraw.Draw(fade)
+              for y in range(900):
+                  opacity = int(max(0, (y - 400)/500) * 218)
+                  grad.line((0,y,600,y), fill=(11,13,14,opacity))
+              background = Image.alpha_composite(background.convert("RGBA"), fade)
+              picture = ImageOps.contain(photo, (558,485))
+              x = (600-picture.width)//2
+              y = 80+(485-picture.height)//2
+              draw = ImageDraw.Draw(background)
+              draw.rounded_rectangle((x-2,y-2,x+picture.width+1,y+picture.height+1), radius=9, outline=color, width=2)
+              background.paste(picture.convert("RGBA"), (x,y))
+              draw.rounded_rectangle((275,618,325,622), radius=2, fill=color)
+              top = 654
+              for line in title:
+                  top += textbox(draw,line,top,69,"#fff7ed") + 6
+              textbox(draw,subtitle,top+28,26,color)
+              return background.convert("RGB")
+          
+          def save_item(cat, slug, source, picture, old):
+              path = root/cat/slug/"poster.webp"
+              picture.thumbnail((780,1170))
+              picture.save(path, quality=88, method=6)
+              new = open_image(path)
+              assert new.width >= 320 and .52 <= new.width / new.height <= .80
+              rows.append((slug,old,new))
+              changed.append({"category":cat,"id":slug,"source":source,"width":new.width,"height":new.height})
+          
+          for cat,slug,*urls in direct:
+              old = open_image(root/cat/slug/"poster.webp")
+              for url in urls:
+                  try:
+                      picture = download(url)
+                      if picture.width < 320 or not .52 <= picture.width / picture.height <= .80:
+                          raise ValueError("proporção ou resolução inadequada")
+                      save_item(cat,slug,url,picture,old)
+                      break
+                  except (ValueError, OSError, requests.RequestException) as error:
+                      errors.append({"id":slug,"url":url,"error":str(error)})
+          
+          for cat,slug,labels,sub,color,url in framed:
+              original = open_image(root/cat/slug/"poster.webp")
+              try:
+                  photo = download(url) if url else original
+                  save_item(cat,slug,url or "imagem já cadastrada, adaptada para formato vertical",frame(photo,labels,sub,color),original)
+              except (ValueError, OSError, requests.RequestException) as error:
+                  errors.append({"id":slug,"url":url,"error":str(error)})
+          
+          for start in range(0,len(rows),8):
+              canvas = Image.new("RGB",(944,560),"#1c291f")
+              draw = ImageDraw.Draw(canvas)
+              for i,(slug,before,after) in enumerate(rows[start:start+8]):
+                  x=12+(i%4)*234
+                  y=12+(i//4)*275
+                  for j,photo in enumerate((before,after)):
+                      temp=ImageOps.contain(photo,(104,216))
+                      canvas.paste(temp,(x+j*111,y))
+                      draw.text((x+j*111,y+220),"Antes" if j==0 else "Depois",fill="#e9e1c8")
+                  draw.text((x,y+240),slug[:32],fill="white")
+              canvas.save(out/f"novas-capas-{start//8+1}.jpg",quality=85,optimize=True)
+          (out/"capas-alteradas.json").write_text(json.dumps({"changed":changed,"errors":errors},ensure_ascii=False,indent=2)+"\n")
+          print("Capas revisadas:",len(changed), "Tentativas sem imagem:",len(errors))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/series assets/filmes revisao-visual
+          git commit -m "Atualiza pôsteres selecionados de Séries e Filmes"
+          git push
