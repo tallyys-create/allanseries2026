@@ -49,6 +49,10 @@ h3 { font-size: clamp(1.15rem, 2.2vw, 1.55rem); }
 .score-key dt, .muted, #load-message { color: var(--muted); font-size: .9rem; }
 .score-key dd { color: var(--orange); margin: 0; font-weight: 800; white-space: nowrap; }
 .rules .primary { width: 100%; }
+.start-form { display: grid; gap: 8px; }
+.start-form label { font-weight: 700; }
+.start-form label span { color: var(--muted); font-size: .86rem; font-weight: 400; }
+.start-form input { width: 100%; margin-bottom: 4px; }
 #load-message { margin-bottom: 8px; }
 #load-message:empty, #share-status:empty { display: none; }
 .wave { display: flex; align-items: center; overflow: hidden; gap: clamp(5px, .9vw, 15px); height: clamp(38px, 9vw, 110px); margin-top: 22px; }
@@ -94,10 +98,16 @@ input, textarea { color: var(--ink); background: #111912; border: 1px solid var(
 video { display: block; width: 100%; max-height: 67dvh; aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--line); border-radius: 18px; background: #0b0f0b; }
 #video-status { margin-top: 7px; }
 .results { display: grid; place-items: center; text-align: center; }
-.result-copy { width: min(100%, 670px); }
+.result-copy { width: min(100%, 960px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: clamp(20px, 4vw, 50px); text-align: left; }
+.result-summary { min-width: 0; }
+.result-summary .result-player { margin-top: 9px; font-weight: 700; color: var(--green); overflow-wrap: anywhere; }
+.score-preview { margin: 0; }
+.score-preview img { display: block; width: 100%; height: auto; border-radius: 15px; border: 1px solid var(--line); }
+.download-score { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.download-score:hover { filter: brightness(1.13); }
 .total { color: var(--orange); font: 900 clamp(3.5rem, 11vw, 8rem)/1 "Outfit", sans-serif; letter-spacing: -.06em; margin-top: 12px; }
 .total span { color: var(--muted); font-size: .37em; letter-spacing: -.02em; }
-.result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 #share-status { margin-top: 12px; }
 #share-copy { width: 100%; min-height: 80px; margin-top: 8px; }
 @media (max-width: 890px) {
@@ -105,6 +115,9 @@ video { display: block; width: 100%; max-height: 67dvh; aspect-ratio: 16 / 9; ob
   .poster { max-height: 17dvh; }
 }
 @media (max-width: 760px) {
+  .result-copy { grid-template-columns: 1fr; text-align: center; }
+  .result-actions { justify-content: center; }
+  .score-preview { width: min(100%, 360px); margin-inline: auto; }
   .welcome, .reveal { grid-template-columns: 1fr; gap: 16px; }
   .welcome-title { text-align: center; }
   .wave { justify-content: center; margin-top: 9px; }

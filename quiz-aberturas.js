@@ -17,6 +17,9 @@ let questions = [];
 let roundIndex = 0;
 let score = 0;
 let correctCount = 0;
+let playerName = "";
+let scoreFile = null;
+let scoreImageUrl = "";
 let screen = "welcome";
 let choice = null;
 let longest = null;
@@ -104,6 +107,7 @@ function renderRules() {
 
 function startGame() {
   if (!registeredQuestions.length) return;
+  clearScoreCard();
   questions = shuffle(registeredQuestions);
   roundIndex = 0;
   score = 0;
@@ -294,31 +298,137 @@ function reveal() {
   });
 }
 
+function clearScoreCard() {
+  if (scoreImageUrl) URL.revokeObjectURL(scoreImageUrl);
+  scoreImageUrl = "";
+  scoreFile = null;
+  $("score-image").removeAttribute("src");
+  $("score-preview").hidden = true;
+  $("download-score").hidden = true;
+  $("download-score").removeAttribute("href");
+}
+
+function renderScoreCard(result) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1080;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas indisponível");
+
+  const backdrop = ctx.createLinearGradient(0, 0, 1080, 1080);
+  backdrop.addColorStop(0, "#172d20");
+  backdrop.addColorStop(.6, "#101a13");
+  backdrop.addColorStop(1, "#36281c");
+  ctx.fillStyle = backdrop;
+  ctx.fillRect(0, 0, 1080, 1080);
+
+  const glow = ctx.createRadialGradient(1000, 950, 0, 1000, 950, 740);
+  glow.addColorStop(0, "#ff9c402b");
+  glow.addColorStop(1, "#ff9c4000");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 1080, 1080);
+  ctx.strokeStyle = "#d8edc749";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(48, 48, 984, 984);
+
+  function text(value, x, y, weight, size, color, maxWidth) {
+    ctx.font = weight + " " + size + 'px "Outfit", Arial, sans-serif';
+    while (ctx.measureText(value).width > maxWidth && size > 26) {
+      size -= 2;
+      ctx.font = weight + " " + size + 'px "Outfit", Arial, sans-serif';
+    }
+    ctx.fillStyle = color;
+    ctx.fillText(value, x, y, maxWidth);
+  }
+
+  ctx.textAlign = "left";
+  text("ALLANWOODTV", 88, 136, 900, 40, "#fff8ed", 520);
+  for (const [index, height] of [28, 56, 87, 50, 72, 36, 55, 25].entries()) {
+    const x = 796 + index * 21;
+    ctx.fillStyle = index % 3 === 2 ? "#ffb457" : "#a5ea9c";
+    ctx.fillRect(x, 122 - height / 2, 10, height);
+  }
+
+  ctx.textAlign = "center";
+  text("ABERTURAS DE SÉRIES", 540, 286, 900, 70, "#fff8ed", 890);
+  text("VISTAS NA LIVE", 540, 342, 800, 31, "#a5ea9c", 850);
+  ctx.fillStyle = "#f0ffe71b";
+  ctx.fillRect(110, 381, 860, 2);
+  if (result.name) text(result.name, 540, 470, 800, 62, "#fff8ed", 845);
+  text(number.format(result.score), 540, 707, 900, 238, "#ffb457", 790);
+  text("PONTOS", 540, 766, 800, 35, "#ffcf91", 790);
+  const count = result.correct + " de " + result.total + " acertos";
+  text(count, 540, 875, 800, 51, "#a5ea9c", 850);
+  text(new URL(".", result.link).href.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+    540, 970, 600, 29, "#b9c9ba", 845);
+  return canvas;
+}
+
+function prepareScoreCard(result) {
+  const share = $("share");
+  share.disabled = true;
+  const enableShare = () => { share.disabled = false; };
+  try {
+    // Prepara o PNG antes do clique para a abertura do compartilhamento nativo.
+    renderScoreCard(result).toBlob((blob) => {
+      if (screen !== "results") return;
+      if (blob) {
+        scoreFile = new File([blob], "placar-allanwoodtv.png", { type: "image/png" });
+        scoreImageUrl = URL.createObjectURL(blob);
+        $("score-image").src = scoreImageUrl;
+        $("score-preview").hidden = false;
+        $("download-score").href = scoreImageUrl;
+        $("download-score").hidden = false;
+      }
+      enableShare();
+    }, "image/png");
+  } catch {
+    enableShare();
+  }
+}
+
+function quizLink() {
+  return new URL(location.pathname, location.origin).href;
+}
+
 function showResults() {
+  clearScoreCard();
   const points = document.createElement("span");
   points.textContent = " pts";
   $("total").replaceChildren(number.format(score), points);
-  $("accuracy").textContent = `${correctCount} de ${questions.length} aberturas acertadas`;
+  $("result-player").textContent = playerName;
+  $("result-player").hidden = !playerName;
+  $("accuracy").textContent = correctCount + " de " + questions.length + " aberturas acertadas";
   $("share-status").textContent = "";
   $("share-copy").hidden = true;
   showScreen("results", "results-title");
+  prepareScoreCard({ name: playerName, score, correct: correctCount, total: questions.length, link: quizLink() });
 }
 
 async function shareScore() {
-  const link = new URL(location.pathname, location.origin).href;
-  const message = `Fiz ${number.format(score)} pontos e acertei ${correctCount} de ${questions.length} aberturas no quiz Aberturas de Séries do AllanWoodTV!`;
+  const link = quizLink();
+  const title = "Aberturas de Séries · AllanWoodTV";
+  const label = number.format(score) + " pontos e " + correctCount + " de " + questions.length + " acertos";
+  const lead = playerName ? playerName + " fez " : "Fiz ";
+  const message = lead + label + " no quiz Aberturas de Séries do AllanWoodTV!";
+  const payload = { title, text: message, url: link };
+  const withImage = scoreFile && navigator.canShare?.({ files: [scoreFile] });
+
   if (navigator.share) {
     try {
-      await navigator.share({ title: "Aberturas de Séries · AllanWoodTV", text: message, url: link });
+      await navigator.share(withImage ? { ...payload, files: [scoreFile] } : payload);
+      if (!withImage && scoreFile) $("share-status").textContent = "Use Baixar imagem para anexar o cartão também.";
       return;
     } catch (error) {
       if (error.name === "AbortError") return;
     }
   }
-  const text = `${message}\n${link}`;
+
+  const text = message + "\n" + link;
   try {
     await navigator.clipboard.writeText(text);
-    $("share-status").textContent = "Pontuação copiada para compartilhar.";
+    $("share-status").textContent = scoreFile
+      ? "Texto e link copiados. Use Baixar imagem para anexar o cartão."
+      : "Pontuação copiada para compartilhar.";
   } catch {
     $("share-copy").value = text;
     $("share-copy").hidden = false;
@@ -328,7 +438,12 @@ async function shareScore() {
 }
 
 $("retry").addEventListener("click", loadQuiz);
-$("start").addEventListener("click", startGame);
+$("start-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if ($("start").disabled) return;
+  playerName = $("player-name").value.replace(/[\p{Cc}\p{Bidi_Control}]/gu, "").replace(/\s+/g, " ").trim();
+  startGame();
+});
 $("repeat").addEventListener("click", () => { if (lastClip) playClip(lastClip); });
 $("confirm").addEventListener("click", reveal);
 video.addEventListener("playing", () => { $("video-status").hidden = true; });
