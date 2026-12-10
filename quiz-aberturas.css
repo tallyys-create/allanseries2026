@@ -73,15 +73,12 @@ progress::-moz-progress-bar { background: var(--green); }
 .duration[aria-pressed="true"] { border-color: var(--orange); background: #ffb4571d; }
 .audio-state { grid-column: 1 / -1; display: grid; gap: 4px; }
 .audio-state p { min-height: 1.25em; }
-.answers-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 input, textarea { color: var(--ink); background: #111912; border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; min-width: 0; }
-#search { width: min(100%, 325px); }
-.rail { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 7px; }
-.arrow { width: 40px; padding: 0; font: 700 1.7rem "Outfit", sans-serif; }
-.posters { display: flex; gap: 8px; min-width: 0; overflow-x: auto; padding: 5px 3px 9px; scroll-snap-type: x proximity; scrollbar-color: #8ca487 #ffffff0e; }
-.card { flex: 0 0 clamp(98px, 12vw, 150px); display: flex; flex-direction: column; gap: 5px; padding: 5px; text-align: left; color: var(--ink); background: #ffffff09; border: 2px solid transparent; border-radius: 10px; scroll-snap-align: start; }
+.answers h3 { margin-bottom: 7px; }
+.posters { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; padding-block: 3px; }
+.card { min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 5px; text-align: left; color: var(--ink); background: #ffffff09; border: 2px solid transparent; border-radius: 10px; }
 .card[aria-pressed="true"] { border-color: var(--orange); background: #ffb45718; }
-.poster { display: grid; place-items: center; width: 100%; aspect-ratio: 2 / 3; max-height: min(23dvh, 217px); background: linear-gradient(140deg, #3e6442, #302619); overflow: hidden; border-radius: 5px; }
+.poster { display: grid; place-items: center; width: 100%; aspect-ratio: 2 / 3; max-height: min(29dvh, 217px); background: linear-gradient(140deg, #3e6442, #302619); overflow: hidden; border-radius: 5px; }
 .poster img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
 .poster img[hidden] + span { display: block; }
 .poster span { display: none; text-align: center; font-size: .76rem; padding: 4px; }
@@ -103,6 +100,10 @@ video { display: block; width: 100%; max-height: 67dvh; aspect-ratio: 16 / 9; ob
 .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
 #share-status { margin-top: 12px; }
 #share-copy { width: 100%; min-height: 80px; margin-top: 8px; }
+@media (max-width: 890px) {
+  .posters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .poster { max-height: 17dvh; }
+}
 @media (max-width: 760px) {
   .welcome, .reveal { grid-template-columns: 1fr; gap: 16px; }
   .welcome-title { text-align: center; }
@@ -122,15 +123,14 @@ video { display: block; width: 100%; max-height: 67dvh; aspect-ratio: 16 / 9; ob
   .site-bar { min-height: 54px; }
   .fullscreen { padding-inline: 8px; }
   .fullscreen span { display: none; }
-  .answers-head { align-items: start; flex-direction: column; gap: 4px; }
-  #search { width: 100%; }
-  .rail { gap: 4px; }
-  .arrow { width: 30px; }
   .listen-controls { gap: 6px; }
   .durations { gap: 5px; }
   .duration { min-width: 49px; }
   .confirm { align-items: stretch; flex-direction: column; }
-  .poster { max-height: 130px; }
+  .posters { gap: 5px; }
+  .card { padding: 3px; gap: 4px; }
+  .poster { max-height: 110px; }
+  .card-name { font-size: .72rem; line-height: 1.17; }
   .rules ol { gap: 6px; }
 }
 

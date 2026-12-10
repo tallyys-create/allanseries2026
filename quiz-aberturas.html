@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="quiz-aberturas.css">
-  <script src="quiz-aberturas.js" type="module"></script>
+  <link rel="stylesheet" href="quiz-aberturas.css?v=2">
+  <script src="quiz-aberturas.js?v=2" type="module"></script>
 </head>
 <body>
   <header class="site-bar">
@@ -38,7 +38,7 @@
         <ol>
           <li>Escolha quantos segundos quer ouvir e tente reconhecer a abertura.</li>
           <li>Repita o trecho ou ouça uma pista mais longa. Sua pontuação vale pelo maior trecho ouvido na rodada.</li>
-          <li>Escolha uma série, confirme e assista à abertura revelada.</li>
+          <li>Escolha entre as oito séries, confirme e assista à abertura revelada.</li>
         </ol>
         <dl class="score-key" id="score-key" aria-label="Pontos por duração"></dl>
         <p id="load-message" role="status">Carregando as rodadas…</p>
@@ -69,17 +69,9 @@
         </div>
       </div>
 
-      <div class="answers">
-        <div class="answers-head">
-          <h3>Escolha a série</h3>
-          <input type="search" id="search" aria-label="Buscar série" placeholder="Buscar série…" autocomplete="off">
-        </div>
-        <div class="rail">
-          <button type="button" class="arrow quiet" id="previous-cards" aria-label="Ver capas anteriores">‹</button>
-          <div id="posters" class="posters" role="group" aria-label="Séries encontradas"></div>
-          <button type="button" class="arrow quiet" id="next-cards" aria-label="Ver próximas capas">›</button>
-        </div>
-        <p id="no-results" class="muted" hidden>Nenhuma série encontrada. Tente outro nome.</p>
+      <div class="answers" aria-labelledby="choices-title">
+        <h3 id="choices-title">Escolha a série</h3>
+        <div id="posters" class="posters" role="group" aria-labelledby="choices-title"></div>
       </div>
       <div class="confirm">
         <p id="selection" aria-live="polite">Nenhuma série selecionada.</p>

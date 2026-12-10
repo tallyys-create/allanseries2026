@@ -8,15 +8,11 @@ const MEDIA = new URL("assets/quizzes/aberturas-series/", document.baseURI);
 const $ = (id) => document.getElementById(id);
 const screens = ["welcome", "question", "reveal", "results"];
 const lookup = new Map();
-const titleOrder = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
-const normalize = (value) => String(value ?? "").normalize("NFD").replace(/\p{Diacritic}/gu, "")
-  .toLowerCase().replace(/[\p{P}\p{S}\s]+/gu, " ").trim();
 const number = new Intl.NumberFormat("pt-BR");
 const video = $("opening");
-const rail = $("posters");
+const posters = $("posters");
 
 let registeredQuestions = [];
-let catalog = [];
 let questions = [];
 let roundIndex = 0;
 let score = 0;
@@ -63,23 +59,22 @@ async function loadQuiz() {
   $("start").disabled = true;
   try {
     const [data, seriesPage] = await Promise.all([
-      read(new URL("perguntas.json", MEDIA), "json"),
+      read(new URL("perguntas.json?v=2", MEDIA), "json"),
       read("series-2026-publico.html", "text"),
     ]);
     // O catálogo oficial continua na página de Séries, também usada pelo importador de imagens.
     const catalogueJSON = seriesPage.match(/const DEFAULT_SHOWS=(\[[\s\S]*?\n\]);/)?.[1];
     if (!catalogueJSON || !Array.isArray(data)) throw new Error("Dados do catálogo indisponíveis.");
-    catalog = JSON.parse(catalogueJSON).map((item) => ({
-      id: item.id,
-      title: item.title,
-      poster: item.image,
-      search: normalize([item.title, ...(item.aliases ?? [])].join(" ")),
-    })).sort((a, b) => titleOrder.compare(a.title, b.title));
     lookup.clear();
-    for (const item of catalog) lookup.set(item.id, item);
+    for (const { id, title, image } of JSON.parse(catalogueJSON)) {
+      lookup.set(id, { id, title, poster: image });
+    }
+    const validChoices = ({ answerId, alternatives }) => Array.isArray(alternatives)
+      && alternatives.length === 7 && new Set([answerId, ...alternatives]).size === 8
+      && [answerId, ...alternatives].every((id) => lookup.has(id));
     const validFile = (value, suffix) => typeof value === "string" && /^[a-z0-9-]+\.[a-z0-9]+$/i.test(value) && value.endsWith(suffix);
     if (!data.length || new Set(data.map((q) => q.answerId)).size !== data.length || data.some((q) =>
-      !lookup.has(q.answerId) || !validFile(q.audio, ".mp3") || !validFile(q.video, ".mp4")
+      !validChoices(q) || !validFile(q.audio, ".mp3") || !validFile(q.video, ".mp4")
       || !Number.isFinite(q.audioSeconds) || q.audioSeconds <= 0)) {
       throw new Error("Há rodadas com arquivos ou séries inválidos.");
     }
@@ -141,13 +136,13 @@ function startRound() {
   $("audio-progress").value = 0;
   $("audio-progress").max = 1;
   $("audio-status").textContent = "Escolha um tempo para ouvir.";
-  $("search").value = "";
   $("repeat").disabled = true;
   $("point-status").textContent = "Ouça um trecho para liberar a resposta.";
   $("durations").replaceChildren(...configuredOptions(question).map(durationButton));
+  const choices = shuffle([question.answerId, ...question.alternatives]);
+  posters.replaceChildren(...choices.map((id) => makeCard(lookup.get(id))));
   updateChoice();
   showScreen("question", "question-title");
-  drawPosters();
 }
 
 function durationButton(option) {
@@ -262,23 +257,9 @@ function makeCard(show) {
 }
 
 function updateChoice() {
-  for (const button of rail.children) button.setAttribute("aria-pressed", String(button.dataset.id === choice?.id));
+  for (const button of posters.children) button.setAttribute("aria-pressed", String(button.dataset.id === choice?.id));
   $("selection").textContent = choice ? `Sua escolha: ${choice.title}` : "Nenhuma série selecionada.";
   $("confirm").disabled = !choice || !longest;
-}
-
-function drawPosters() {
-  const words = normalize($("search").value).split(/\s+/).filter(Boolean);
-  const matches = catalog.filter((show) => words.every((word) => show.search.includes(word)));
-  rail.replaceChildren(...matches.map(makeCard));
-  rail.scrollLeft = 0;
-  $("no-results").hidden = matches.length > 0;
-  updateArrows();
-}
-
-function updateArrows() {
-  $("previous-cards").disabled = rail.scrollLeft <= 1;
-  $("next-cards").disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
 }
 
 function reveal() {
@@ -345,11 +326,6 @@ async function shareScore() {
 $("retry").addEventListener("click", loadQuiz);
 $("start").addEventListener("click", startGame);
 $("repeat").addEventListener("click", () => { if (lastClip) playClip(lastClip); });
-$("search").addEventListener("input", drawPosters);
-$("previous-cards").addEventListener("click", () => rail.scrollBy({ left: -rail.clientWidth * .85, behavior: "smooth" }));
-$("next-cards").addEventListener("click", () => rail.scrollBy({ left: rail.clientWidth * .85, behavior: "smooth" }));
-rail.addEventListener("scroll", updateArrows, { passive: true });
-window.addEventListener("resize", () => { if (screen === "question") updateArrows(); });
 $("confirm").addEventListener("click", reveal);
 video.addEventListener("playing", () => { $("video-status").hidden = true; });
 video.addEventListener("error", () => {
