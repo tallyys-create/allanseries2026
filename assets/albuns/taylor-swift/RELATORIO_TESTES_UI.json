@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-11-03T03:01:23.055Z",
+  "executedAt": "2026-12-10T15:39:28.312Z",
   "type": "ui-regression",
   "browser": "chromium",
   "results": [
@@ -39,7 +39,7 @@
       "detail": true
     },
     {
-      "name": "publico: fotos não clicáveis",
+      "name": "publico: fotos sem ação própria",
       "pass": true,
       "detail": true
     },
@@ -49,6 +49,14 @@
       "detail": {
         "before": "01 / 04",
         "after": "02 / 04"
+      }
+    },
+    {
+      "name": "publico: controle manual e pausa da galeria",
+      "pass": true,
+      "detail": {
+        "previous": "02 / 04",
+        "next": "03 / 04"
       }
     },
     {
@@ -97,6 +105,11 @@
         "viewHeight": 768,
         "modalBottom": 744.953125
       }
+    },
+    {
+      "name": "publico: busca mostra original e Taylor's Version",
+      "pass": true,
+      "detail": 2
     },
     {
       "name": "publico: sortear abre ficha",
@@ -154,7 +167,7 @@
       "detail": true
     },
     {
-      "name": "allan: fotos não clicáveis",
+      "name": "allan: fotos sem ação própria",
       "pass": true,
       "detail": true
     },
@@ -164,6 +177,14 @@
       "detail": {
         "before": "01 / 04",
         "after": "02 / 04"
+      }
+    },
+    {
+      "name": "allan: controle manual e pausa da galeria",
+      "pass": true,
+      "detail": {
+        "previous": "02 / 04",
+        "next": "03 / 04"
       }
     },
     {
@@ -214,6 +235,11 @@
       }
     },
     {
+      "name": "allan: busca mostra original e Taylor's Version",
+      "pass": true,
+      "detail": 2
+    },
+    {
       "name": "allan: sortear abre ficha",
       "pass": true,
       "detail": true
@@ -235,7 +261,7 @@
     }
   ],
   "errors": [],
-  "passed": 40,
-  "total": 40,
+  "passed": 44,
+  "total": 44,
   "success": true
 }
