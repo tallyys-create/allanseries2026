@@ -1,0 +1,93 @@
+name: Preparar imagens de Mr. Fanboy
+on:
+  push:
+    branches: [codex/mr-fanboy-2026]
+    paths: [.github/workflows/preparar-mr-fanboy.yml]
+permissions:
+  contents: write
+jobs:
+  imagens:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --disable-pip-version-check pillow requests
+      - name: Preparar pôster e imagens de episódios confirmados
+        run: |
+          python - <<'PY'
+          import hashlib
+          import io
+          import json
+          from pathlib import Path
+
+          import requests
+          from PIL import Image, ImageOps
+
+          folder = Path("assets/series/mr-fanboy")
+          (folder / "cenas").mkdir(parents=True, exist_ok=True)
+          http = requests.Session()
+          http.headers["User-Agent"] = "Mozilla/5.0 (AllanWoodTV media)"
+          known = "https://pic3.iqiyipic.com/image/20260827/e7/e6/a_101368218_m_600_en_440_608.webp"
+
+          def get(url):
+              response = http.get(url, timeout=15)
+              response.raise_for_status()
+              return response
+
+          def convert(url, path, poster=False):
+              data = get(url).content
+              with Image.open(io.BytesIO(data)) as image:
+                  picture = ImageOps.exif_transpose(image).convert("RGB")
+              width, height = picture.size
+              if (poster and not (height > width >= 250)) or (not poster and not (width > height >= 180)):
+                  return None
+              picture.thumbnail((780, 1170) if poster else (1280, 800))
+              picture.save(path, "WEBP", quality=86, method=6)
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          info = get("https://api.tvmaze.com/shows/88089").json()
+          assert info["name"].replace(".", "").lower() == "mr fanboy"
+          poster_source = None
+          for source in (known, (info.get("image") or {}).get("original")):
+              if source:
+                  try:
+                      if convert(source, folder / "poster.webp", poster=True):
+                          poster_source = source
+                          break
+                  except (OSError, requests.RequestException):
+                      continue
+          assert poster_source, "Pôster indisponível"
+          used = set()
+          scenes = []
+          episodes = get("https://api.tvmaze.com/shows/88089/episodes").json()
+          for item in episodes:
+              if len(scenes) == 8:
+                  break
+              if item["season"] != 1 or not (item.get("airdate") or "").startswith("2026"):
+                  continue
+              url = (item.get("image") or {}).get("original")
+              if not url:
+                  continue
+              name = folder / "cenas" / f"{len(scenes) + 1:02d}.webp"
+              try:
+                  sha = convert(url, name)
+              except (OSError, requests.RequestException):
+                  continue
+              if not sha or sha in used:
+                  name.unlink(missing_ok=True)
+                  continue
+              used.add(sha)
+              scenes.append({"episode": item["number"], "path": str(name), "url": url})
+          assert len(scenes) >= 4, "Galeria abaixo do previsto"
+          Path("relatorio-mr-fanboy.json").write_text(json.dumps({"poster": poster_source, "scenes": scenes}, indent=2) + "\n")
+          print("Imagens verificadas:", len(scenes))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/series/mr-fanboy relatorio-mr-fanboy.json
+          git commit -m "Prepara capa e cenas de Mr. Fanboy"
+          git push
