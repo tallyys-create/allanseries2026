@@ -205,10 +205,12 @@ def main():
         poster = folder / "poster.webp"
         scene_folder = folder / "cenas"
         previous_scenes = sorted(scene_folder.glob("[0-9][0-9].webp"))
-        # Estes tres titulos sao temporadas especificas ou versoes historicas.
-        # Foram verificados e recuperados num importador dedicado, inclusive Madeline
-        # com cenas de fontes externas. Nao buscar imagens da franquia generica.
-        season_specific={"pokemon-jornadas", "power-rangers-tempestade-ninja", "madeline"}
+        # As imagens destes títulos foram verificadas por temporada ou edição.
+        # A busca por série pode devolver imagens de outras temporadas da mesma obra.
+        season_specific = {
+            "pokemon-jornadas", "power-rangers-tempestade-ninja", "madeline",
+            "cutie-pie", "cutie-pie-2-you",
+        }
         if (poster.exists() and previous_scenes and show["id"] in season_specific):
             records.append({"id": show["id"], "titulo": show["title"],
                             "status": "ja_existe", "cenas_no_github": len(previous_scenes),

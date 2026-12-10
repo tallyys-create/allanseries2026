@@ -923,6 +923,90 @@ const DEFAULT_SHOWS=[
     ]
   },
   {
+    "id": "cutie-pie",
+    "title": "Cutie Pie",
+    "year": "2022",
+    "country": "Tailândia",
+    "episodes": "12 episódios",
+    "genre": "Boys Love · Romance · Comédia romântica",
+    "tint": "#ffac63",
+    "description": "Prometidos um ao outro desde crianças, Kuea e Lian cresceram acreditando que um dia se casariam. Quando Kuea começa a questionar o noivado, os dois precisam falar sobre o que sentem e revelar quem são longe das expectativas das famílias.",
+    "memory": "Zee Pruk e NuNew; o noivado de Kuea e Lian, a vida musical de Kuea como Kirin e os casais Yi e Khondiao, Nuea e Syn.",
+    "image": "https://static.tvmaze.com/uploads/images/original_untouched/394/985105.jpg",
+    "gallery": [
+      "https://static.tvmaze.com/uploads/images/original_untouched/396/991867.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/397/994247.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/398/996555.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/399/998565.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/400/1001266.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/401/1003791.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/402/1006772.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/403/1009289.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/406/1015358.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/407/1018294.jpg"
+    ],
+    "aliases": [
+      "Cutie Pie Series",
+      "Ning Hia Ko Ha Wa Sue",
+      "นิ่งเฮียก็หาว่าซื่อ"
+    ],
+    "tags": [
+      "Boys Love",
+      "BL",
+      "Romance",
+      "Comédia romântica",
+      "Dorama",
+      "LGBTQ+",
+      "Tailandesa",
+      "Tailândia",
+      "iQIYI",
+      "YouTube",
+      "Mandee"
+    ],
+    "platform": "iQIYI, YouTube (Mandee Channel)"
+  },
+  {
+    "id": "cutie-pie-2-you",
+    "title": "Cutie Pie 2 You",
+    "year": "2023",
+    "country": "Tailândia",
+    "episodes": "Especial · 4 episódios",
+    "genre": "Boys Love · Romance · Comédia romântica",
+    "tint": "#ec8da8",
+    "description": "Depois da formatura de Kuea, Lian começa a planejar o casamento. Kuea tem um sonho profissional que pode mudar os planos dos dois. Enquanto isso, Yi e Khondiao encaram novos desafios, e Nuea e Syn tentam entender o que querem da relação.",
+    "memory": "Zee Pruk e NuNew; formatura de Kuea, planos de casamento com Lian e a escolha entre seguir seu sonho e o futuro que imaginou para os dois.",
+    "image": "https://m.media-amazon.com/images/M/MV5BYzRlNDE1YjAtMmNmZi00YjcwLTg1Y2EtOTQyYTg5NTc2MGJkXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
+    "gallery": [
+      "https://static.tvmaze.com/uploads/images/original_untouched/439/1099793.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/441/1103871.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/443/1107544.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/444/1110071.jpg"
+    ],
+    "aliases": [
+      "Cutie Pie 2",
+      "Cutie Pie 2 U",
+      "Cutie Pie Special Episode",
+      "Cutie Pie Season 2",
+      "Ning Hia 2 You",
+      "นิ่งเฮีย 2 You"
+    ],
+    "tags": [
+      "Boys Love",
+      "BL",
+      "Romance",
+      "Comédia romântica",
+      "Dorama",
+      "LGBTQ+",
+      "Tailandesa",
+      "Tailândia",
+      "Especial",
+      "iQIYI",
+      "YouTube",
+      "Mandee"
+    ],
+    "platform": "iQIYI, YouTube (Mandee Channel)"
+  },
+  {
     "id": "dance-academy",
     "title": "Dance Academy",
     "year": "2010",
@@ -4222,7 +4306,7 @@ function bind(){initSceneFullscreen();
  $('showMoreBtn').onclick=()=>{libraryLimit+=LIBRARY_BATCH;renderLibrary();};
  ['countryFilter','genreFilter','platformFilter','statusFilter'].forEach(id=>$(id).onchange=resetLibraryPage);
  $('clearFiltersBtn').onclick=()=>{$('searchInput').value='';['countryFilter','genreFilter','platformFilter'].forEach(id=>$(id).value='');$('statusFilter').value='auto';resetLibraryPage();};
- $('addSeriesBtn').onclick=()=>openShowForm();$('manageUnwatchedBtn').onclick=manageUnwatched;$('restoreShowsBtn').onclick=()=>{const missing=DEFAULT_SHOWS.filter(base=>!state.shows.some(s=>s.id===base.id));if(!missing.length){toast('Todas as séries originais já estão cadastradas.');return}const names=missing.map(s=>s.title).join(', ');if(!confirm(`Recuperar ${missing.length} série(s) original(is)?\n\n${names}\n\nSuas categorias, classificações e outras fichas serão mantidas.`))return;checkpoint();missing.forEach(show=>{state.shows.push(structuredClone(show));state.locations[show.id]='pool'});save();render();toast(`${missing.length} série(s) recuperada(s)!`)};$('searchInput').oninput=resetLibraryPage;document.querySelectorAll('[data-quick-tag]').forEach(button=>button.onclick=()=>{const input=$('searchInput'),tag=button.dataset.quickTag;input.value=normalizeSearch(input.value)===normalizeSearch(tag)?'':tag;resetLibraryPage();input.focus()});$('resetBtn').onclick=()=>{if(!confirm('Remover TODAS as séries das categorias? As fichas continuarão salvas.'))return;checkpoint();state.shows.forEach(s=>{if(locationOf(s.id)!=='unwatched')state.locations[s.id]='pool'});save();render();toast('Ranking zerado.')};$('undoBtn').onclick=()=>{if(!history.length)return;state=JSON.parse(history.pop());save();render();toast('Última alteração desfeita.')};$('randomBtn').onclick=()=>{const options=state.shows.filter(s=>locationOf(s.id)==='pool');if(!options.length)return toast('Todas as séries já foram julgadas!');openDetails(options[Math.floor(Math.random()*options.length)].id);toast('A próxima série foi sorteada!')};$('presentBtn').onclick=togglePresentation;$('exitLiveBtn').onclick=togglePresentation;$('exportPngBtn').onclick=exportPng;$('backupBtn').onclick=()=>{download(new Blob([JSON.stringify({version:1,created:new Date().toISOString(),...state},null,2)],{type:'application/json'}),'allanwoodtv-backup-vereditos.json')};$('importBtn').onclick=()=>$('backupFile').click();$('backupFile').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!validate(obj))throw Error('Formato');if(!confirm('Substituir o ranking atual pelos dados do backup?'))return;checkpoint();state= obj.tiers.some(t=>!('description' in t))?applyReferenceTiers(obj):{tiers:obj.tiers,shows:obj.shows,locations:obj.locations};state.shows.forEach(show=>delete show.video);migrateTags();migrateLoveStageAnime();migrateMissingPosterFix();migrateOfficialTitles();save();populateCountryFilter();resetLibraryPage();toast('Backup importado.')}catch{toast('O arquivo JSON não é um backup válido.')}finally{ev.target.value=''}}}
+ $('addSeriesBtn').onclick=()=>openShowForm();$('manageUnwatchedBtn').onclick=manageUnwatched;$('restoreShowsBtn').onclick=()=>{const missing=DEFAULT_SHOWS.filter(base=>!state.shows.some(s=>s.id===base.id));if(!missing.length){toast('Todas as séries originais já estão cadastradas.');return}const names=missing.map(s=>s.title).join(', ');if(!confirm(`Recuperar ${missing.length} série(s) original(is)?\n\n${names}\n\nSuas categorias, classificações e outras fichas serão mantidas.`))return;checkpoint();missing.forEach(show=>{state.shows.push(structuredClone(show));state.locations[show.id]='pool'});save();render();toast(`${missing.length} série(s) recuperada(s)!`)};$('searchInput').oninput=resetLibraryPage;document.querySelectorAll('[data-quick-tag]').forEach(button=>button.onclick=()=>{const input=$('searchInput'),tag=button.dataset.quickTag;input.value=normalizeSearch(input.value)===normalizeSearch(tag)?'':tag;resetLibraryPage();input.focus()});$('resetBtn').onclick=()=>{if(!confirm('Remover TODAS as séries das categorias? As fichas continuarão salvas.'))return;checkpoint();state.shows.forEach(s=>{if(locationOf(s.id)!=='unwatched')state.locations[s.id]='pool'});save();render();toast('Ranking zerado.')};$('undoBtn').onclick=()=>{if(!history.length)return;state=JSON.parse(history.pop());save();render();toast('Última alteração desfeita.')};$('randomBtn').onclick=()=>{const options=state.shows.filter(s=>locationOf(s.id)==='pool');if(!options.length)return toast('Todas as séries já foram julgadas!');openDetails(options[Math.floor(Math.random()*options.length)].id);toast('A próxima série foi sorteada!')};$('presentBtn').onclick=togglePresentation;$('exitLiveBtn').onclick=togglePresentation;$('exportPngBtn').onclick=exportPng;$('backupBtn').onclick=()=>{download(new Blob([JSON.stringify({version:1,created:new Date().toISOString(),...state},null,2)],{type:'application/json'}),'allanwoodtv-backup-vereditos.json')};$('importBtn').onclick=()=>$('backupFile').click();$('backupFile').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!validate(obj))throw Error('Formato');if(!confirm('Substituir o ranking atual pelos dados do backup?'))return;checkpoint();state= obj.tiers.some(t=>!('description' in t))?applyReferenceTiers(obj):{tiers:obj.tiers,shows:obj.shows,locations:obj.locations};mergeNewCatalogEntries();state.shows.forEach(show=>delete show.video);migrateTags();migrateLoveStageAnime();migrateMissingPosterFix();migrateOfficialTitles();save();populateCountryFilter();resetLibraryPage();toast('Backup importado.')}catch{toast('O arquivo JSON não é um backup válido.')}finally{ev.target.value=''}}}
 
 
 /* Tamanho de capas configurável sem alterar o ranking. */
