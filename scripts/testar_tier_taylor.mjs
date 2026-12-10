@@ -38,12 +38,17 @@ try{
    await page.waitForFunction(()=>{const el=document.querySelector("#galleryBody .era-slide.is-active .era-photo");return el?.complete},null,{timeout:12000});
    const loaded=await page.locator("#galleryBody .era-slide.is-active .era-photo").evaluate(img=>img.naturalWidth>0);
    test(mode+": foto do clipe visível",loaded,true);
-   test(mode+": fotos não clicáveis",await page.locator("#galleryBody button, #galleryBody a").count()===0,true);
+   test(mode+": fotos sem ação própria",await page.locator("#galleryBody button .era-photo, #galleryBody a .era-photo").count()===0,true);
    const before=await page.locator("#galleryBody .era-counter").textContent();
    if(scenes>1){
      await page.waitForTimeout(5350);
      const after=await page.locator("#galleryBody .era-counter").textContent();
      test(mode+": slideshow passa sozinho",before!==after,{before,after});
+     await page.locator("#galleryBody .era-play").click();
+     const previous=await page.locator("#galleryBody .era-counter").textContent();
+     await page.locator("#galleryBody .era-next").click();
+     const next=await page.locator("#galleryBody .era-counter").textContent();
+     test(mode+": controle manual e pausa da galeria",previous!==next && (await page.locator("#galleryBody .era-play").textContent()).includes("Reproduzir"),{previous,next});
    }
    await page.locator("#fullGallery").click();
    test(mode+": tela cheia preservada",await page.locator("#lightbox").evaluate(el=>el.open),true);
@@ -74,6 +79,9 @@ try{
     await page.locator("#closeAlbum").click();
   }
   await page.setViewportSize({width:1450,height:960});
+  await page.locator("#albumSearch").fill("1989");
+  test(mode+": busca mostra original e Taylor's Version",await page.locator("#pool .album").count()===2,await page.locator("#pool .album").count());
+  await page.locator("#albumSearch").fill("");
   await page.locator("#randomBtn").click();
   test(mode+": sortear abre ficha",await page.locator("#albumDialog").evaluate(el=>el.open),true);
   await page.locator("#closeAlbum").click();
