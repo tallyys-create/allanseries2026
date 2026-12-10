@@ -1,0 +1,165 @@
+name: Revisar galerias do Tribunal
+on:
+  push:
+    branches: [codex/revisao-visual-tiers]
+    paths: [.github/workflows/revisar-galerias.yml]
+permissions:
+  contents: write
+jobs:
+  auditar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --disable-pip-version-check pillow
+      - name: Conferir galerias e montar a revisão de pôsteres
+        run: |
+          python - <<'PY'
+          import csv
+          import hashlib
+          import json
+          import re
+          from functools import lru_cache
+          from pathlib import Path
+          
+          from PIL import Image, ImageDraw, ImageOps, ImageStat
+          
+          root = Path("assets")
+          preview = Path("revisao-visual")
+          preview.mkdir(exist_ok=True)
+          protected = {"cutie-pie", "cutie-pie-2-you"}
+          categories = ("series", "filmes")
+          catalogues = {}
+          changes = []
+          posters = []
+          byte_counts = {"before": 0, "after": 0}
+          
+          def open_image(path):
+              with Image.open(path) as original:
+                  return ImageOps.exif_transpose(original).convert("RGB")
+          
+          def inspect(path):
+              original = open_image(path)
+              width, height = original.size
+              crop = ImageOps.fit(original, (48, 27), centering=(.5,.5))
+              rgb = tuple(crop.resize((24, 14)).getdata())
+              gray = crop.convert("L")
+              sample = gray.resize((17, 10))
+              bits = sum((sample.getpixel((x,y)) > sample.getpixel((x+1,y))) << (16*y+x)
+                         for y in range(10) for x in range(16))
+              return {"path": path, "width": width, "height": height,
+                      "rgb": rgb, "bits": bits, "contrast": ImageStat.Stat(gray).stddev[0],
+                      "sha": hashlib.sha256(path.read_bytes()).hexdigest()}
+          
+          def same(a, b):
+              if a["sha"] == b["sha"]:
+                  return True
+              if (a["bits"] ^ b["bits"]).bit_count() > 15:
+                  return False
+              difference = sum(abs(v-w) for p,q in zip(a["rgb"],b["rgb"]) for v,w in zip(p,q))
+              return difference / (len(a["rgb"]) * 3) < 10
+          
+          def sheet(items, target, thumb=(100, 145), cols=8, rows=5):
+              w,h = thumb
+              sheet = Image.new("RGB", (cols*(w+12)+12, rows*(h+33)+12), "#19231b")
+              draw = ImageDraw.Draw(sheet)
+              for i,(path,name) in enumerate(items):
+                  x = 12+(i % cols)*(w+12)
+                  y = 9+(i//cols)*(h+33)
+                  if path and path.exists():
+                      picture = open_image(path)
+                      picture.thumbnail(thumb)
+                      sheet.paste(picture, (x+(w-picture.width)//2,y))
+                  draw.text((x,y+h+2), name[:18], fill="white")
+                  if len(name)>18:
+                      draw.text((x,y+h+14),name[18:36], fill="#dbc8a3")
+              sheet.save(preview/target, quality=82, optimize=True)
+          
+          def official_index(category, catalogue):
+              path = root/category/"INDICE.csv"
+              with path.open("r", encoding="utf-8", newline="") as handle:
+                  records = list(csv.DictReader(handle))
+              for record in records:
+                  folder = Path(record["pasta"])
+                  poster = folder/"poster.webp"
+                  record["poster"] = str(poster) if poster.is_file() else ""
+                  record["quantidade_de_cenas_no_catalogo"] = sum(1 for p in (folder/"cenas").glob("*")
+                                                                 if p.suffix.lower() in {".webp",".jpg",".jpeg",".png",".gif",".avif"})
+              opts = {"quoting":csv.QUOTE_ALL, "lineterminator":"\n"} if category=="filmes" else {}
+              with path.open("w", encoding="utf-8", newline="") as handle:
+                  writer = csv.DictWriter(handle, fieldnames=records[0].keys(), **opts)
+                  writer.writeheader()
+                  writer.writerows(records)
+          
+          for category, page in zip(categories, ("series-2026.html", "filmes-2026.html")):
+              source = Path(page).read_text()
+              catalogue = json.loads(re.search(r"const DEFAULT_SHOWS=(\[[\s\S]*?\n\]);", source).group(1))
+              catalogues[category] = catalogue
+              for entry in catalogue:
+                  id = entry["id"]
+                  folder = root/category/id
+                  poster = folder/"poster.webp"
+                  cover = inspect(poster) if poster.exists() else None
+                  posters.append({"category":category,"id":id,"title":entry["title"],
+                                  "size":[cover["width"],cover["height"]] if cover else None,
+                                  "file":str(poster), "ratio":round(cover["width"]/cover["height"],3) if cover else None,
+                                  "sha":cover["sha"] if cover else None,
+                                  "source":entry.get("image","")})
+                  images = sorted(p for p in (folder/"cenas").glob("*") if p.suffix in {".webp",".jpg",".jpeg",".png",".gif",".avif"})
+                  byte_counts["before"] += len(images)
+                  if id in protected or len(images) < 2 or any(not re.fullmatch(r"\d{2}\.webp", p.name) for p in images):
+                      byte_counts["after"] += len(images)
+                      continue
+                  all_checks = [inspect(path) for path in images]
+                  keep = []
+                  removed = []
+                  for item in all_checks:
+                      match = next((existing for existing in keep if same(existing,item)), None)
+                      if match:
+                          removed.append({"file":item["path"].name,"reason":"mesma cena","same_as":match["path"].name})
+                      else:
+                          keep.append(item)
+                  # Preserve small galleries. Remove poster copies and vertical promotional artwork
+                  # only when at least two horizontal episode/movie stills are available.
+                  if sum(item["width"]/item["height"]>=1.24 for item in keep) >= 2:
+                      stills = []
+                      for item in keep:
+                          if item["width"]/item["height"] < .88:
+                              removed.append({"file":item["path"].name,"reason":"arte vertical na galeria"})
+                          elif cover and same(cover,item):
+                              removed.append({"file":item["path"].name,"reason":"cópia da capa na galeria"})
+                          else:
+                              stills.append(item)
+                      if stills:
+                          keep = stills
+                  byte_counts["after"] += len(keep)
+                  if removed:
+                      contents = [item["path"].read_bytes() for item in keep]
+                      for path in images:
+                          path.unlink()
+                      for index, data in enumerate(contents, start=1):
+                          (folder/"cenas"/f"{index:02}.webp").write_bytes(data)
+                      changes.append({"category":category,"id":id,"title":entry["title"],"before":len(images),
+                                      "after":len(keep),"removed":removed})
+              official_index(category, catalogue)
+          
+          for category in categories:
+              items = [p for p in posters if p["category"]==category]
+              for start in range(0,len(items),40):
+                  selected = items[start:start+40]
+                  sheet([(Path(p["file"]), f"{start+i+1:02} {p['id']}") for i,p in enumerate(selected)],
+                        f"capas-{category}-{start//40+1}.jpg")
+          
+          (preview/"relatorio.json").write_text(json.dumps({"galleries":changes,"posters":posters,"counts":byte_counts},
+                                                        ensure_ascii=False,indent=2)+"\n")
+          print("Galerias:",len(changes),"Imagens antes/depois:",byte_counts)
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/series assets/filmes revisao-visual
+          git commit -m "Revisa cenas repetidas e prepara amostras de pôsteres"
+          git push
