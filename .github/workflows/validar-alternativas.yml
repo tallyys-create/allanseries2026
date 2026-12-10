@@ -1,0 +1,70 @@
+name: Validar alternativas do quiz
+on:
+  push:
+    branches: [codex/teste-alternativas-aberturas]
+    paths: [.github/workflows/validar-alternativas.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verificar capas, alternativas, reprodução e pontuação
+        run: |
+          python3 -m http.server 8100 --bind 127.0.0.1 > /tmp/quiz-http.log 2>&1 &
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFile } from 'node:fs/promises';
+          import { chromium, devices } from 'playwright';
+          const file = JSON.parse(await readFile('assets/quizzes/aberturas-series/perguntas.json', 'utf8'));
+          const rounds = ['soy-luna','cassandra'].map(id => file.find(row => row.answerId === id));
+          const browser = await chromium.launch();
+          for (const [label, config, columns] of [
+            ['desktop', {viewport:{width:1440,height:900}}, 8],
+            ['celular', devices['iPhone 13'], 4]
+          ]) {
+            const context = await browser.newContext(config);
+            const page = await context.newPage();
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.addInitScript(() => { Math.random = () => .999; });
+            await page.route(/perguntas\.json/, route => route.fulfill({json: rounds}));
+            await page.goto('http://127.0.0.1:8100/quiz-aberturas.html');
+            await page.getByRole('button',{name:/Jogar/}).click();
+            assert.equal(await page.getByRole('searchbox').count(),0);
+            const cardIds = await page.locator('#posters button').evaluateAll(els => els.map(el => el.dataset.id).sort());
+            assert.deepEqual(cardIds, [rounds[0].answerId,...rounds[0].alternatives].sort());
+            assert.equal(await page.locator('#posters').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length),columns);
+            assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),true);
+            await page.locator('#posters img').last().scrollIntoViewIfNeeded();
+            await page.waitForFunction(() => Array.from(document.querySelectorAll('#posters img')).every(el => el.complete && el.naturalWidth > 0));
+            await page.locator('button[data-seconds="5"]').click();
+            await page.getByText('Esta resposta vale 100 pontos.').waitFor();
+            await page.locator('#posters button[data-id="soy-luna"]').click();
+            await page.getByRole('button',{name:/Confirmar resposta/}).click();
+            await page.getByText('+100 pts',{exact:true}).waitFor();
+            await page.waitForFunction(() => document.querySelector('video').currentTime > .05);
+            await page.getByRole('button',{name:/Próxima pergunta/}).click();
+            assert.equal(await page.locator('#posters button').count(),8);
+            assert.equal(await page.locator('button[data-seconds]').count(),2);
+            await page.locator('button[data-seconds="10"]').click();
+            await page.getByText('Esta resposta vale 75 pontos.').waitFor();
+            await page.locator('#posters button[data-id="doctor-who"]').click();
+            await page.getByRole('button',{name:/Confirmar resposta/}).click();
+            await page.getByText('Você errou!',{exact:true}).waitFor();
+            await page.getByRole('button',{name:/Ver pontuação/}).click();
+            await page.getByText('1 de 2 aberturas acertadas',{exact:true}).waitFor();
+            assert.equal(await page.locator('#total').innerText(),'100 pts');
+            assert.deepEqual(errors,[]);
+            console.log(label, 'aprovado');
+            await context.close();
+          }
+          await browser.close();
+          JS
