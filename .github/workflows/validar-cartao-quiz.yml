@@ -1,0 +1,98 @@
+name: Validar cartão compartilhável do quiz
+on:
+  push:
+    branches: [codex/teste-cartao-quiz]
+    paths: [.github/workflows/validar-cartao-quiz.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verificar nome, PNG e as duas opções de compartilhamento
+        run: |
+          python3 -m http.server 8100 --bind 127.0.0.1 > /tmp/quiz-http.log 2>&1 &
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFile } from 'node:fs/promises';
+          import { chromium, devices } from 'playwright';
+          const manifest = JSON.parse(await readFile('assets/quizzes/aberturas-series/perguntas.json','utf8'));
+          const round = manifest.find(item => item.answerId === 'cassandra');
+          const browser = await chromium.launch();
+          for (const mode of ['mobile', 'desktop']) {
+            const mobile = mode === 'mobile';
+            const context = await browser.newContext(mobile ? devices['iPhone 13'] : {viewport:{width:1440,height:900},permissions:['clipboard-read','clipboard-write']});
+            const page = await context.newPage();
+            const errors = [];
+            page.on('pageerror', e => errors.push(e.message));
+            await page.addInitScript((mobile) => {
+              const original = CanvasRenderingContext2D.prototype.fillText;
+              window.testCardTexts = [];
+              CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+                window.testCardTexts.push(String(text));
+                return original.call(this, text, ...args);
+              };
+              Object.defineProperty(navigator,'canShare',{ configurable:true, value: (data) => mobile && data.files?.[0]?.type === 'image/png' });
+              Object.defineProperty(navigator,'share',{ configurable:true, value: mobile ? async ({files, text, url}) => {
+                const bytes = new Uint8Array(await files[0].arrayBuffer());
+                window.testShared = { text, url, mime:files[0].type, size:files[0].size, signature:Array.from(bytes.slice(0,8)) };
+              } : undefined });
+            }, mobile);
+            await page.route(/perguntas\.json/, route => route.fulfill({json:[round]}));
+            await page.goto('http://127.0.0.1:8100/quiz-aberturas.html');
+            if (mobile) {
+              await page.getByLabel(/Nome ou apelido/).fill('  Tallys Vítor  ');
+              await page.getByRole('button',{name:/Jogar/}).click();
+            } else {
+              await page.getByRole('button',{name:/Jogar/}).click();
+            }
+            await page.locator('button[data-seconds="5"]').click();
+            await page.getByText('Esta resposta vale 100 pontos.').waitFor();
+            await page.locator('#posters button[data-id="cassandra"]').click();
+            await page.getByRole('button',{name:/Confirmar resposta/}).click();
+            await page.getByRole('button',{name:/Ver pontuação/}).click();
+            await page.locator('#score-image').waitFor();
+            await page.waitForFunction(() => document.querySelector('#score-image').naturalWidth === 1080);
+            assert.equal(await page.locator('#score-image').evaluate(element => element.naturalHeight),1080);
+            assert.equal(await page.locator('#total').innerText(),'100 pts');
+            const fields=await page.evaluate(() => window.testCardTexts);
+            assert.equal(fields.includes('Tallys Vítor'),mobile);
+            assert(fields.includes('1 de 1 acertos'));
+            assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),true);
+            await page.getByRole('button',{name:/Compartilhar pontuação/}).click();
+            if (mobile) {
+              await page.waitForFunction(() => !!window.testShared);
+              const data = await page.evaluate(() => window.testShared);
+              assert.match(data.text,/Tallys Vítor fez 100 pontos/);
+              assert.match(data.url,/quiz-aberturas\.html$/);
+              assert.equal(data.mime,'image/png');
+              assert.deepEqual(data.signature,[137,80,78,71,13,10,26,10]);
+            } else {
+              await page.getByText(/Texto e link copiados/).waitFor();
+              const clip = await page.evaluate(() => navigator.clipboard.readText());
+              assert.match(clip,/Fiz 100 pontos/);
+              assert.match(clip,/quiz-aberturas\.html$/);
+              const [download] = await Promise.all([
+                page.waitForEvent('download'),page.getByRole('link',{name:/Baixar imagem/}).click(),
+              ]);
+              assert.equal(download.suggestedFilename(),'placar-allanwoodtv.png');
+              const bytes = await readFile(await download.path());
+              assert.equal(bytes.toString('ascii',1,4),'PNG');
+              assert.equal(bytes.readUInt32BE(16),1080);
+              assert.equal(bytes.readUInt32BE(20),1080);
+            }
+            await page.getByRole('button',{name:/Jogar de novo/}).click();
+            await page.getByText('Pergunta 1 de 1').waitFor();
+            assert.deepEqual(errors,[]);
+            console.log(mode, 'aprovado');
+            await context.close();
+          }
+          await browser.close();
+          JS
