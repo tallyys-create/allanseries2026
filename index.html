@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14271b">
 <meta name="description" content="Escolha sua tier list no AllanWoodTV: séries, filmes, desenhos e álbuns musicais. O Allan julga, o público também!">
-<title>Escolha sua Tier · AllanWoodTV</title>
+<title>Tiers e Quizzes · AllanWoodTV</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 :root{color-scheme:dark;--bg:#101912;--green:#8fdf75;--orange:#ffac36;--white:#fdf7e9}
@@ -235,6 +235,23 @@ footer{margin-top:35px}
  .film-art span{font-size:74px}
 }
 .tile-music{background:linear-gradient(130deg,#2a2533,#342531);border-color:#edafbc55}.tile-music .tile-label{color:#ffb2d6}.tile-music .tile-action{background:linear-gradient(120deg,#efa9cf,#ffc273);color:#352132}.tile-music .film-art{opacity:.8}.tile-music .film-art::before{border-color:#ac729d}.tile-music:hover{border-color:#f6b8d4}
+.portal-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;position:relative;z-index:2}
+.portal-jump a{border-radius:9px;border:1px solid #ffffff36;padding:7px 11px;background:#101a14;color:#f9eee0;text-decoration:none;font-weight:800}
+.portal-jump a:last-child{background:#ffb55f;color:#251b11;border-color:#ffb55f}
+.quiz-section{margin:24px 0 30px;scroll-margin-top:16px}
+.portal-quiz{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 94% 80%,#c37e4233,transparent 60%),linear-gradient(130deg,#1c3024,#152219 60%,#33271a);border:1px solid #ffca7a55;border-radius:19px;padding:clamp(18px,3vw,35px);text-decoration:none;color:#fff8ec}
+.portal-quiz:hover{border-color:#ffc681}
+.portal-quiz-copy{display:grid;gap:7px;justify-items:start}
+.portal-quiz-copy strong{font:900 clamp(24px,5vw,49px)/.98 'Outfit',sans-serif;letter-spacing:-.045em}
+.portal-quiz-copy strong span{color:#ffb45b}
+.portal-quiz-copy>span{font-size:14px;color:#d9e4d8}
+.portal-quiz-copy .portal-quiz-action{font-weight:800;color:#a9eaac;margin-top:4px}
+.portal-quiz-wave{display:flex;align-items:center;justify-content:center;gap:clamp(3px,1.3vw,16px);height:clamp(38px,10vw,97px)}
+.portal-quiz-wave i{width:clamp(5px,1.4vw,15px);height:27%;border-radius:11px;background:#87d690}
+.portal-quiz-wave i:nth-child(3n){height:75%}
+.portal-quiz-wave i:nth-child(4n){height:100%;background:#ffae55}
+.portal-quiz-wave i:nth-child(5n){height:49%}
+@media(max-width:480px){.portal-quiz{grid-template-columns:minmax(0,1fr) auto;gap:8px}.portal-quiz-copy>span{font-size:12px}.portal-quiz-wave{gap:3px}}
 </style>
 </head>
 <body>
@@ -246,8 +263,9 @@ footer{margin-top:35px}
 <section class="intro hero-welcome" aria-labelledby="welcomeTitle">
  <div class="hero-intro-copy">
   <span class="eyebrow"><span class="spark">✦</span> SUA OPINIÃO ENTRA EM JULGAMENTO</span>
-  <h1 id="welcomeTitle">ESCOLHA O SEU <span>TRIBUNAL!</span></h1>
-  <p>Séries, filmes, desenhos, surtos e os vereditos mais questionáveis estão aqui. Escolha uma tier, entre como Allan ou participe com o seu próprio ranking.</p>
+  <h1 id="welcomeTitle">O TRIBUNAL <span>DO ALLAN!</span></h1>
+  <p>Faça seu ranking das produções vistas na live ou teste o quanto você lembra nos quizzes do AllanWoodTV.</p>
+  <nav class="portal-jump" aria-label="Seções do portal"><a href="#tiers">Ver tiers ↓</a><a href="#quizzes">Ver quizzes ↓</a></nav>
   <div class="hero-participants" aria-label="Dois jeitos de participar">
    <span><span aria-hidden="true">👑</span> Allan julga</span>
    <span class="hero-sep" aria-hidden="true">✦</span>
@@ -263,7 +281,7 @@ footer{margin-top:35px}
   <div class="hero-allan-caption"><span class="caption-kicker">✦ ALLANWOODTV</span><strong>O HOST DO TRIBUNAL</strong></div>
  </div>
 </section>
-<section aria-labelledby="tiersTitle">
+<section id="tiers" aria-labelledby="tiersTitle">
  <div class="available-header"><h2 id="tiersTitle">Tiers disponíveis</h2><small>2026 · 4 tribunais disponíveis</small></div>
  <div class="tiles">
   <button type="button" class="tile tile-series" id="seriesChoice">
@@ -285,6 +303,17 @@ footer{margin-top:35px}
  </div>
 </section>
 <p class="tip">Cada telespectador organiza a própria tier. O ranking do Allan é independente dos rankings do público.</p>
+<section class="quiz-section" id="quizzes" aria-labelledby="quizzesTitle">
+ <div class="available-header"><h2 id="quizzesTitle">Quizzes</h2></div>
+ <a class="portal-quiz" href="./quiz-aberturas.html">
+  <span class="portal-quiz-copy">
+   <strong>Aberturas <span>de Séries</span></strong>
+   <span>Vistas na live · Reconheça a abertura pelo áudio.</span>
+   <span class="portal-quiz-action">Jogar quiz →</span>
+  </span>
+  <span class="portal-quiz-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+ </a>
+</section>
 <footer><span>© ALLANWOODTV · O SEU VEREDITO IMPORTA!</span><span>Feito para a comunidade da <b>Twitch</b></span> <span><a href="./creditos.html" title="Créditos e fontes de imagens">Créditos e fontes</a></span></footer>
 </main>
 
