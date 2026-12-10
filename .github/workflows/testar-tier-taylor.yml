@@ -62,8 +62,7 @@ jobs:
           git add assets/albuns/taylor-swift/RELATORIO_PARIDADE.json assets/albuns/taylor-swift/RELATORIO_TESTES_UI.json assets/albuns/taylor-swift/RELATORIO_DRAG.json assets/albuns/taylor-swift/RELATORIO_EXPORTACAO.json
           if ! git diff --cached --quiet; then
             git commit -m "Registra teste de interface da tier Taylor"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            git push origin HEAD:codex/revisao-albuns-taylor
           fi
       - name: Guardar capturas de tela
         uses: actions/upload-artifact@v4

@@ -3,14 +3,14 @@
 const app=window.TAYLOR_APP, $=id=>document.getElementById(id);
 if(!app)return;
 const dlg=$("albumDialog"),light=$("lightbox"),tracksDialog=$("tracklistDialog"),INTERVAL=5000;
-let album=null,photos=[],slideIndex=0,timer=null;
+let album=null,photos=[],slideIndex=0,timer=null,paused=false;
 
 function stopSlideshow(){
  if(timer!==null){clearInterval(timer);timer=null;}
 }
 function startSlideshow(){
  stopSlideshow();
- if(photos.length>1&&dlg.open&&!document.hidden){
+ if(photos.length>1&&dlg.open&&!document.hidden&&!paused&&!light.open){
    timer=setInterval(()=>setSlide(slideIndex+1),INTERVAL);
  }
 }
@@ -27,12 +27,24 @@ function setSlide(index,{restart=false}={}){
  if(counter)counter.textContent=String(slideIndex+1).padStart(2,"0")+" / "+String(photos.length).padStart(2,"0");
  const caption=stage.querySelector(".era-caption");
  if(caption)caption.textContent=photos[slideIndex].caption;
+ const credit=stage.querySelector(".era-source");
+ if(credit){
+   const item=photos[slideIndex];
+   credit.hidden=!item.source;
+   if(item.source){
+     credit.href=item.source;
+     credit.textContent=item.kind||"Fonte da imagem";
+   }
+ }
+ stage.querySelectorAll(".era-dot").forEach((dot,i)=>{
+   dot.setAttribute("aria-pressed",String(i===slideIndex));
+ });
  const progress=stage.querySelector(".era-progress");
  if(progress){
    progress.classList.remove("is-playing");
    // Reinicia a barra somente quando a foto efetivamente muda.
    void progress.offsetWidth;
-   progress.classList.add("is-playing");
+   progress.classList.toggle("is-playing",!paused&&!light.open&&photos.length>1);
  }
  if(light.open)syncLightbox();
  if(restart)startSlideshow();
@@ -48,7 +60,8 @@ function openFullscreen(){
  if(!photos.length)return;
  if(!light.open)light.showModal();
  syncLightbox();
- startSlideshow();
+ stopSlideshow();
+ setSlide(slideIndex);
 }
 function gallery(a){
  const body=$("galleryBody");
@@ -83,16 +96,44 @@ function gallery(a){
  const caption=document.createElement("strong");caption.className="era-caption";caption.textContent=photos[0].caption;
  const right=document.createElement("span");right.className="era-counter";
  right.textContent="01 / "+String(photos.length).padStart(2,"0");
- footer.append(caption,right);
+ const source=document.createElement("a");source.className="era-source";
+ source.target="_blank";source.rel="noopener noreferrer";source.hidden=true;
+ const identification=document.createElement("div");identification.className="era-identification";
+ identification.append(caption,source);footer.append(identification,right);
+ if(photos.length>1){
+   for(const [offset,label] of [[-1,"Imagem anterior"],[1,"Próxima imagem"]]){
+     const arrow=document.createElement("button");arrow.type="button";
+     arrow.className="era-arrow "+(offset===-1?"era-prev":"era-next");
+     arrow.setAttribute("aria-label",label);
+     arrow.textContent=offset===-1?"❮":"❯";
+     arrow.onclick=()=>setSlide(slideIndex+offset,{restart:true});
+     viewport.append(arrow);
+   }
+ }
  const progress=document.createElement("div");progress.className="era-progress";
  const fill=document.createElement("span");fill.className="era-progress-fill";progress.append(fill);
  body.append(viewport,footer,progress);
+ if(photos.length>1){
+   const controls=document.createElement("div");controls.className="era-controls";
+   const dots=document.createElement("div");dots.className="era-dots";
+   dots.setAttribute("aria-label","Escolher imagem da era");
+   photos.forEach((_,i)=>{
+     const dot=document.createElement("button");dot.type="button";dot.className="era-dot";
+     dot.setAttribute("aria-label","Ver imagem "+(i+1));
+     dot.onclick=()=>setSlide(i,{restart:true});dots.append(dot);
+   });
+   const play=document.createElement("button");play.type="button";play.className="btn era-play";
+   const label=()=>{play.textContent=paused?"▶ Reproduzir":"⏸ Pausar";};
+   label();
+   play.onclick=()=>{paused=!paused;label();setSlide(slideIndex,{restart:true});};
+   controls.append(dots,play);body.append(controls);
+ }
  setSlide(0);
 }
 window.TAYLOR_OPEN=id=>{
  const a=app.byId[id];if(!a)return;
  stopSlideshow();if(light.open)light.close();
- album=a;photos=[];
+ album=a;photos=[];paused=false;
  if(tracksDialog.open)tracksDialog.close();
  $("albumName").textContent=a.title;
  $("albumEdition").textContent="TAYLOR SWIFT · "+(a.id.endsWith("-tv")?"TAYLOR'S VERSION":a.id==="anthology"||a.id==="encore"?"EDIÇÃO ESPECIAL":"ÁLBUM");
@@ -105,6 +146,8 @@ window.TAYLOR_OPEN=id=>{
  $("trackDialogMeta").textContent=a.year+" · "+a.genre+" · "+a.tracks.length+" faixas";
  const list=$("albumTracks");list.replaceChildren();
  (a.tracks.length?a.tracks:["Tracklist em revisão"]).forEach(x=>{const li=document.createElement("li");li.textContent=x;list.append(li)});
+ const verdict=app.tiers.find(t=>t.id===app.getState()[a.id]);
+ $("albumVerdict").textContent=verdict?.name||"Aguardando julgamento";
  const box=$("rankChoices");box.replaceChildren();
  [...app.tiers,{id:"",name:"Não classificado"}].forEach(t=>{
    const b=document.createElement("button");b.type="button";b.textContent=t.name;
@@ -130,6 +173,14 @@ tracksDialog.addEventListener("close",()=>{if(dlg.open)$("openTracklist").focus(
 $("closeAlbum").onclick=()=>dlg.close();
 $("fullGallery").onclick=openFullscreen;
 $("lightboxClose").onclick=()=>light.close();
+light.addEventListener("close",()=>{if(dlg.open)setSlide(slideIndex,{restart:true});});
+$("galleryBody").addEventListener("keydown",event=>{
+ if(photos.length<2)return;
+ if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+   event.preventDefault();
+   setSlide(slideIndex+(event.key==="ArrowLeft"?-1:1),{restart:true});
+ }
+});
 $("prevPhoto").onclick=()=>setSlide(slideIndex-1,{restart:true});
 $("nextPhoto").onclick=()=>setSlide(slideIndex+1,{restart:true});
 light.addEventListener("keydown",e=>{

@@ -15,8 +15,8 @@ root.parentNode.insertBefore(workspace,root);workspace.append(root,library);
 const bar=root.querySelector(".bar .actions"),nav=document.querySelector(".toplinks");
 function btn(id,text,className=""){const b=document.createElement("button");b.id=id;b.type="button";b.className="btn "+className;b.textContent=text;return b}
 const catalogBtn=btn("jumpCatalogBtn","▦ Catálogo");
-const liveBtn=btn("presentBtn","⛶ Modo live","live-switch");
-nav.prepend(liveBtn,catalogBtn);
+const liveBtn=btn("presentBtn","⛶ Apresentação","live-switch");
+nav.prepend(catalogBtn,liveBtn);
 const sideBtn=btn("layoutToggleBtn","▣ Catálogo lateral","layout-switch");
 const focusBtn=btn("focusToggleBtn","◎ Modo foco","focus-switch");
 const liveExitBtn=btn("liveExitBtn","⛶ Sair modo live","live-switch");liveExitBtn.hidden=true;
@@ -25,16 +25,16 @@ const coverLabel=document.createElement("label");coverLabel.className="size-pick
 const sizeSelect=document.createElement("select");sizeSelect.id="sizeSelect";sizeSelect.setAttribute("aria-label","Tamanho das capas nos tiers");
 [["small","Pequenas"],["medium","Médias"],["large","Grandes"],["xlarge","Extragrandes"]].forEach(([value,label])=>{const opt=document.createElement("option");opt.value=value;opt.textContent=label;sizeSelect.append(opt)});
 coverLabel.append(sizeSelect);
-bar.prepend(sideBtn,focusBtn,liveExitBtn,coverLabel,editBtn);
+bar.prepend(sideBtn,coverLabel,focusBtn,liveExitBtn,editBtn);
 let side=pref.sidebar!==false;let focus=!!pref.focus;
 function refreshModes(){document.body.classList.toggle("layout-sidebar",side);
  document.body.classList.toggle("focus-mode",focus);
  sideBtn.setAttribute("aria-pressed",String(side));
- sideBtn.textContent=side?"▣ Catálogo lateral ✓":"▤ Catálogo abaixo";
+ sideBtn.textContent=side?"▤ Catálogo abaixo":"▣ Catálogo lateral";
  focusBtn.setAttribute("aria-pressed",String(focus));
  focusBtn.textContent=focus?"◎ Sair do foco":"◎ Modo foco";
  liveBtn.setAttribute("aria-pressed",String(document.body.classList.contains("presentation")));
- liveBtn.textContent=document.body.classList.contains("presentation")?"⛶ Sair da live":"⛶ Modo live";
+ liveBtn.textContent=document.body.classList.contains("presentation")?"⛶ Sair da live":"⛶ Apresentação";
  liveExitBtn.hidden=!document.body.classList.contains("presentation");
 }
 sideBtn.onclick=()=>{side=!side;pref.sidebar=side;persist();refreshModes()};
