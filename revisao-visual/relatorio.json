@@ -1,0 +1,4013 @@
+{
+  "galleries": [
+    {
+      "category": "series",
+      "id": "anne-with-an-e",
+      "title": "Anne with an E",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "10.webp",
+          "reason": "mesma cena",
+          "same_as": "04.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "beleza-verdadeira",
+      "title": "Beleza Verdadeira",
+      "before": 10,
+      "after": 7,
+      "removed": [
+        {
+          "file": "07.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        },
+        {
+          "file": "08.webp",
+          "reason": "mesma cena",
+          "same_as": "05.webp"
+        },
+        {
+          "file": "10.webp",
+          "reason": "mesma cena",
+          "same_as": "06.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "cavaleiros-do-zodiaco-lost-canvas",
+      "title": "Os Cavaleiros do Zodíaco: The Lost Canvas",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "08.webp",
+          "reason": "mesma cena",
+          "same_as": "04.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "drama-total",
+      "title": "Drama Total",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "02.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "ever-after-high",
+      "title": "Ever After High",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "05.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "given",
+      "title": "Given",
+      "before": 7,
+      "after": 6,
+      "removed": [
+        {
+          "file": "06.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "glee",
+      "title": "Glee",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "02.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "icarly",
+      "title": "iCarly",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "08.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "insatiable",
+      "title": "Insatiable",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "03.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "julie-e-os-fantasmas",
+      "title": "Julie e os Fantasmas",
+      "before": 9,
+      "after": 8,
+      "removed": [
+        {
+          "file": "09.webp",
+          "reason": "mesma cena",
+          "same_as": "08.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "kallys-mashup",
+      "title": "Kally's Mashup",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "05.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "la-reina-del-flow",
+      "title": "La Reina del Flow",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "10.webp",
+          "reason": "mesma cena",
+          "same_as": "09.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "mako-mermaids",
+      "title": "Mako Mermaids",
+      "before": 10,
+      "after": 8,
+      "removed": [
+        {
+          "file": "07.webp",
+          "reason": "mesma cena",
+          "same_as": "06.webp"
+        },
+        {
+          "file": "09.webp",
+          "reason": "mesma cena",
+          "same_as": "08.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "maxton-hall",
+      "title": "Maxton Hall",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "08.webp",
+          "reason": "mesma cena",
+          "same_as": "05.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "my-golden-blood",
+      "title": "My Golden Blood",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "02.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "o-show-dos-looney-tunes",
+      "title": "O Show dos Looney Tunes",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "06.webp",
+          "reason": "mesma cena",
+          "same_as": "05.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "rebelde-netflix",
+      "title": "Rebelde Netflix",
+      "before": 10,
+      "after": 8,
+      "removed": [
+        {
+          "file": "07.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        },
+        {
+          "file": "09.webp",
+          "reason": "mesma cena",
+          "same_as": "05.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "sakura-card-captor",
+      "title": "Sakura Card Captors",
+      "before": 10,
+      "after": 8,
+      "removed": [
+        {
+          "file": "05.webp",
+          "reason": "mesma cena",
+          "same_as": "03.webp"
+        },
+        {
+          "file": "08.webp",
+          "reason": "mesma cena",
+          "same_as": "04.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "screen-queens",
+      "title": "Scream Queens",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "03.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "thame-e-po",
+      "title": "Thame e Po",
+      "before": 10,
+      "after": 8,
+      "removed": [
+        {
+          "file": "04.webp",
+          "reason": "mesma cena",
+          "same_as": "03.webp"
+        },
+        {
+          "file": "06.webp",
+          "reason": "mesma cena",
+          "same_as": "03.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "uma-bundinha-sexy",
+      "title": "Uma Bundinha Sexy",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        {
+          "file": "03.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "yo-soy-frank",
+      "title": "Yo Soy Franky",
+      "before": 9,
+      "after": 8,
+      "removed": [
+        {
+          "file": "04.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "zoomvivor",
+      "title": "Zomvivor",
+      "before": 4,
+      "after": 3,
+      "removed": [
+        {
+          "file": "04.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "series",
+      "id": "hannah-montana-serie",
+      "title": "Hannah Montana (série)",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "04.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "viih-tube-em-enigma",
+      "title": "O Enigma — O Filme (Viih Tube)",
+      "before": 4,
+      "after": 3,
+      "removed": [
+        {
+          "file": "01.webp",
+          "reason": "arte vertical na galeria"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "descendentes-5",
+      "title": "Descendentes: País das Maravilhas Malvado",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "04.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "barbie-a-princesa-e-a-popstar",
+      "title": "Barbie: A Princesa e a Popstar",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "10.webp",
+          "reason": "mesma cena",
+          "same_as": "07.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "tini-depois-de-violetta",
+      "title": "Tini: Depois de Violetta",
+      "before": 8,
+      "after": 7,
+      "removed": [
+        {
+          "file": "07.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "hannah-montana-especial-de-20-aniversario",
+      "title": "Hannah Montana: Especial de 20º Aniversário",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "04.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "lemonade-mouth",
+      "title": "Lemonade Mouth",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "08.webp",
+          "reason": "mesma cena",
+          "same_as": "05.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "o-fabricante-de-lagrimas",
+      "title": "O Fabricante de Lágrimas",
+      "before": 7,
+      "after": 5,
+      "removed": [
+        {
+          "file": "02.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        },
+        {
+          "file": "07.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "cinderela-pop",
+      "title": "Cinderela Pop",
+      "before": 7,
+      "after": 6,
+      "removed": [
+        {
+          "file": "06.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "outro-conto-da-nova-cinderela",
+      "title": "Outro Conto da Nova Cinderela",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "08.webp",
+          "reason": "mesma cena",
+          "same_as": "06.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "os-delirios-de-consumo-de-becky-bloom",
+      "title": "Os Delírios de Consumo de Becky Bloom",
+      "before": 10,
+      "after": 7,
+      "removed": [
+        {
+          "file": "02.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        },
+        {
+          "file": "05.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        },
+        {
+          "file": "07.webp",
+          "reason": "mesma cena",
+          "same_as": "03.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "continencia-ao-amor",
+      "title": "Continência ao Amor",
+      "before": 10,
+      "after": 8,
+      "removed": [
+        {
+          "file": "02.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        },
+        {
+          "file": "10.webp",
+          "reason": "mesma cena",
+          "same_as": "04.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "aminimigos-frenemies",
+      "title": "Aminimigos (Frenemies)",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "08.webp",
+          "reason": "mesma cena",
+          "same_as": "03.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "as-irmas-vampiras",
+      "title": "As Irmãs Vampiras",
+      "before": 3,
+      "after": 2,
+      "removed": [
+        {
+          "file": "03.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "as-irmas-vampiras-2",
+      "title": "As Irmãs Vampiras 2",
+      "before": 4,
+      "after": 3,
+      "removed": [
+        {
+          "file": "04.webp",
+          "reason": "mesma cena",
+          "same_as": "03.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "a-espada-era-a-lei",
+      "title": "A Espada Era a Lei",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "04.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "obsessao",
+      "title": "Obsessão (2026)",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "05.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "caminhos-da-floresta-into-the-woods",
+      "title": "Caminhos da Floresta (Into the Woods)",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "03.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "sempre-ao-seu-lado",
+      "title": "Sempre ao Seu Lado",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "07.webp",
+          "reason": "mesma cena",
+          "same_as": "03.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "cinderella-1997-brandy",
+      "title": "Cinderella (1997, Brandy)",
+      "before": 9,
+      "after": 8,
+      "removed": [
+        {
+          "file": "08.webp",
+          "reason": "mesma cena",
+          "same_as": "07.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "toy-story",
+      "title": "Toy Story",
+      "before": 10,
+      "after": 8,
+      "removed": [
+        {
+          "file": "07.webp",
+          "reason": "mesma cena",
+          "same_as": "05.webp"
+        },
+        {
+          "file": "10.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "gatos-fios-dentais-e-amassos",
+      "title": "Gatos, Fios Dentais e Amassos",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "05.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "o-chamado",
+      "title": "O Chamado",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "08.webp",
+          "reason": "mesma cena",
+          "same_as": "05.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "a-dama-e-o-vagabundo-animacao",
+      "title": "A Dama e o Vagabundo (animação)",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "09.webp",
+          "reason": "mesma cena",
+          "same_as": "04.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "barbie-vida-de-sereia",
+      "title": "Barbie: Vida de Sereia",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "07.webp",
+          "reason": "mesma cena",
+          "same_as": "05.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "barbie-e-o-segredo-das-fadas",
+      "title": "Barbie e o Segredo das Fadas",
+      "before": 9,
+      "after": 8,
+      "removed": [
+        {
+          "file": "04.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "charada-charade",
+      "title": "Charada (Charade)",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "09.webp",
+          "reason": "mesma cena",
+          "same_as": "08.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "barbie-em-a-cancao-de-natal",
+      "title": "Barbie em A Canção de Natal",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "10.webp",
+          "reason": "mesma cena",
+          "same_as": "09.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "miraculous-as-aventuras-de-ladybug-o-filme",
+      "title": "Miraculous: As Aventuras de Ladybug — O Filme",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "10.webp",
+          "reason": "mesma cena",
+          "same_as": "09.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "sierra-burgess-e-uma-loser",
+      "title": "Sierra Burgess é uma Loser",
+      "before": 10,
+      "after": 8,
+      "removed": [
+        {
+          "file": "07.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        },
+        {
+          "file": "08.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "espirito-adolescente-teen-spirit",
+      "title": "Espírito Adolescente (Uma Patricinha de Outro Mundo)",
+      "before": 9,
+      "after": 8,
+      "removed": [
+        {
+          "file": "07.webp",
+          "reason": "mesma cena",
+          "same_as": "04.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "a-boca-do-diabo",
+      "title": "A Boca do Diabo",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "06.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "a-pequena-sereia-live-action",
+      "title": "A Pequena Sereia (live-action)",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "09.webp",
+          "reason": "mesma cena",
+          "same_as": "02.webp"
+        }
+      ]
+    },
+    {
+      "category": "filmes",
+      "id": "a-barraca-do-beijo",
+      "title": "A Barraca do Beijo",
+      "before": 10,
+      "after": 9,
+      "removed": [
+        {
+          "file": "04.webp",
+          "reason": "mesma cena",
+          "same_as": "01.webp"
+        }
+      ]
+    }
+  ],
+  "posters": [
+    {
+      "category": "series",
+      "id": "alice-in-borderland",
+      "title": "Alice in Borderland",
+      "size": [
+        2000,
+        3000
+      ],
+      "file": "assets/series/alice-in-borderland/poster.webp",
+      "ratio": 0.667,
+      "sha": "575f2868b79929966ae2a474846c6e44e6d84fdec8b6b240f26dd60ec05564da",
+      "source": "https://image.tmdb.org/t/p/original/2iUyLK0QyTI6VlXOp3SZbBeR7UW.jpg"
+    },
+    {
+      "category": "series",
+      "id": "anne-with-an-e",
+      "title": "Anne with an E",
+      "size": [
+        2000,
+        3000
+      ],
+      "file": "assets/series/anne-with-an-e/poster.webp",
+      "ratio": 0.667,
+      "sha": "36e83d203f2daba0cdffe88c17dea3525cd4c565a63c3c75681b7dae134a3e06",
+      "source": "https://image.tmdb.org/t/p/original/AwlBAptwC87Ovk8Zf1AISZE9rR3.jpg"
+    },
+    {
+      "category": "series",
+      "id": "beleza-verdadeira",
+      "title": "Beleza Verdadeira",
+      "size": [
+        2000,
+        3000
+      ],
+      "file": "assets/series/beleza-verdadeira/poster.webp",
+      "ratio": 0.667,
+      "sha": "e161182183d914e67e6aae3a19cce430e66e496543963ef82102b6388bbde4e1",
+      "source": "https://image.tmdb.org/t/p/original/cX1QtbBT3f2ZZfgwjxcdJyMOUCR.jpg"
+    },
+    {
+      "category": "series",
+      "id": "bia",
+      "title": "Bia",
+      "size": [
+        2000,
+        3000
+      ],
+      "file": "assets/series/bia/poster.webp",
+      "ratio": 0.667,
+      "sha": "1a64f1243bfbb9216796e8fb57f7b3942265335c2caed283e6a9bac19f1e0e21",
+      "source": "https://image.tmdb.org/t/p/original/8b8xbtCd0nhRgACYRTZ5jo7vjaQ.jpg"
+    },
+    {
+      "category": "series",
+      "id": "big-time-rush",
+      "title": "Big Time Rush",
+      "size": [
+        1920,
+        2880
+      ],
+      "file": "assets/series/big-time-rush/poster.webp",
+      "ratio": 0.667,
+      "sha": "167dd7c86d2c099154688b99541759e6c04c972fce5c41afbf2c2ed03a006122",
+      "source": "https://image.tmdb.org/t/p/original/uKVz1tHepC3vxUh5sws7hOB78X8.jpg"
+    },
+    {
+      "category": "series",
+      "id": "blogueirinha-a-feia",
+      "title": "Blogueirinha, a Feia",
+      "size": [
+        897,
+        1346
+      ],
+      "file": "assets/series/blogueirinha-a-feia/poster.webp",
+      "ratio": 0.666,
+      "sha": "04222ca5388ddde58956baf52f060503a5af752c8b80cb4cf528380de3150d0d",
+      "source": "https://image.tmdb.org/t/p/original/wbhm624LaBzfkY8zjWyqzKSAQgm.jpg"
+    },
+    {
+      "category": "series",
+      "id": "cassandra",
+      "title": "Cassandra",
+      "size": [
+        1000,
+        1500
+      ],
+      "file": "assets/series/cassandra/poster.webp",
+      "ratio": 0.667,
+      "sha": "b76c8cea16be6561f72d89d4726fa74bbaca322c41366d268b5a7fafef85abfb",
+      "source": "https://image.tmdb.org/t/p/original/49wfuVq9NzMD8OR4BmUi8OgIrAF.jpg"
+    },
+    {
+      "category": "series",
+      "id": "cavaleiros-do-zodiaco-lost-canvas",
+      "title": "Os Cavaleiros do Zodíaco: The Lost Canvas",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/cavaleiros-do-zodiaco-lost-canvas/poster.webp",
+      "ratio": 0.667,
+      "sha": "65a2c2190357d1acbae63fdddaeac1e22882ee6abcdc7ea397ef99f6e85d1977",
+      "source": "https://image.tmdb.org/t/p/original/qrArAFc3Ir1blhdDBEmN8Q9IeAu.jpg"
+    },
+    {
+      "category": "series",
+      "id": "chica-vampiro",
+      "title": "Chica Vampiro",
+      "size": [
+        600,
+        878
+      ],
+      "file": "assets/series/chica-vampiro/poster.webp",
+      "ratio": 0.683,
+      "sha": "8d8872d698d7f24c63a19e01e938e1a5d8741a51e927bce357c26987a4d12b86",
+      "source": "https://image.tmdb.org/t/p/original/mWpTjJO99SMusPHdV12UuMwtoNc.jpg"
+    },
+    {
+      "category": "series",
+      "id": "club-57",
+      "title": "Club 57",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/club-57/poster.webp",
+      "ratio": 0.667,
+      "sha": "4ae0fe891af7073410eee888045ec672616cd5d5ceda4d141b47c28319fdc816",
+      "source": "https://image.tmdb.org/t/p/original/juvqXhMrhjRLQxJDy5cXW4ySdzN.jpg"
+    },
+    {
+      "category": "series",
+      "id": "com-carinho-kitty",
+      "title": "Com Carinho, Kitty",
+      "size": [
+        600,
+        888
+      ],
+      "file": "assets/series/com-carinho-kitty/poster.webp",
+      "ratio": 0.676,
+      "sha": "7b54421291183d919021e6ee824e140b685729076e5b2410f029c7c1dfb4b9ea",
+      "source": "https://image.tmdb.org/t/p/original/hxvTdKAwv27PUfpXOQp6AwWr6V.jpg"
+    },
+    {
+      "category": "series",
+      "id": "cumplices-de-um-resgate",
+      "title": "Cúmplices de um Resgate",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/cumplices-de-um-resgate/poster.webp",
+      "ratio": 0.667,
+      "sha": "8076544cc970ecd3327ae3351a6e427a204d447fe7e7b7f1dce9db43f1dcfcad",
+      "source": "https://image.tmdb.org/t/p/original/nZJcJJ8ZSItxZZOb70mKVXs0TyX.jpg"
+    },
+    {
+      "category": "series",
+      "id": "cutie-pie",
+      "title": "Cutie Pie",
+      "size": [
+        760,
+        1108
+      ],
+      "file": "assets/series/cutie-pie/poster.webp",
+      "ratio": 0.686,
+      "sha": "9165586462b4d96959ece5fc4b2c6cf1af2ef4703ae1f1dbe4539904a62a3e53",
+      "source": "https://static.tvmaze.com/uploads/images/original_untouched/394/985105.jpg"
+    },
+    {
+      "category": "series",
+      "id": "cutie-pie-2-you",
+      "title": "Cutie Pie 2 You",
+      "size": [
+        760,
+        1099
+      ],
+      "file": "assets/series/cutie-pie-2-you/poster.webp",
+      "ratio": 0.692,
+      "sha": "625289fe6d5a3a60a49e1a71571994898b7a5e585f53039460bdddcdeb410e69",
+      "source": "https://m.media-amazon.com/images/M/MV5BYzRlNDE1YjAtMmNmZi00YjcwLTg1Y2EtOTQyYTg5NTc2MGJkXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"
+    },
+    {
+      "category": "series",
+      "id": "dance-academy",
+      "title": "Dance Academy",
+      "size": [
+        600,
+        889
+      ],
+      "file": "assets/series/dance-academy/poster.webp",
+      "ratio": 0.675,
+      "sha": "70607ac74274c831629f8d8df4f05e8357d5b71a12cb8acaac7fdc853e6f1dc4",
+      "source": "https://image.tmdb.org/t/p/original/tyPo4AxpBihVzJEStJlFxoj1Fdx.jpg"
+    },
+    {
+      "category": "series",
+      "id": "de-volta-aos-15",
+      "title": "De Volta aos 15",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/de-volta-aos-15/poster.webp",
+      "ratio": 0.667,
+      "sha": "5ca671bb2dcd650174cde5aa5178d40f6a3caf3823e9a16d4152e4069d16cc45",
+      "source": "https://image.tmdb.org/t/p/original/yq7gYEYHU3u4UtlpqqX4kGa7SR7.jpg"
+    },
+    {
+      "category": "series",
+      "id": "doctor-who",
+      "title": "Doctor Who (2005)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/doctor-who/poster.webp",
+      "ratio": 0.667,
+      "sha": "b7955409068c201d87b3c0d7172bf76e98047b53134ded32b302dcb01d13474a",
+      "source": ""
+    },
+    {
+      "category": "series",
+      "id": "drama-total",
+      "title": "Drama Total",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/drama-total/poster.webp",
+      "ratio": 0.667,
+      "sha": "372069931e98d02c0b32980f0e5a4eb95dcfdccc9367031f2a9dc54452aefcd2",
+      "source": "https://image.tmdb.org/t/p/original/1kUX6s5XIHWLPCHF9wyZFyOY5LF.jpg"
+    },
+    {
+      "category": "series",
+      "id": "duang-with-you",
+      "title": "Duang With You",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/duang-with-you/poster.webp",
+      "ratio": 0.667,
+      "sha": "2a21caa29dd648b1a722ea15006d531e930c753a3a6a646e49ddf59e3775c86c",
+      "source": "https://image.tmdb.org/t/p/original/n8l1s9pH6S6KLsmeGRLmYE8g9Cq.jpg"
+    },
+    {
+      "category": "series",
+      "id": "estilhacos",
+      "title": "Estilhaços (The Shards)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/estilhacos/poster.webp",
+      "ratio": 0.667,
+      "sha": "ef80208341648e1729ce660a74f2b78cd76fef6e9d11de4063d33cc0458ed236",
+      "source": ""
+    },
+    {
+      "category": "series",
+      "id": "eu-nunca",
+      "title": "Eu Nunca...",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/eu-nunca/poster.webp",
+      "ratio": 0.667,
+      "sha": "c8b23993f9ca02d46ae00b2ac531063268b91207c07ff2fd9cb24b256198c0a4",
+      "source": "https://image.tmdb.org/t/p/original/l3uS5KSvEL91nJfTprx9oyl2Y2r.jpg"
+    },
+    {
+      "category": "series",
+      "id": "ever-after-high",
+      "title": "Ever After High",
+      "size": [
+        600,
+        800
+      ],
+      "file": "assets/series/ever-after-high/poster.webp",
+      "ratio": 0.75,
+      "sha": "aa4ee74e809b50561c7489811026b0d676e8a857f4e106b90c22527ef8a605b3",
+      "source": "https://image.tmdb.org/t/p/original/z0QvSo9CBIZvUOCoPqPiewhoFum.jpg"
+    },
+    {
+      "category": "series",
+      "id": "fate-saga-winx",
+      "title": "Fate: A Saga Winx",
+      "size": [
+        600,
+        889
+      ],
+      "file": "assets/series/fate-saga-winx/poster.webp",
+      "ratio": 0.675,
+      "sha": "5eb6110807f9988193e87e9a2b842209f8c2d09fef0af73f62902b752936f681",
+      "source": "https://image.tmdb.org/t/p/original/iTBhAEoWxjmG2I6BQ9K85pTd1aq.jpg"
+    },
+    {
+      "category": "series",
+      "id": "garota-de-fora",
+      "title": "Garota de Fora",
+      "size": [
+        600,
+        882
+      ],
+      "file": "assets/series/garota-de-fora/poster.webp",
+      "ratio": 0.68,
+      "sha": "49c677e5ac3d6bf5c84efdfb4155495f9dffd564913cef51e651f2513bb3c54b",
+      "source": "https://image.tmdb.org/t/p/original/kb3O6BtHw4duUGbXBpPskuPTzd2.jpg"
+    },
+    {
+      "category": "series",
+      "id": "gelboys",
+      "title": "GELBOYS",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/gelboys/poster.webp",
+      "ratio": 0.667,
+      "sha": "ff5e04af5cdc414e596184f12de988d935f9a7e1b88ef7638e032cfc2f92ff4c",
+      "source": "https://image.tmdb.org/t/p/original/kfgAUxIsN4KPRuiogFMapKQXrv7.jpg"
+    },
+    {
+      "category": "series",
+      "id": "gilmore-girls",
+      "title": "Gilmore Girls",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/gilmore-girls/poster.webp",
+      "ratio": 0.667,
+      "sha": "43ce00e9ab57a46701674f314a5d4f100ddf430be9dfa753afe680e7be8c7120",
+      "source": "https://image.tmdb.org/t/p/original/7rZyumpnFFK8c5jaP06OeeuwuJK.jpg"
+    },
+    {
+      "category": "series",
+      "id": "given",
+      "title": "Given",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/given/poster.webp",
+      "ratio": 0.667,
+      "sha": "b14ae02ce2fac1e5e326cd882bf014f50dba0a19044582ad9d1aa25584a9c674",
+      "source": "https://image.tmdb.org/t/p/original/3ZVN5YqiA0L6drhPb0hxWpZ3Jyf.jpg"
+    },
+    {
+      "category": "series",
+      "id": "glee",
+      "title": "Glee",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/glee/poster.webp",
+      "ratio": 0.667,
+      "sha": "72876ae716117e4feb734f1ee8973eaf32c8cc30b16ade8edd422aa628edeefe",
+      "source": "https://image.tmdb.org/t/p/original/9WlKHB3lmqMmxO1SfL6MVOJxKPP.jpg"
+    },
+    {
+      "category": "series",
+      "id": "grachi",
+      "title": "Grachi",
+      "size": [
+        600,
+        889
+      ],
+      "file": "assets/series/grachi/poster.webp",
+      "ratio": 0.675,
+      "sha": "2f3b170bfb47b6d6fa45dc37755136f1a28e2dd5e842e1ca3a107e3a2edf6991",
+      "source": "https://image.tmdb.org/t/p/original/bNrwjZ1ANGP2NGHHzEVISPigkx3.jpg"
+    },
+    {
+      "category": "series",
+      "id": "h2o-meninas-sereias",
+      "title": "H2O: Meninas Sereias",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/h2o-meninas-sereias/poster.webp",
+      "ratio": 0.667,
+      "sha": "15bf44dccdb4a6cdd93477c59dc4ed15359cfcf622574b54da3f074fa40e2c47",
+      "source": "https://image.tmdb.org/t/p/original/jXVXk15LqBltC7XFi6ZJLV9cBb7.jpg"
+    },
+    {
+      "category": "series",
+      "id": "heartstopper",
+      "title": "Heartstopper",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/heartstopper/poster.webp",
+      "ratio": 0.667,
+      "sha": "2d324b892a755dcc26e5b58a5802a4f48aa4a12898a44f78bfa44f1b3f0e8245",
+      "source": "https://image.tmdb.org/t/p/original/dQc0QbDiHjGmWxTfKtBgYtS4bj5.jpg"
+    },
+    {
+      "category": "series",
+      "id": "high-school-musical-the-series",
+      "title": "High School Musical: The Musical: The Series",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/high-school-musical-the-series/poster.webp",
+      "ratio": 0.667,
+      "sha": "b2eb78f49e5d80e6ec62f176c16b0029bb8a0a8d80bd278b86bf4723461effd9",
+      "source": "https://m.media-amazon.com/images/M/MV5BN2I0ZmE1ZTItZDVhYy00Nzk0LWIxMmUtMjBkZGRjMDZiMDY4XkEyXkFqcGc%40._V1_.jpg"
+    },
+    {
+      "category": "series",
+      "id": "icarly",
+      "title": "iCarly",
+      "size": [
+        2000,
+        3000
+      ],
+      "file": "assets/series/icarly/poster.webp",
+      "ratio": 0.667,
+      "sha": "d5b44aab1be7e4fee8312a8d76d2dcecad21e5ffd97ade76411bab6a1455c865",
+      "source": "https://m.media-amazon.com/images/M/MV5BYjA2ODgyYWYtNTk1ZS00YzhlLTk4MTEtNmUyZWMxNjlkOTAxXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"
+    },
+    {
+      "category": "series",
+      "id": "insatiable",
+      "title": "Insatiable",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/insatiable/poster.webp",
+      "ratio": 0.667,
+      "sha": "e71ad77f0f1e74e63d93b4c4e82afde52616330575a4c5fe399178ba0c93b023",
+      "source": "https://image.tmdb.org/t/p/original/xp6xu5zTDRc6KNOyd2sMjDd92gx.jpg"
+    },
+    {
+      "category": "series",
+      "id": "juacas",
+      "title": "Juacas",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/juacas/poster.webp",
+      "ratio": 0.667,
+      "sha": "8b322efee12e5e1feabe07c60494319f2b1910611cf591157ca7795748f1b3cc",
+      "source": "https://artworks.thetvdb.com/banners/v4/series/330729/posters/6288bd5dc3730.jpg"
+    },
+    {
+      "category": "series",
+      "id": "julie-and-the-phantoms",
+      "title": "Julie and the Phantoms",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/julie-and-the-phantoms/poster.webp",
+      "ratio": 0.667,
+      "sha": "879adf5103aee393a14766e3903755ee281e849d966c64ce47f6a2ee40425e7f",
+      "source": "https://static.tvmaze.com/uploads/images/original_untouched/269/674832.jpg"
+    },
+    {
+      "category": "series",
+      "id": "julie-e-os-fantasmas",
+      "title": "Julie e os Fantasmas",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/julie-e-os-fantasmas/poster.webp",
+      "ratio": 0.667,
+      "sha": "4d31777bb80ab85cd8c40084b8450f29e7f04e3c95e7cb54f5a6614218653a68",
+      "source": "https://m.media-amazon.com/images/M/MV5BMmEwNGRjYWItMWFmNS00MjFjLTk5YTUtMjVkZjQ2YzJkZTBkXkEyXkFqcGc%40._V1_.jpg"
+    },
+    {
+      "category": "series",
+      "id": "kallys-mashup",
+      "title": "Kally's Mashup",
+      "size": [
+        600,
+        882
+      ],
+      "file": "assets/series/kallys-mashup/poster.webp",
+      "ratio": 0.68,
+      "sha": "3f613ae5f5773bf3ba8fe6ba15e69b03ad836ff41d04f92c63f5b9cda321c4b7",
+      "source": "https://artworks.thetvdb.com/banners/posters/335727-2.jpg"
+    },
+    {
+      "category": "series",
+      "id": "khemjira",
+      "title": "Khemjira",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/khemjira/poster.webp",
+      "ratio": 0.667,
+      "sha": "faad993659eeb27a858d2ef9c15457db52fc787a00ddf3d172cd0aeee85fa401",
+      "source": "https://image.tmdb.org/t/p/original/9TERSwWwKzmnH87rcKcpkTvEvGK.jpg"
+    },
+    {
+      "category": "series",
+      "id": "khemjira-forever",
+      "title": "Khemjira Forever",
+      "size": [
+        600,
+        338
+      ],
+      "file": "assets/series/khemjira-forever/poster.webp",
+      "ratio": 1.775,
+      "sha": "46ea5b8c0b4aebb16b8b6a0357edb3dd080c5e7249c87d8986183615a104d618",
+      "source": "https://i.ytimg.com/vi/aTi9XvIr66Q/hqdefault.jpg"
+    },
+    {
+      "category": "series",
+      "id": "la-banda",
+      "title": "La Banda",
+      "size": [
+        600,
+        600
+      ],
+      "file": "assets/series/la-banda/poster.webp",
+      "ratio": 1.0,
+      "sha": "829bc2e2ae8436b3ca7bc5a1801e1940699a4ea22dbca8da6f4cd05464217335",
+      "source": "https://static.wixstatic.com/media/cb2eac_43a684d0dc504750b8729312967d6210.png/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_90/cb2eac_43a684d0dc504750b8729312967d6210.png"
+    },
+    {
+      "category": "series",
+      "id": "la-reina-del-flow",
+      "title": "La Reina del Flow",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/la-reina-del-flow/poster.webp",
+      "ratio": 0.667,
+      "sha": "5b56ade8a9315fbc196c1dda87358ab3d32c2f0c9c325f0494c86ffcaadbd6a4",
+      "source": "https://artworks.thetvdb.com/banners/v4/series/348726/posters/6967a38b5fe35.jpg"
+    },
+    {
+      "category": "series",
+      "id": "love-stage",
+      "title": "Love Stage!!",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/love-stage/poster.webp",
+      "ratio": 0.667,
+      "sha": "b62a0f266f7991c4d520a64bfcd14def9025db6ecf02c2defd41644a138fa42d",
+      "source": "https://image.tmdb.org/t/p/original/iBUntaUPEIEfinayHY2Zjqehn59.jpg"
+    },
+    {
+      "category": "series",
+      "id": "love-victor",
+      "title": "Love, Victor",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/love-victor/poster.webp",
+      "ratio": 0.667,
+      "sha": "db6e07c833f520baab4a72c17c360d6f40093042be56b923abbc96e7f87c65af",
+      "source": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak%3D/v3/t/assets/p18286491_b_v12_ab.jpg"
+    },
+    {
+      "category": "series",
+      "id": "mako-mermaids",
+      "title": "Mako Mermaids",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/mako-mermaids/poster.webp",
+      "ratio": 0.667,
+      "sha": "ef423dae39b6d249980a7971c543c00a390798c5e13297a794e33958d4f9f1ca",
+      "source": "https://image.tmdb.org/t/p/original/uGlggveJaXzDnNP8T4Pk3ajSfGF.jpg"
+    },
+    {
+      "category": "series",
+      "id": "malhacao-2002",
+      "title": "Malhação 2002",
+      "size": [
+        600,
+        338
+      ],
+      "file": "assets/series/malhacao-2002/poster.webp",
+      "ratio": 1.775,
+      "sha": "d4578acaedd1ed8007850156ef3ffcf765e12a3405aa001cecb9cbc67443cbe0",
+      "source": "https://s2-gshow.glbimg.com/x4331CMW2RFUlRoEQNSGq1N4GJ8%3D/0x0%3A690x570/984x0/smart/filters%3Astrip_icc%28%29/s.glbimg.com/et/gs/f/original/2015/08/26/pedro_e_kailani.jpg"
+    },
+    {
+      "category": "series",
+      "id": "malhacao-2018",
+      "title": "Malhação 2018",
+      "size": [
+        600,
+        600
+      ],
+      "file": "assets/series/malhacao-2018/poster.webp",
+      "ratio": 1.0,
+      "sha": "140d4235c9e45f3131b63f6dc5cf46dc45a32b43af8499648b3ef3377920afe6",
+      "source": "https://www.agenciadw3.com.br/landingpage/storage/app/public/pictures/XhUKm7vK1yZzRqyQsZBUp1hrjXvV1zP3qDJbn4HO.png"
+    },
+    {
+      "category": "series",
+      "id": "maxton-hall",
+      "title": "Maxton Hall",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/maxton-hall/poster.webp",
+      "ratio": 0.667,
+      "sha": "8454711979b7c7880d60cff8a8cf319140053daf7ce4f61573e436bde21cc47c",
+      "source": "https://cdn.moviepilot.de/files/4be8e788363c6d1c3ac4b930d38608c93882672967fcc29487b822f625c3/copyright/SYMU_S1_KeyArt_PRE_PR_1080x1350_PV_Split_Screen.jpg"
+    },
+    {
+      "category": "series",
+      "id": "me-encontre-em-paris",
+      "title": "Me Encontre em Paris",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/me-encontre-em-paris/poster.webp",
+      "ratio": 0.667,
+      "sha": "e9b17a3494749e7538c08c5212e42aacc9da730af57b9692786e428449e78057",
+      "source": "https://image.tmdb.org/t/p/original/cTPbaX8pMZSlpqwQMLoe6WqcFWU.jpg"
+    },
+    {
+      "category": "series",
+      "id": "miraculous",
+      "title": "Miraculous: As Aventuras de Ladybug",
+      "size": [
+        600,
+        899
+      ],
+      "file": "assets/series/miraculous/poster.webp",
+      "ratio": 0.667,
+      "sha": "64ffb19c81957e023358ee523d3910daf8adea9047b76e36016f6c0274d70b51",
+      "source": "https://images.justwatch.com/poster/307104681/s718/miraculous-tales-of-ladybug-and-cat-noir.jpg"
+    },
+    {
+      "category": "series",
+      "id": "my-golden-blood",
+      "title": "My Golden Blood",
+      "size": [
+        600,
+        899
+      ],
+      "file": "assets/series/my-golden-blood/poster.webp",
+      "ratio": 0.667,
+      "sha": "012cdd3331020b07200da2f8ce9dcf26883fc653e943349d01d11bf3e4598770",
+      "source": "https://image.tmdb.org/t/p/original/mxAOiCe411AXtu8Xnou0LStI2rB.jpg"
+    },
+    {
+      "category": "series",
+      "id": "ninguem-ta-olhando",
+      "title": "Ninguém Tá Olhando",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/ninguem-ta-olhando/poster.webp",
+      "ratio": 0.667,
+      "sha": "385e2e6fd1fc933a223c4484d77e30c5f757d9c6524e346cb1fe7536a20ebd4c",
+      "source": "https://br.web.img3.acsta.net/pictures/19/12/02/11/59/4699997.jpg"
+    },
+    {
+      "category": "series",
+      "id": "noobes",
+      "title": "Noobes",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/noobes/poster.webp",
+      "ratio": 0.667,
+      "sha": "b8273db2d4088a17f629ef1cf1375166dd4a19590a917f01c29ecfc56dc5f64c",
+      "source": "https://4.bp.blogspot.com/-oQqqZHwq8bs/W562_2cM6ZI/AAAAAAAA-wk/UZQvz9n_U4cPu_ZtuOkqRQzbuke8TO4RgCLcBGAs/s1600/Noobees-Cast-Stars-Characters-Noobees-Flyer-Promo-N00bees-Nickelodeon-Latin-America-Nick-Latinoamerica-Mediapro-Group-eSports-Team.jpg"
+    },
+    {
+      "category": "series",
+      "id": "o-amor-da-minha-vida",
+      "title": "O Amor da Minha Vida",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/o-amor-da-minha-vida/poster.webp",
+      "ratio": 0.667,
+      "sha": "965554f8034791cb3ccf3f7b657af2f29cb242fa140927032eb5b59c26dbeb47",
+      "source": "https://static1.purepeople.com.br/uploads/7d/6d/f6/d1/206f1e170e87135f-1200x0-1.jpeg"
+    },
+    {
+      "category": "series",
+      "id": "o-show-dos-looney-tunes",
+      "title": "O Show dos Looney Tunes",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/o-show-dos-looney-tunes/poster.webp",
+      "ratio": 0.667,
+      "sha": "56df5780748b536a817dd4282183838b1eb46a035d9ba24eacb5953b02d38858",
+      "source": "https://image.tmdb.org/t/p/original/gPOVmIJiixpsP54il7ckEQQukR0.jpg"
+    },
+    {
+      "category": "series",
+      "id": "o-verao-que-mudou-a-minha-vida",
+      "title": "O Verão que Mudou a Minha Vida",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/o-verao-que-mudou-a-minha-vida/poster.webp",
+      "ratio": 0.667,
+      "sha": "426b7ebdb4e37c251621c079e9dce4c7259d41069ba5eea17c1c1899746cb42a",
+      "source": "https://hips.hearstapps.com/hmg-prod/images/sitp-s1-skey-art-646e4f6d03709.jpg"
+    },
+    {
+      "category": "series",
+      "id": "off-campus",
+      "title": "Off Campus",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/off-campus/poster.webp",
+      "ratio": 0.667,
+      "sha": "b36f3519d5543c1b099687b5ffb0c57fb7ccd779caa1135a4224993e4994ff08",
+      "source": "https://s.yimg.com/ny/api/res/1.2/1ubDeoYj2sMMeAhIfTgI6Q--/YXBwaWQ9aGlnaGxhbmRlcjt3PTI0MDA7aD0zNjAwO2NmPXdlYnA-/https%3A/media.zenfs.com/en/deadline.com/f1b72318ea83152c0f2f454cd215aab0"
+    },
+    {
+      "category": "series",
+      "id": "once-upon-a-time",
+      "title": "Once Upon a Time",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/once-upon-a-time/poster.webp",
+      "ratio": 0.667,
+      "sha": "836da8eb42b4bd71746338c70edfb412ced2f4c0a016ccd78061fed249e389bd",
+      "source": "https://media.senscritique.com/media/000006479859/source_big/Once_Upon_a_Time.jpg"
+    },
+    {
+      "category": "series",
+      "id": "one-piece",
+      "title": "One Piece",
+      "size": [
+        600,
+        901
+      ],
+      "file": "assets/series/one-piece/poster.webp",
+      "ratio": 0.666,
+      "sha": "fb4b6a1643f36c74859d9291170f11d75aeb8e4564e68b3f80ad83b4fc986f41",
+      "source": "https://media.thepopverse.com/media/one-piece_8jatvkx-ylmeel3e2hvejg2ji3blbvi102.jpg"
+    },
+    {
+      "category": "series",
+      "id": "only-friends",
+      "title": "Only Friends",
+      "size": [
+        2000,
+        3000
+      ],
+      "file": "assets/series/only-friends/poster.webp",
+      "ratio": 0.667,
+      "sha": "cc4ef6607f25038ca731bf8f7b516cf9e530b4e3d29627fb3fb16d49e07f131f",
+      "source": "https://image.tmdb.org/t/p/w600_and_h900_face/9RgM3uOPOmQ9ipzyom25WLC3hpk.jpg"
+    },
+    {
+      "category": "series",
+      "id": "outer-banks",
+      "title": "Outer Banks",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/outer-banks/poster.webp",
+      "ratio": 0.667,
+      "sha": "4ba2a5c29e01af56266cb4b7373c1e53747d38691e35147d7aa4ae083fe4cfb3",
+      "source": "https://www.whats-on-netflix.com/wp-content/uploads/covers-2024/outerbanks.jpeg"
+    },
+    {
+      "category": "series",
+      "id": "rebelde-brasil",
+      "title": "Rebelde Brasil",
+      "size": [
+        600,
+        882
+      ],
+      "file": "assets/series/rebelde-brasil/poster.webp",
+      "ratio": 0.68,
+      "sha": "64d25b99e9f8f4730a24def7b186574566b3ca6936c1a9121e4700e8100fba57",
+      "source": "https://artworks.thetvdb.com/banners/v4/series/301280/posters/6095d3125c5e1.jpg"
+    },
+    {
+      "category": "series",
+      "id": "rebelde-netflix",
+      "title": "Rebelde Netflix",
+      "size": [
+        600,
+        882
+      ],
+      "file": "assets/series/rebelde-netflix/poster.webp",
+      "ratio": 0.68,
+      "sha": "ff4273eceb2310e4903752adeba551d3bd6b91fb797838e9ec4e7d0927d33837",
+      "source": "https://cdn.moviepilot.de/files/396b894d81c033cc716e6d0b7516613c5b9e1919f1952c88aba0223be533/copyright/rebelde_xlg.jpg"
+    },
+    {
+      "category": "series",
+      "id": "sakura-card-captor",
+      "title": "Sakura Card Captors",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/sakura-card-captor/poster.webp",
+      "ratio": 0.667,
+      "sha": "f074bbf12e769b884ac535c43c022f5078f6ba28c3b017e24b790dd9e5d4951a",
+      "source": "https://image.tmdb.org/t/p/original/dj0uI34MOkZMTE233tfRebs0YYx.jpg"
+    },
+    {
+      "category": "series",
+      "id": "screen-queens",
+      "title": "Scream Queens",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/screen-queens/poster.webp",
+      "ratio": 0.667,
+      "sha": "22de875e3c33733eeb125126dab0ed908a5bc80c204e3c1bc88d37a1620fa8ed",
+      "source": "https://img.betaseries.com/Hf3AVOMRF4lNvjd-06JwKm0Gcwk%3D/600x900/smart/https%3A%2F%2Fpictures.betaseries.com%2Ffonds%2Fposter%2F8ba2d4fefd839723c32559cb266c0d63.jpg"
+    },
+    {
+      "category": "series",
+      "id": "shadowhunters",
+      "title": "Shadowhunters",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/shadowhunters/poster.webp",
+      "ratio": 0.667,
+      "sha": "5673ca682c3231f1d55d94edd8b094f6b6ef9e7b14fed7249116f5bea0c71936",
+      "source": "https://media.thecherrypicks.com/images/CHERRYPICKS-SHADOWHUNTERS-POSTER.max-800x1200.jpg"
+    },
+    {
+      "category": "series",
+      "id": "soy-luna",
+      "title": "Sou Luna",
+      "size": [
+        600,
+        848
+      ],
+      "file": "assets/series/soy-luna/poster.webp",
+      "ratio": 0.708,
+      "sha": "7430868bfb0484eb88c70776d1e57d734c565aa18526af3eee7ad2ed6fe676f6",
+      "source": "https://m.media-amazon.com/images/M/MV5BYTcwOTJmYmYtMjk3Zi00YTVhLWEzODktYzA0NjU1NzU0MjJiXkEyXkFqcGc%40._V1_.jpg"
+    },
+    {
+      "category": "series",
+      "id": "soy-luna-de-volta-a-pista",
+      "title": "Sou Luna: De Volta à Pista",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/soy-luna-de-volta-a-pista/poster.webp",
+      "ratio": 0.667,
+      "sha": "30b896c43f58ddb3260b4c8723ac8e79c2c0f2eb28eda2cd4a936a8c52e6cfd6",
+      "source": "https://image.tmdb.org/t/p/original/xUxcEvKSvR1q70AZbwij1ePWuwZ.jpg"
+    },
+    {
+      "category": "series",
+      "id": "supergirl",
+      "title": "Supergirl",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/supergirl/poster.webp",
+      "ratio": 0.667,
+      "sha": "400901ea59e9ba93baac42ba35a43b9c9bd4062081f073ded185d8df7a6e6aa7",
+      "source": "https://media.senscritique.com/media/000020323321/0/supergirl.jpg"
+    },
+    {
+      "category": "series",
+      "id": "thame-e-po",
+      "title": "Thame e Po",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/thame-e-po/poster.webp",
+      "ratio": 0.667,
+      "sha": "9bb91a4c1704ad40d4d8712c8f746e0e8c238fdc0cbfeef8822d3b408305ff35",
+      "source": "https://mellow975.mcot.net/uploads/media/media_240420241531116628c34f77248.jpeg"
+    },
+    {
+      "category": "series",
+      "id": "the-glee-project",
+      "title": "The Glee Project",
+      "size": [
+        600,
+        899
+      ],
+      "file": "assets/series/the-glee-project/poster.webp",
+      "ratio": 0.667,
+      "sha": "11a7abe85fe4c3a52e541ffe39a4b6f57a7625d4f8a51c38dbb36180d427f63e",
+      "source": "https://artworks.thetvdb.com/banners/posters/221391-1.jpg"
+    },
+    {
+      "category": "series",
+      "id": "the-next-prince",
+      "title": "The Next Prince",
+      "size": [
+        2000,
+        3000
+      ],
+      "file": "assets/series/the-next-prince/poster.webp",
+      "ratio": 0.667,
+      "sha": "f2fef827d5317c856c4740a213bc2234a55735628b08b120f03180eec6d4d64c",
+      "source": "https://m.media-amazon.com/images/M/MV5BYzVlZTcxMDctODlkNS00ZTkxLTk2YmUtODU0MDgzMzY3NDY4XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg"
+    },
+    {
+      "category": "series",
+      "id": "the-vampire-diaries",
+      "title": "The Vampire Diaries",
+      "size": [
+        600,
+        837
+      ],
+      "file": "assets/series/the-vampire-diaries/poster.webp",
+      "ratio": 0.717,
+      "sha": "ff84f8a5b7654503fca297b2c15846a6c5817c492b62a2ee7ee18dc4feccf3ef",
+      "source": "https://m.media-amazon.com/images/M/MV5BMmZkODI0N2MtZmE2Yi00NjdiLTkyYzItNjU4Njk3YjQwMmRlXkEyXkFqcGc%40._V1_.jpg"
+    },
+    {
+      "category": "series",
+      "id": "totalmente-demais",
+      "title": "Totalmente Demais",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/totalmente-demais/poster.webp",
+      "ratio": 0.667,
+      "sha": "c2ee255fb167311373984269c22ea4496c2e81654b153a6f2ca1abb321cc1614",
+      "source": "https://ilarge.lisimg.com/image/28471603/740full-totalmente-demais-cover.jpg"
+    },
+    {
+      "category": "series",
+      "id": "uma-bundinha-sexy",
+      "title": "Uma Bundinha Sexy",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/uma-bundinha-sexy/poster.webp",
+      "ratio": 0.667,
+      "sha": "d2ad73cadbebfb471397815ee678348b081c06367f736786f8d4062229839fdb",
+      "source": "https://image.tmdb.org/t/p/original/82kmYM4Q6YtBrWjHu8563Oljyz4.jpg"
+    },
+    {
+      "category": "series",
+      "id": "vicky-rpm",
+      "title": "Vicky RPM",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/vicky-rpm/poster.webp",
+      "ratio": 0.667,
+      "sha": "06acf6072844566089471178fe305fc238ead50a93d320762a1380306c60d97f",
+      "source": "https://pics.filmaffinity.com/Vikki_RPM_TV_Series-217858674-large.jpg"
+    },
+    {
+      "category": "series",
+      "id": "victorious",
+      "title": "Victorious",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/victorious/poster.webp",
+      "ratio": 0.667,
+      "sha": "deae1bfaa9f4f8e7d8c4c1c40346ad3f46f9766ca0b7abd4c593d8e73a9b5474",
+      "source": "https://image.tmdb.org/t/p/original/2Jc4L48qEwN9HyzqsdaSX1BCGMJ.jpg"
+    },
+    {
+      "category": "series",
+      "id": "violetta",
+      "title": "Violetta",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/violetta/poster.webp",
+      "ratio": 0.667,
+      "sha": "7d308ae0e1908f5c9a91c78ca4847c1ddfa161d97a8740ae5070dd112451c08a",
+      "source": "https://img2.topfilmek.hu/original/b3MUGJeKakAZwQa7lNJxTP1pJmD.jpg"
+    },
+    {
+      "category": "series",
+      "id": "yo-soy-frank",
+      "title": "Yo Soy Franky",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/yo-soy-frank/poster.webp",
+      "ratio": 0.667,
+      "sha": "ea93603c792ffe48c6a84d06aa5703b554bc4d89b5a914c87af70bdc32fad392",
+      "source": "https://mx.web.img3.acsta.net/pictures/23/10/16/04/55/0907521.jpg"
+    },
+    {
+      "category": "series",
+      "id": "zoomvivor",
+      "title": "Zomvivor",
+      "size": [
+        2000,
+        3000
+      ],
+      "file": "assets/series/zoomvivor/poster.webp",
+      "ratio": 0.667,
+      "sha": "3356dcd17fe8f29c0482624557304038c07e53892075de01cffac1a59e40e51a",
+      "source": "https://m.media-amazon.com/images/M/MV5BZDc1NTljNjktMjEwMC00N2U2LTgyYjgtNjg1OThmMmMzNGUzXkEyXkFqcGc%40._V1_.jpg"
+    },
+    {
+      "category": "series",
+      "id": "rebelde-mexico-2004",
+      "title": "Rebelde (México, 2004)",
+      "size": [
+        600,
+        831
+      ],
+      "file": "assets/series/rebelde-mexico-2004/poster.webp",
+      "ratio": 0.722,
+      "sha": "2169211fb989033839cd279fe06f109f0f17427f14e7ce0c5c20ce11a39cbc08",
+      "source": "https://artworks.thetvdb.com/banners/v4/series/80401/posters/607c8dc247b65.jpg"
+    },
+    {
+      "category": "series",
+      "id": "rebelde-way-erreway",
+      "title": "Rebelde Way (Erreway)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/rebelde-way-erreway/poster.webp",
+      "ratio": 0.667,
+      "sha": "bbccf928cd7a70b2b4e609af0f9d2f3d16ad12b4ad2a29707fae3d6ffe992c90",
+      "source": "https://images.justwatch.com/poster/320936034/s718/season-2.jpg"
+    },
+    {
+      "category": "series",
+      "id": "semantic-error",
+      "title": "Semantic Error",
+      "size": [
+        600,
+        882
+      ],
+      "file": "assets/series/semantic-error/poster.webp",
+      "ratio": 0.68,
+      "sha": "647777dde52cd92d5a4e3ed030df2516c42e64798854a4cedec6175675e37d1b",
+      "source": "https://www.dramawave.de/media/2025/06/Semantic-Error.jpg"
+    },
+    {
+      "category": "series",
+      "id": "the-boyfriend-temporada-2",
+      "title": "The Boyfriend — 2ª temporada",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/the-boyfriend-temporada-2/poster.webp",
+      "ratio": 0.667,
+      "sha": "e8b8db222ea1cff9dc47aa269b8cf81cd0a6b4466be9df8ba459d12c83fea890",
+      "source": "https://ian.marieclaire.com.tw/assets/mc/202512/694E4E6715A381766739559.jpeg?format=jpg&t=auto&w=1200%2C675"
+    },
+    {
+      "category": "series",
+      "id": "hannah-montana-serie",
+      "title": "Hannah Montana (série)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/hannah-montana-serie/poster.webp",
+      "ratio": 0.667,
+      "sha": "b23165c06748d9d224931aeb3124f058770341124454aee93a7429b425915ce5",
+      "source": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak%3D/v3/t/assets/p185932_b_v8_ad.jpg"
+    },
+    {
+      "category": "series",
+      "id": "cobra-kai",
+      "title": "Cobra Kai",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/cobra-kai/poster.webp",
+      "ratio": 0.667,
+      "sha": "333d212f4aff13bba8846273421cfb6fdd8563426c8cbafb3628f05e171cbdf0",
+      "source": "https://assets.gadgets360cdn.com/pricee/assets/product/202208/cobra_kai_season_5_poster_1661843343.jpeg"
+    },
+    {
+      "category": "series",
+      "id": "destino-bl-brasileiro",
+      "title": "Destino (BL brasileiro)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/destino-bl-brasileiro/poster.webp",
+      "ratio": 0.667,
+      "sha": "1046d56ff3a9cf53505c6178d1a6944fd3ce5f59c79a3f6defb1e62f5af6f498",
+      "source": "https://i.ytimg.com/vi/3vsaY9IBH-8/maxresdefault.jpg"
+    },
+    {
+      "category": "series",
+      "id": "queer-as-folk-eua",
+      "title": "Queer as Folk (EUA, 2000)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/queer-as-folk-eua/poster.webp",
+      "ratio": 0.667,
+      "sha": "90ff7a5771b65b85ad72a953b76ac8cfde5628f59c8ffe282bc8e6ee924c0923",
+      "source": "https://m.media-amazon.com/images/M/MV5BZTkyZjA0Y2UtMzdhNy00OGQxLTgxNDYtOTE5NzE3ODA5Mzc0XkEyXkFqcGdeQXVyOTA3MTMyOTk%40._V1_FMjpg_UX1000_.jpg"
+    },
+    {
+      "category": "series",
+      "id": "a-usurpadollra",
+      "title": "A Usurpadollra",
+      "size": [
+        600,
+        400
+      ],
+      "file": "assets/series/a-usurpadollra/poster.webp",
+      "ratio": 1.5,
+      "sha": "2bcfbf05f7f1542482822e093d1623c87b319b897e027eb6a6e2e4c7babe5eea",
+      "source": "https://images.metroimg.com/2026/07/rodrigo-apresentador-protagoniza-a-usurpadollra-parodia-feita-com-ia-1.jpg"
+    },
+    {
+      "category": "series",
+      "id": "corrida-das-blogueiras-8",
+      "title": "Corrida das Blogueiras — Ano 8",
+      "size": [
+        600,
+        338
+      ],
+      "file": "assets/series/corrida-das-blogueiras-8/poster.webp",
+      "ratio": 1.775,
+      "sha": "67aab204f1c9478a515c22fec07b51e6615a3c569096ed7a141812cc63a50e82",
+      "source": "https://www.portaltela.com/s.01k8r8f7wx8pm/2026/04/corrida-das-blogueiras-8-temporada-e-confirmada-e-promete-edicao-historica.jpg"
+    },
+    {
+      "category": "series",
+      "id": "my-secret-agent-husband",
+      "title": "My Secret Agent Husband",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/my-secret-agent-husband/poster.webp",
+      "ratio": 0.667,
+      "sha": "47cd932fba9861a01555498432b8000df6f49c847de7877e0929ce1eadb79018",
+      "source": "https://artworks.thetvdb.com/banners/v4/series/452142/posters/669017a41864d.jpg"
+    },
+    {
+      "category": "series",
+      "id": "barbie-life-in-the-dreamhouse",
+      "title": "Barbie: Life in the Dreamhouse",
+      "size": [
+        600,
+        843
+      ],
+      "file": "assets/series/barbie-life-in-the-dreamhouse/poster.webp",
+      "ratio": 0.712,
+      "sha": "2f846e39c44629a2402448cdcb79d6b8416fb3c3fa4661e7e9d54f703233a7fb",
+      "source": "https://image.tmdb.org/t/p/w500/c7HIZXKDaDekFAIcWU7bxP8cTv6.jpg"
+    },
+    {
+      "category": "series",
+      "id": "american-horror-story-13",
+      "title": "American Horror Story — 13ª temporada",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/american-horror-story-13/poster.webp",
+      "ratio": 0.667,
+      "sha": "48aab3b80fe8a978d3a409a86c41e5c22367160625479cc08e3ad011e3e93eba",
+      "source": "https://pbs.twimg.com/media/HTBihHEXAAA7E97.jpg"
+    },
+    {
+      "category": "series",
+      "id": "attack-on-titan",
+      "title": "Attack on Titan",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/series/attack-on-titan/poster.webp",
+      "ratio": 0.667,
+      "sha": "b4c86195069ed08c4a80c63d4441b95a248b9ba43de2120b22f3788280519c33",
+      "source": "https://image.tmdb.org/t/p/w500/hf9LzcMFb1JkYSjCKx0au1CgSUK.jpg"
+    },
+    {
+      "category": "filmes",
+      "id": "zombies-disney-channel",
+      "title": "Zombies (Disney Channel)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/zombies-disney-channel/poster.webp",
+      "ratio": 0.667,
+      "sha": "78177d3c76927ebe66e223f99b679378e5af82721fa620a7d957d392f14ae3e8",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "zombies-2",
+      "title": "Zombies 2",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/zombies-2/poster.webp",
+      "ratio": 0.667,
+      "sha": "2237b0908a6eccbd6819ba2f115161c4a377b459ea4fd0f4d891aebae10823b2",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "viih-tube-em-enigma",
+      "title": "O Enigma — O Filme (Viih Tube)",
+      "size": [
+        500,
+        751
+      ],
+      "file": "assets/filmes/viih-tube-em-enigma/poster.webp",
+      "ratio": 0.666,
+      "sha": "69a11f3e98557f303e908607d831419f24c424d1e301a52fe5f7e172ca07395d",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "monster-high-o-filme",
+      "title": "Monster High: O Filme",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/monster-high-o-filme/poster.webp",
+      "ratio": 0.667,
+      "sha": "f9107f48b605a982da92d0466b5605bf178b4201257847e1e912626ceabf3c4f",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "descendentes",
+      "title": "Descendentes",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/descendentes/poster.webp",
+      "ratio": 0.667,
+      "sha": "2c8b06b4ddd63106f47272a9cef027e82fb112241c860d4aba42c86de9ff640e",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "descendentes-2",
+      "title": "Descendentes 2",
+      "size": [
+        600,
+        852
+      ],
+      "file": "assets/filmes/descendentes-2/poster.webp",
+      "ratio": 0.704,
+      "sha": "4edef64fe47f2818f5d744d78da9041f693dcf91c28070a92b4bbcaeb981ca4f",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "descendentes-3",
+      "title": "Descendentes 3",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/descendentes-3/poster.webp",
+      "ratio": 0.667,
+      "sha": "7e24507ff0756ebcdeac6e5e9d84e74247a988d440782909d9a438a9d0c393bb",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "descendentes-a-ascensao-de-copas",
+      "title": "Descendentes: A Ascensão de Copas",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/descendentes-a-ascensao-de-copas/poster.webp",
+      "ratio": 0.667,
+      "sha": "5f09844253e4d2fbfc50e3503675da6486f7293d71fb8b8a556cb74b1d246830",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "descendentes-5",
+      "title": "Descendentes: País das Maravilhas Malvado",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/descendentes-5/poster.webp",
+      "ratio": 0.667,
+      "sha": "719a5b86068a1b61cd08bd1b0720dbb39adca888f44a3a362404fd7d338b90f0",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "mamma-mia",
+      "title": "Mamma Mia!",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/mamma-mia/poster.webp",
+      "ratio": 0.667,
+      "sha": "23a3af9cd316a9616bb5717e099250a727a680f309ffced251e6b8668df845df",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "barbie-a-princesa-e-a-popstar",
+      "title": "Barbie: A Princesa e a Popstar",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/barbie-a-princesa-e-a-popstar/poster.webp",
+      "ratio": 0.667,
+      "sha": "9fd6156e49f84ed27a36ef1cfa6f6bec073116894056a1a740a746a28bcb25d4",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "tini-depois-de-violetta",
+      "title": "Tini: Depois de Violetta",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/tini-depois-de-violetta/poster.webp",
+      "ratio": 0.667,
+      "sha": "d70d7bb0926d0d9db0832ffc3a89e2eaa6f9ba16848577653615b5b76244425b",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "princesinha-sofia-elena-e-o-segredo-de-avalor",
+      "title": "Princesinha Sofia: Elena e o Segredo de Avalor",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/princesinha-sofia-elena-e-o-segredo-de-avalor/poster.webp",
+      "ratio": 0.667,
+      "sha": "330fb1fe16e045dfa7b6e1e13d8d4e659994e42fcda739992246d602e4c2b729",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "mamma-mia-la-vamos-nos-de-novo",
+      "title": "Mamma Mia! Lá Vamos Nós de Novo",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/mamma-mia-la-vamos-nos-de-novo/poster.webp",
+      "ratio": 0.667,
+      "sha": "e2a4f8eb188ae4047143d7081a420af9175e36d7e96e6ff4a7a792e7f8d38466",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "hannah-montana-especial-de-20-aniversario",
+      "title": "Hannah Montana: Especial de 20º Aniversário",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/hannah-montana-especial-de-20-aniversario/poster.webp",
+      "ratio": 0.667,
+      "sha": "b7bc628c9de45ab3e094aa79106b9aca8c3bf9c31ef39213f8344e1f61000ea9",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "lemonade-mouth",
+      "title": "Lemonade Mouth",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/lemonade-mouth/poster.webp",
+      "ratio": 0.667,
+      "sha": "f2b6abfd8c3099c89056b9c78bd51c24aea40e08602fb71c30aa1dbb3a768549",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "bia-um-mundo-do-avesso",
+      "title": "Bia: Um Mundo do Avesso",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/bia-um-mundo-do-avesso/poster.webp",
+      "ratio": 0.667,
+      "sha": "0870bc7ffee99d0c8eb906507f8ad7ffa6c5989dec6230592e830067bb6f4aef",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "zombies-3",
+      "title": "Zombies 3",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/zombies-3/poster.webp",
+      "ratio": 0.667,
+      "sha": "531f2c4c4732c04d76cee075da1e2391d801e70e02f81bd80681159385c64be8",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "after-sundown",
+      "title": "After Sundown",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/after-sundown/poster.webp",
+      "ratio": 0.667,
+      "sha": "df0b7631959191abeb61a9ab5d131cf438a56f8e96d7287531dbefead4133311",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "zombies-4-dawn-of-the-vampires",
+      "title": "Zombies 4: Dawn of the Vampires",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/zombies-4-dawn-of-the-vampires/poster.webp",
+      "ratio": 0.667,
+      "sha": "7c4e72497a9467746187ccd2b5c09f4e16ff94f780df195cf49b5faecf638654",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-bailarina-ballerina",
+      "title": "A Bailarina (Ballerina)",
+      "size": [
+        600,
+        868
+      ],
+      "file": "assets/filmes/a-bailarina-ballerina/poster.webp",
+      "ratio": 0.691,
+      "sha": "b6f6573d98523f7362cde45a2fcdd1f0e58404efdd1f5e46d87bba488f32b30e",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "sabrina",
+      "title": "Sabrina",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/sabrina/poster.webp",
+      "ratio": 0.667,
+      "sha": "88c2f3f5b2894311bfb2c58639bdcce733f6ccf0fc357d2f589988221e523513",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "como-criar-o-garoto-perfeito",
+      "title": "Como Criar o Garoto Perfeito",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/como-criar-o-garoto-perfeito/poster.webp",
+      "ratio": 0.667,
+      "sha": "4f1958316ea789b417dfca16fc5c5c9b1ef16f7e1c60597d9437b2d73c5582ac",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "o-fabricante-de-lagrimas",
+      "title": "O Fabricante de Lágrimas",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/o-fabricante-de-lagrimas/poster.webp",
+      "ratio": 0.667,
+      "sha": "3392e00b14e63f80eeaca0ef7680a10b651db99ad79d43f8901049595e3a49ca",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-nova-cinderela-se-o-sapato-encaixar",
+      "title": "A Nova Cinderela: Se o Sapato Encaixar",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-nova-cinderela-se-o-sapato-encaixar/poster.webp",
+      "ratio": 0.667,
+      "sha": "4812cbd6e061e31d7842e65428ce0626f947a186b1877e7ad7829753d860f335",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-nova-cinderela",
+      "title": "A Nova Cinderela",
+      "size": [
+        600,
+        869
+      ],
+      "file": "assets/filmes/a-nova-cinderela/poster.webp",
+      "ratio": 0.69,
+      "sha": "9e82b5410e3eca279446512c7aff6efe2ac50ed07bd57022dfdd68fba0f4ad34",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "cinderela-disney-1950",
+      "title": "Cinderela (Disney, 1950)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/cinderela-disney-1950/poster.webp",
+      "ratio": 0.667,
+      "sha": "b47e98b2b2a12944345702717f5e14444e8d83a88c7f566f88adec36e36958af",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "cinderela-iii-uma-volta-no-tempo",
+      "title": "Cinderela III: Uma Volta no Tempo",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/cinderela-iii-uma-volta-no-tempo/poster.webp",
+      "ratio": 0.667,
+      "sha": "5b98fd24b39076bb8faae79c7944a49c2c71a278da7b494a120bdb1252f167cc",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "cinderela-pop",
+      "title": "Cinderela Pop",
+      "size": [
+        600,
+        901
+      ],
+      "file": "assets/filmes/cinderela-pop/poster.webp",
+      "ratio": 0.666,
+      "sha": "1492af976699ae8c6f8447413a564740d435ff83fe5932a0d8130ef4c4f0f90b",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-nova-cinderela-era-uma-vez-uma-cancao",
+      "title": "A Nova Cinderela: Era uma Vez uma Canção",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-nova-cinderela-era-uma-vez-uma-cancao/poster.webp",
+      "ratio": 0.667,
+      "sha": "051d0ffc131b6bb24688fbcaff74973cee518525110bb9a117ec6a67118359be",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "outro-conto-da-nova-cinderela",
+      "title": "Outro Conto da Nova Cinderela",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/outro-conto-da-nova-cinderela/poster.webp",
+      "ratio": 0.667,
+      "sha": "e95e0efcc87cbb9e043ddebab55ad2e65c3f65fb17efd5d66a73ee0a9efdc2b7",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "vermelho-branco-e-sangue-azul",
+      "title": "Vermelho, Branco e Sangue Azul",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/vermelho-branco-e-sangue-azul/poster.webp",
+      "ratio": 0.667,
+      "sha": "696c75b2443d6473e60176cebf3582bb1d25761b2e06858156f5ca804e940996",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "aquamarine",
+      "title": "Aquamarine",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/aquamarine/poster.webp",
+      "ratio": 0.667,
+      "sha": "edcd3ccb3f93dd003297ce8f6fdab396c0f8971f1a60d9ecc146ef1be71e0d35",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "alien-o-oitavo-passageiro",
+      "title": "Alien: O Oitavo Passageiro",
+      "size": [
+        600,
+        898
+      ],
+      "file": "assets/filmes/alien-o-oitavo-passageiro/poster.webp",
+      "ratio": 0.668,
+      "sha": "8481970e8418221f141d56a17c7695e9867e6281e0155a09f3dfe5da4d7bf4f8",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "bad-hair-day",
+      "title": "Bad Hair Day",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/bad-hair-day/poster.webp",
+      "ratio": 0.667,
+      "sha": "8c1526e403917fc597ca87870085a7996ca2276a249ae0a74b0822a094a32e1e",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "hoje-eu-quero-voltar-sozinho",
+      "title": "Hoje Eu Quero Voltar Sozinho",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/hoje-eu-quero-voltar-sozinho/poster.webp",
+      "ratio": 0.667,
+      "sha": "2020f43b6acd4724292e133df5b9abc6b6c04a9693f52938956e59f62037e7fc",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "um-estranho-a-beira-mar-the-stranger-by-the-shore",
+      "title": "Um Estranho à Beira-Mar (The Stranger by the Shore)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/um-estranho-a-beira-mar-the-stranger-by-the-shore/poster.webp",
+      "ratio": 0.667,
+      "sha": "926514ad056384ae2ee9943ec4c5addc84f175a758a6f73c64c9bbd12748c797",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "com-amor-simon",
+      "title": "Com Amor, Simon",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/com-amor-simon/poster.webp",
+      "ratio": 0.667,
+      "sha": "f8b88d61031684c93078b0c8d79e88bfcf534e8e448c375be98b2908f38292ae",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "para-todos-os-garotos-que-ja-amei",
+      "title": "Para Todos os Garotos que Já Amei",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/para-todos-os-garotos-que-ja-amei/poster.webp",
+      "ratio": 0.667,
+      "sha": "b89ce967be59b0e8c08fd2d07ef46f3ba79912a4725a065d01bc6e130375fb3f",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "como-se-fosse-a-primeira-vez",
+      "title": "Como Se Fosse a Primeira Vez",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/como-se-fosse-a-primeira-vez/poster.webp",
+      "ratio": 0.667,
+      "sha": "11378014b08e6e240b6ab5faae0a0fb580e19411896574175f24f516944ab4b2",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "os-delirios-de-consumo-de-becky-bloom",
+      "title": "Os Delírios de Consumo de Becky Bloom",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/os-delirios-de-consumo-de-becky-bloom/poster.webp",
+      "ratio": 0.667,
+      "sha": "f0dfb073d41f77baf62f649232ed90602bf52da5c6cfb00ff67999e1b26d0add",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "continencia-ao-amor",
+      "title": "Continência ao Amor",
+      "size": [
+        600,
+        901
+      ],
+      "file": "assets/filmes/continencia-ao-amor/poster.webp",
+      "ratio": 0.666,
+      "sha": "8be6785b1697ad14f440e2b1fb11c745a26a3629defa773c51a94e30ac57c865",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "aminimigos-frenemies",
+      "title": "Aminimigos (Frenemies)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/aminimigos-frenemies/poster.webp",
+      "ratio": 0.667,
+      "sha": "2653080520f013addc5d9a21c9096bb045eb440c85716f80da69e662885bb62f",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "crepusculo",
+      "title": "Crepúsculo",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/crepusculo/poster.webp",
+      "ratio": 0.667,
+      "sha": "9cdcd6cf4565b479bb736b0b70e87453c8ac4360083f5b4e0127efbb49904a6b",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-saga-crepusculo-lua-nova",
+      "title": "A Saga Crepúsculo: Lua Nova",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-saga-crepusculo-lua-nova/poster.webp",
+      "ratio": 0.667,
+      "sha": "70f915528764051ce50ea79bb7d9a3ca528f87848aa0f43d6bd479661c9af180",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "16-desejos",
+      "title": "16 Desejos",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/16-desejos/poster.webp",
+      "ratio": 0.667,
+      "sha": "61be55f57efee579e27a54bdf83d5cc8d535326bb89a43f01eb5d6ea6bbe4352",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-saga-crepusculo-eclipse",
+      "title": "A Saga Crepúsculo: Eclipse",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-saga-crepusculo-eclipse/poster.webp",
+      "ratio": 0.667,
+      "sha": "ceb099650d257c0e6b864b7d5f0be10902f18e56962d20d668ae419405339854",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "mensagens-para-isabelle",
+      "title": "Mensagens para Isabelle",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/mensagens-para-isabelle/poster.webp",
+      "ratio": 0.667,
+      "sha": "6fc3e397e14d3416f5cf8863f0c5673229f12009ae6ab61b4ddc9dceb4f5c2e9",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "as-irmas-vampiras",
+      "title": "As Irmãs Vampiras",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/as-irmas-vampiras/poster.webp",
+      "ratio": 0.667,
+      "sha": "65bb7dbdd0f9d6b82f764c9f3bf3b6a1aa7a5a2e55634337e7fdcd7991177d13",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-saga-crepusculo-amanhecer-parte-1",
+      "title": "A Saga Crepúsculo: Amanhecer — Parte 1",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-saga-crepusculo-amanhecer-parte-1/poster.webp",
+      "ratio": 0.667,
+      "sha": "3dade169fcb43d29703b6bd0156f6c7573dca0eb41dd9afacc53e58844e367dd",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-saga-crepusculo-amanhecer-parte-2",
+      "title": "A Saga Crepúsculo: Amanhecer — Parte 2",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-saga-crepusculo-amanhecer-parte-2/poster.webp",
+      "ratio": 0.667,
+      "sha": "7acc539790e8674e3d1efdf6f65f4f78ce8a7adff97a3bb9f90772997ec5f33e",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "os-vampiros-que-se-mordam",
+      "title": "Os Vampiros que se Mordam",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/os-vampiros-que-se-mordam/poster.webp",
+      "ratio": 0.667,
+      "sha": "63290e5c70bbbcc00f92e7d731db49f174e79a4ad61024d2ee83a87bb7065507",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "diva-la-vie-beauty-and-the-beat",
+      "title": "Diva La Vie (Beauty and the Beat)",
+      "size": [
+        600,
+        857
+      ],
+      "file": "assets/filmes/diva-la-vie-beauty-and-the-beat/poster.webp",
+      "ratio": 0.7,
+      "sha": "63b4d6d3ab701ee800b647bc4bae0a13816d558b2e6eaa2afecccda95f28abe2",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "scooby-doo-o-filme",
+      "title": "Scooby-Doo: O Filme",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/scooby-doo-o-filme/poster.webp",
+      "ratio": 0.667,
+      "sha": "948613067fc374031a561c588f9e900d6933b98822e6ac6485dd8552c8c33fea",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "socorro-send-help",
+      "title": "Socorro! (Send Help)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/socorro-send-help/poster.webp",
+      "ratio": 0.667,
+      "sha": "c43f1e7d757703e40155e216568416092cf5e75a5e9713ad586ae0e1ebcad7f3",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "minha-culpa",
+      "title": "Minha Culpa",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/minha-culpa/poster.webp",
+      "ratio": 0.667,
+      "sha": "53ac26bf582096ea1bec635479ae9d7444a23f908aa48b748eeb1dc17f3c4854",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "um-amor-para-recordar",
+      "title": "Um Amor para Recordar",
+      "size": [
+        600,
+        901
+      ],
+      "file": "assets/filmes/um-amor-para-recordar/poster.webp",
+      "ratio": 0.666,
+      "sha": "24ce5bde2c7e2ee966cad6e88ecaad6cf57d80c7e0b5cb61b8181ea1f726227e",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "as-irmas-vampiras-2",
+      "title": "As Irmãs Vampiras 2",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/as-irmas-vampiras-2/poster.webp",
+      "ratio": 0.667,
+      "sha": "be09f43bfb5cff589cdfefefe766a6ce6b92dc4a8aa9815656c186747ea50eac",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "as-irmas-vampiras-3",
+      "title": "As Irmãs Vampiras 3",
+      "size": [
+        600,
+        901
+      ],
+      "file": "assets/filmes/as-irmas-vampiras-3/poster.webp",
+      "ratio": 0.666,
+      "sha": "c287e78c5352a50769694cca30b22f750cffdeb46c38e9c894fb41889b0558bd",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-pequena-sereia-disney-1989",
+      "title": "A Pequena Sereia (Disney, 1989)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-pequena-sereia-disney-1989/poster.webp",
+      "ratio": 0.667,
+      "sha": "c42948ff722cba42a90e5bf30409f73ce4c01025c4ccdd73395113c1b5f6272a",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-bela-adormecida-disney-1959",
+      "title": "A Bela Adormecida (Disney, 1959)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-bela-adormecida-disney-1959/poster.webp",
+      "ratio": 0.667,
+      "sha": "da9b7790f58f68e7f6d2b2703a2726e71c64bfe351d429ec46449f2d1db19621",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-espada-era-a-lei",
+      "title": "A Espada Era a Lei",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-espada-era-a-lei/poster.webp",
+      "ratio": 0.667,
+      "sha": "2cc3f34dca1388a4a3c0e9555b4bae9bab8347def2b7b81c2873f8291632ab14",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "frozen-uma-aventura-congelante",
+      "title": "Frozen: Uma Aventura Congelante",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/frozen-uma-aventura-congelante/poster.webp",
+      "ratio": 0.667,
+      "sha": "d5158caea864ebbea57977b5f5e8d2fed002ab06e1b7fa82ae4a5958b94f09df",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "frozen-2",
+      "title": "Frozen 2",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/frozen-2/poster.webp",
+      "ratio": 0.667,
+      "sha": "ca45060183abd6bfe39b8d3b4f6be2ca6fffdb2f5b563af318a15a70a5716333",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-garota-da-capa-vermelha",
+      "title": "A Garota da Capa Vermelha",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-garota-da-capa-vermelha/poster.webp",
+      "ratio": 0.667,
+      "sha": "ab363db41f9157d53e1b03b05dc805ca75253e9cb76ad1dd6d6dc120294ed6f4",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "barbie-e-o-castelo-de-diamante",
+      "title": "Barbie e o Castelo de Diamante",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/barbie-e-o-castelo-de-diamante/poster.webp",
+      "ratio": 0.667,
+      "sha": "7cf5d1311f79093d10ee75e1f7f13572562a53f6901f90a424c652b9e7ec9da2",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "e-fada",
+      "title": "É Fada!",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/e-fada/poster.webp",
+      "ratio": 0.667,
+      "sha": "dc04f99588e1181243f71967397d3398b6be1f8494794aa4f4f253d00a9493e9",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "obsessao",
+      "title": "Obsessão (2026)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/obsessao/poster.webp",
+      "ratio": 0.667,
+      "sha": "fcb319ddb8a58a6b99149dd097babd42ec45528fa1e2b5175eeff0731bd76df1",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "para-todos-os-garotos-p-s-ainda-amo-voce",
+      "title": "Para Todos os Garotos: P.S. Ainda Amo Você",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/para-todos-os-garotos-p-s-ainda-amo-voce/poster.webp",
+      "ratio": 0.667,
+      "sha": "1ea2568ba78cc9a9d42a52e2a33fc95a62554fc0640c5c1a9aa39d082b702d82",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "zapped",
+      "title": "Zapped",
+      "size": [
+        600,
+        828
+      ],
+      "file": "assets/filmes/zapped/poster.webp",
+      "ratio": 0.725,
+      "sha": "eac7865023f12fa6533f3a9177b1ceb1b2dd5c3d8e4506e8616375c48a2ff522",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "caminhos-da-floresta-into-the-woods",
+      "title": "Caminhos da Floresta (Into the Woods)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/caminhos-da-floresta-into-the-woods/poster.webp",
+      "ratio": 0.667,
+      "sha": "84b19cf05ca0f5c25e7fba899766455de2f2821f4708733e8f383baf327f96f3",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "perdido-pra-cachorro",
+      "title": "Perdido pra Cachorro",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/perdido-pra-cachorro/poster.webp",
+      "ratio": 0.667,
+      "sha": "bab52e3f98d6ae8d035e3427f2291b0b3c752dec592555112a8e07a0197f255a",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "sempre-ao-seu-lado",
+      "title": "Sempre ao Seu Lado",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/sempre-ao-seu-lado/poster.webp",
+      "ratio": 0.667,
+      "sha": "edc815a1d9954f809f89adbe37b28b7b6dba0987f865e2c83d90ef1a825ad7b6",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "cujo",
+      "title": "Cujo",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/cujo/poster.webp",
+      "ratio": 0.667,
+      "sha": "5119a8230c8a2bd974eecb1e2df239e9a23bde283828154db9ec9b0f10c12c86",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "marley-eu",
+      "title": "Marley & Eu",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/marley-eu/poster.webp",
+      "ratio": 0.667,
+      "sha": "733afb767fcf2292e11a3e62dd55ea98b591bea7954c99b3cbd281930ec2c3a7",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "cinderella-1997-brandy",
+      "title": "Cinderella (1997, Brandy)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/cinderella-1997-brandy/poster.webp",
+      "ratio": 0.667,
+      "sha": "af07a83214e30b8f0017977930bde273c6d20fe34032f10c0e76aaadade80afa",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "heartstopper-para-sempre",
+      "title": "Heartstopper: Para Sempre",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/heartstopper-para-sempre/poster.webp",
+      "ratio": 0.667,
+      "sha": "1e9040f5b8931f83df3dce657182cc2161b3ebc43c9b426cb51d943b2ff18895",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "para-todos-os-garotos-agora-e-para-sempre",
+      "title": "Para Todos os Garotos: Agora e Para Sempre",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/para-todos-os-garotos-agora-e-para-sempre/poster.webp",
+      "ratio": 0.667,
+      "sha": "1e72597ce0012f93c76128179ed133eff2943dd7c03e52498ab8374b415f4f6d",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "camp-rock",
+      "title": "Camp Rock",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/camp-rock/poster.webp",
+      "ratio": 0.667,
+      "sha": "95e7ce6fad1d700c052fa3d3eab5482e9d1c5126a32512cbe3005e3b6af98304",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "teen-beach-movie",
+      "title": "Teen Beach Movie",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/teen-beach-movie/poster.webp",
+      "ratio": 0.667,
+      "sha": "ffe0a6763605ca74d90f3a17bf0fc85c5c4387cf06c36aac5ad89ffde4a8270d",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "como-perder-um-homem-em-10-dias",
+      "title": "Como Perder um Homem em 10 Dias",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/como-perder-um-homem-em-10-dias/poster.webp",
+      "ratio": 0.667,
+      "sha": "d81233b9741ece42066b6089581e4151e68bd2e71f316df04a1bbc72d190170d",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "o-ultimo-nascer-do-sol",
+      "title": "O Último Nascer do Sol",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/o-ultimo-nascer-do-sol/poster.webp",
+      "ratio": 0.667,
+      "sha": "d996fba0f863139c22f9adb00fb76b7767165fb270751f19e3e7ac5f447836a9",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "as-patricinhas-de-beverly-hills",
+      "title": "As Patricinhas de Beverly Hills",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/as-patricinhas-de-beverly-hills/poster.webp",
+      "ratio": 0.667,
+      "sha": "33c7efa8d73e04f1c16c5b5f03c48ca09b643565000f178e919070028c2455ab",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "socorro-virei-uma-garota",
+      "title": "Socorro, Virei uma Garota!",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/socorro-virei-uma-garota/poster.webp",
+      "ratio": 0.667,
+      "sha": "89abdbb5d27f588c72c0cbb821062dd4d5187ccc472400d71299d3525040fbff",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "enola-holmes",
+      "title": "Enola Holmes",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/enola-holmes/poster.webp",
+      "ratio": 0.667,
+      "sha": "4a546b1370861599ada705218a55027eb8b84b402f0d38681f8302cdcbe8bdd5",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "ovelhas-detetives",
+      "title": "As Ovelhas Detetives",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/ovelhas-detetives/poster.webp",
+      "ratio": 0.667,
+      "sha": "a62011b655bfb5568b3220162715741d736cea9ac959870f1ad49c6d6dc49d3c",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "as-peripecias-de-um-ratinho-detetive",
+      "title": "As Peripécias de um Ratinho Detetive",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/as-peripecias-de-um-ratinho-detetive/poster.webp",
+      "ratio": 0.667,
+      "sha": "b70e3ca4263a9b9ebfa70fd48b975508f6e40840340cce76db9afd658f8e6d9c",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "entre-facas-e-segredos-3-acorde-defunto-acorde",
+      "title": "Entre Facas e Segredos 3: Acorde, Defunto, Acorde",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/entre-facas-e-segredos-3-acorde-defunto-acorde/poster.webp",
+      "ratio": 0.667,
+      "sha": "1f5468243224b2332da82272ec5442e802f7e34425fc6d43f365f7b56e09efc8",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "the-moment-charli-xcx",
+      "title": "The Moment (Charli XCX)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/the-moment-charli-xcx/poster.webp",
+      "ratio": 0.667,
+      "sha": "f12e16b6ca40c1060bc59e8f1796fab036e14383f3d772967ae70978f1104df0",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "xuxa-em-o-misterio-de-feiurinha",
+      "title": "Xuxa em O Mistério de Feiurinha",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/xuxa-em-o-misterio-de-feiurinha/poster.webp",
+      "ratio": 0.667,
+      "sha": "92529aa7dd034118fa5bcc9e83641cf0226438f1612d3f41d81dafe2e1dd4100",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "toy-story",
+      "title": "Toy Story",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/toy-story/poster.webp",
+      "ratio": 0.667,
+      "sha": "88374c419f73b0cb4f0baf576fecca8d02fd01697a6299b6fa2683b5493730ac",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "o-pestinha",
+      "title": "O Pestinha",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/o-pestinha/poster.webp",
+      "ratio": 0.667,
+      "sha": "d65323e0dbdf6ed38b91ca81d7f76972ffef7d1eca8097c571fc4de0e2dd1a8d",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "yu-gi-oh-o-lado-negro-das-dimensoes",
+      "title": "Yu-Gi-Oh!: O Lado Negro das Dimensões",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/yu-gi-oh-o-lado-negro-das-dimensoes/poster.webp",
+      "ratio": 0.667,
+      "sha": "ac0d45482cc98222aff085490049f8bca711ecefb37280fb65b7fd7442676f37",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "pokemon-o-filme-eu-escolho-voce-filme-20",
+      "title": "Pokémon, o Filme: Eu Escolho Você! (Filme 20)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/pokemon-o-filme-eu-escolho-voce-filme-20/poster.webp",
+      "ratio": 0.667,
+      "sha": "0bfbb0cd00096fcab9df1600188d7713e12f444c75354d63cd4e15bb64c420b3",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "gatos-fios-dentais-e-amassos",
+      "title": "Gatos, Fios Dentais e Amassos",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/gatos-fios-dentais-e-amassos/poster.webp",
+      "ratio": 0.667,
+      "sha": "1a33add2fce931bf93c7ce9119674f6a7a6a5051463a5ac542ba2f0a285baa93",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "coraline-e-o-mundo-secreto",
+      "title": "Coraline e o Mundo Secreto",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/coraline-e-o-mundo-secreto/poster.webp",
+      "ratio": 0.667,
+      "sha": "b71504c98138af1e957934740912641537e615e55f5dfe4e9d9fc83a40bc6ca7",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "o-grito",
+      "title": "O Grito",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/o-grito/poster.webp",
+      "ratio": 0.667,
+      "sha": "ebc986fbdf70fb6942ec9294b8ab53a32803959a741229fd15c94ee836be8ee6",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "isolamento-mortal",
+      "title": "Isolamento Mortal",
+      "size": [
+        600,
+        800
+      ],
+      "file": "assets/filmes/isolamento-mortal/poster.webp",
+      "ratio": 0.75,
+      "sha": "9718321d37318a9e19b0f3480824127f4912a5253881572a64048fb4a9af02e0",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "o-enigma-de-outro-mundo",
+      "title": "O Enigma de Outro Mundo",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/o-enigma-de-outro-mundo/poster.webp",
+      "ratio": 0.667,
+      "sha": "375762a94cddab188c76634fbe26bc5c5570ec05b716536c3d6bf4b5a066b4db",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-casa-de-cera",
+      "title": "A Casa de Cera",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-casa-de-cera/poster.webp",
+      "ratio": 0.667,
+      "sha": "351358093b654c48d893a4fef6cebc3f774ee614224de621c62b26700a6b57e6",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "o-chamado",
+      "title": "O Chamado",
+      "size": [
+        600,
+        847
+      ],
+      "file": "assets/filmes/o-chamado/poster.webp",
+      "ratio": 0.708,
+      "sha": "a66690aee61d9e7dad9aea2a3393a5b09e606cca4d8215a538f41c8c6e8c73cb",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-entidade",
+      "title": "A Entidade",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-entidade/poster.webp",
+      "ratio": 0.667,
+      "sha": "db441697f18274d2d48f2430419b3aa4ae03852e7a25b828cf60995f2acfc526",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "abracadabra-hocus-pocus",
+      "title": "Abracadabra (Hocus Pocus)",
+      "size": [
+        600,
+        859
+      ],
+      "file": "assets/filmes/abracadabra-hocus-pocus/poster.webp",
+      "ratio": 0.698,
+      "sha": "c63c3adbac9d184057521d4900d1ccd9e0cf90d597ecc75e10c82c63f8fa237d",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-hora-do-pesadelo",
+      "title": "A Hora do Pesadelo",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-hora-do-pesadelo/poster.webp",
+      "ratio": 0.667,
+      "sha": "4696a9a25d88fa4bb964c8fc1dfd2afc7a32cff5a2f7ab162ca5c5950328bf76",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "invocacao-do-mal",
+      "title": "Invocação do Mal",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/invocacao-do-mal/poster.webp",
+      "ratio": 0.667,
+      "sha": "71076b69dd60586049600a7a03faa831199e7f13345edd7bfcef6207f012c4ea",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-morte-do-demonio-2013",
+      "title": "A Morte do Demônio",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-morte-do-demonio-2013/poster.webp",
+      "ratio": 0.667,
+      "sha": "c3d64947200e9eecdff5057a5e137c4c601eb995e7c39f2b65dc5f4a760d6439",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-dama-e-o-vagabundo-animacao",
+      "title": "A Dama e o Vagabundo (animação)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-dama-e-o-vagabundo-animacao/poster.webp",
+      "ratio": 0.667,
+      "sha": "4f507d38a624135304089eef358c57fe4465efb77cc7b6401e15ad7005efc262",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "mulan-animacao",
+      "title": "Mulan (animação)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/mulan-animacao/poster.webp",
+      "ratio": 0.667,
+      "sha": "61c0d1031967db4e4897991f0a077d72bb7a3107906a53ba6da0afb7a889e10a",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "aristogatas",
+      "title": "Aristogatas",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/aristogatas/poster.webp",
+      "ratio": 0.667,
+      "sha": "552a2573e40b3a361da9a593af61b32533b5105e4f86fd8fa4662ec979198db3",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "o-cao-e-a-raposa",
+      "title": "O Cão e a Raposa",
+      "size": [
+        600,
+        855
+      ],
+      "file": "assets/filmes/o-cao-e-a-raposa/poster.webp",
+      "ratio": 0.702,
+      "sha": "7b1992a70cd6cf584bbeea13567f4fae4e3173d40a745ae430351ce274b2ecd4",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "irmao-urso",
+      "title": "Irmão Urso",
+      "size": [
+        600,
+        901
+      ],
+      "file": "assets/filmes/irmao-urso/poster.webp",
+      "ratio": 0.666,
+      "sha": "ecb150b8c67d88cd2abb897382fe8b562f300b55a0f17bf191eed7b52e51a2bf",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "bernardo-e-bianca",
+      "title": "Bernardo e Bianca",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/bernardo-e-bianca/poster.webp",
+      "ratio": 0.667,
+      "sha": "a32d33eb628b73e9fe0625df335542326f613cf47f217538cff561d59888f496",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "barbie-a-princesa-da-ilha",
+      "title": "Barbie: A Princesa da Ilha",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/barbie-a-princesa-da-ilha/poster.webp",
+      "ratio": 0.667,
+      "sha": "bd598ff8d3c66905f3d668f601efe4ff511cfa543a0bb7b4cf2a701139c0da21",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "barbie-vida-de-sereia",
+      "title": "Barbie: Vida de Sereia",
+      "size": [
+        600,
+        800
+      ],
+      "file": "assets/filmes/barbie-vida-de-sereia/poster.webp",
+      "ratio": 0.75,
+      "sha": "608df51422c62d3f4052a68a9a75be125365dcd026ea7f81e7767641c1f97803",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "barbie-a-princesa-e-a-plebeia",
+      "title": "Barbie: A Princesa e a Plebeia",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/barbie-a-princesa-e-a-plebeia/poster.webp",
+      "ratio": 0.667,
+      "sha": "6f23d6abfe385e7dfa7f29ded6dd143e4d29dafba1fb06d706567c6dcc9e9792",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "barbie-escola-de-princesas",
+      "title": "Barbie: Escola de Princesas",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/barbie-escola-de-princesas/poster.webp",
+      "ratio": 0.667,
+      "sha": "baf75f1cbd5c3a22e29d587c5eb959d3e49ccf4b7d42663722a7fadba984cbee",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "barbie-e-o-segredo-das-fadas",
+      "title": "Barbie e o Segredo das Fadas",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/barbie-e-o-segredo-das-fadas/poster.webp",
+      "ratio": 0.667,
+      "sha": "633a3fd882fcf0f964b359c55ae6cd4e07822197847db6390ccb4ef9d874ffbd",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "tudo-por-um-popstar",
+      "title": "Tudo por um Popstar",
+      "size": [
+        600,
+        889
+      ],
+      "file": "assets/filmes/tudo-por-um-popstar/poster.webp",
+      "ratio": 0.675,
+      "sha": "0e6f3967e1774c884c9fa60c1da55ab2c8a9fe5218704fdedeec553f01b6b1b6",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "charada-charade",
+      "title": "Charada (Charade)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/charada-charade/poster.webp",
+      "ratio": 0.667,
+      "sha": "a0bccb69effe42bbcca5a30f467daae299d1fe524c66dac4298afc2c8eac3c5d",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "para-sempre-cinderela",
+      "title": "Para Sempre, Cinderela",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/para-sempre-cinderela/poster.webp",
+      "ratio": 0.667,
+      "sha": "6f5df5ca27a4488b8204dc611c4ad06d6aec208e1bac33ab48914ec09bfb6e2e",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "aventuras-de-babas",
+      "title": "Aventuras de Babás",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/aventuras-de-babas/poster.webp",
+      "ratio": 0.667,
+      "sha": "feabc0bc34e75c92cb3c71bac1b9041679109bab22268bf2a36511d8490dabda",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "kally-s-mashup-o-filme",
+      "title": "Kally's Mashup: O Filme",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/kally-s-mashup-o-filme/poster.webp",
+      "ratio": 0.667,
+      "sha": "c297f9ba5926f414ae600ee3e7f029e06089cc77b4cf9674f62a0a9255daf297",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "barbie-em-a-cancao-de-natal",
+      "title": "Barbie em A Canção de Natal",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/barbie-em-a-cancao-de-natal/poster.webp",
+      "ratio": 0.667,
+      "sha": "d069012e0a03d71f1eeaa5346e5b3b0430f7fa5500cb4d98a416ad1e33ad7e4f",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "guerreiras-do-k-pop",
+      "title": "Guerreiras do K-Pop",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/guerreiras-do-k-pop/poster.webp",
+      "ratio": 0.667,
+      "sha": "5358907899d17858fbce3311d083395ef7620da1583f24c724a3cf8a00cc35b3",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "miraculous-as-aventuras-de-ladybug-o-filme",
+      "title": "Miraculous: As Aventuras de Ladybug — O Filme",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/miraculous-as-aventuras-de-ladybug-o-filme/poster.webp",
+      "ratio": 0.667,
+      "sha": "46beeb8706976345fbc406b1c63e1ade443eb0a1dee4e4f22c5615e0966c31e1",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "como-magica-enchanted",
+      "title": "Encantada",
+      "size": [
+        600,
+        852
+      ],
+      "file": "assets/filmes/como-magica-enchanted/poster.webp",
+      "ratio": 0.704,
+      "sha": "70b41968b265a726e6c62531f9a86e87489d93bceeb64582810d59294238ace4",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "meu-namorado-e-uma-superestrela",
+      "title": "Meu Namorado é uma Superestrela",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/meu-namorado-e-uma-superestrela/poster.webp",
+      "ratio": 0.667,
+      "sha": "022eb5e7508bbd2eb04723c60cfbe69cee4b64dd3b9eb411b97e4231bfbe05e1",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "sierra-burgess-e-uma-loser",
+      "title": "Sierra Burgess é uma Loser",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/sierra-burgess-e-uma-loser/poster.webp",
+      "ratio": 0.667,
+      "sha": "ace70a5692ea633436a678b0a4e62accd743791748569fffa4f4fc77fd15b7bf",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "garota-veneno-the-hot-chick",
+      "title": "Garota Veneno (The Hot Chick)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/garota-veneno-the-hot-chick/poster.webp",
+      "ratio": 0.667,
+      "sha": "03d281e49afafdfcfaff5c539abda1e405e5f3d61662f252fbcb5d87d97ce307",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "espirito-adolescente-teen-spirit",
+      "title": "Espírito Adolescente (Uma Patricinha de Outro Mundo)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/espirito-adolescente-teen-spirit/poster.webp",
+      "ratio": 0.667,
+      "sha": "a67c1418996ae2d17f6b74de5cef04b7e23d565d61a1120819e2240ed68c611f",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-boca-do-diabo",
+      "title": "A Boca do Diabo",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-boca-do-diabo/poster.webp",
+      "ratio": 0.667,
+      "sha": "071d80ee9806926d8a416a9736e200184b941d5b52cfac9b54f955b73b8ff3fa",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "nao-vamos-pagar-nada",
+      "title": "Não Vamos Pagar Nada",
+      "size": [
+        600,
+        892
+      ],
+      "file": "assets/filmes/nao-vamos-pagar-nada/poster.webp",
+      "ratio": 0.673,
+      "sha": "ace7359ebe1f7def1378be9339ac677e55523d8f6b51308a289fab50d8057e6d",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "camp-rock-2-the-final-jam",
+      "title": "Camp Rock 2: The Final Jam",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/camp-rock-2-the-final-jam/poster.webp",
+      "ratio": 0.667,
+      "sha": "af3ef894035855c29acd889479aae8beacc6e09600e8ee7539efa128d4a61077",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "dancarina-imperfeita-work-it",
+      "title": "Dançarina Imperfeita (Work It)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/dancarina-imperfeita-work-it/poster.webp",
+      "ratio": 0.667,
+      "sha": "1e1ce5fc91fbd189ddb2cf1f97b19307acdaf344a97bb4de64df57c96257a817",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "cinderella-2021-camila-cabello",
+      "title": "Cinderella (2021, Camila Cabello)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/cinderella-2021-camila-cabello/poster.webp",
+      "ratio": 0.667,
+      "sha": "dcb1420cab22b9cef25c542cb944132bf8884576c15885fa0bdc2ade4f13b1a0",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "hotel-bom-pra-cachorro",
+      "title": "Hotel Bom pra Cachorro",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/hotel-bom-pra-cachorro/poster.webp",
+      "ratio": 0.667,
+      "sha": "30cef1dea189187c8ed3e6dfacbcae7a4f66f693d8b23d6a416b1c4b00bb15d7",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-pequena-sereia-live-action",
+      "title": "A Pequena Sereia (live-action)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-pequena-sereia-live-action/poster.webp",
+      "ratio": 0.667,
+      "sha": "f8a05cbad2e794486c00e808fbf55879acfe6650cd48b6d2ce6cea4ad3ef6d6f",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-bela-e-a-fera-live-action",
+      "title": "A Bela e a Fera (live-action)",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-bela-e-a-fera-live-action/poster.webp",
+      "ratio": 0.667,
+      "sha": "138cebf1bfae2cea43de25b0027162639bc2a577cc0847d58f93dde418dae44c",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "um-amor-magnifico",
+      "title": "Um Amor Magnífico",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/um-amor-magnifico/poster.webp",
+      "ratio": 0.667,
+      "sha": "07376813bb1974a27d8e2698775512934bda1a3206180257b1a650a6e7e26ddf",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-hipotese-do-amor",
+      "title": "A Hipótese do Amor",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-hipotese-do-amor/poster.webp",
+      "ratio": 0.667,
+      "sha": "6a2ead7746534d94e0c326a6d599f8dbc00fdb3ef56e782dd4502fe6a2fc5fb4",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "sua-culpa",
+      "title": "Sua Culpa",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/sua-culpa/poster.webp",
+      "ratio": 0.667,
+      "sha": "b1c8cb14e58dccd4463ed7ccc435d9c78271bd2e3eb03871c78a02ac5cbe521c",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "the-rocky-horror-picture-show",
+      "title": "The Rocky Horror Picture Show",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/the-rocky-horror-picture-show/poster.webp",
+      "ratio": 0.667,
+      "sha": "acd1b5b422f85c8cbf95f788a70b92cc1417ea92b9c9237cb39930bddf7b26d6",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "hannah-montana-o-filme",
+      "title": "Hannah Montana: O Filme",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/hannah-montana-o-filme/poster.webp",
+      "ratio": 0.667,
+      "sha": "3f4e16c55b425eb475edde8013c3f530de66077f2f60e5a0af5183e4fe1a094a",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "os-feiticeiros-de-waverly-place-o-filme",
+      "title": "Os Feiticeiros de Waverly Place: O Filme",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/os-feiticeiros-de-waverly-place-o-filme/poster.webp",
+      "ratio": 0.667,
+      "sha": "dec6f2fe67fe7673a478b423d982bd14f819418a7292ca2a6f2fb1fd35f1187c",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "programa-de-protecao-para-princesas",
+      "title": "Programa de Proteção para Princesas",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/programa-de-protecao-para-princesas/poster.webp",
+      "ratio": 0.667,
+      "sha": "18b3d8d2f00347a85dbd6b3dab4079daad570c7b12d0d9881f8c3b4910dfe268",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "a-barraca-do-beijo",
+      "title": "A Barraca do Beijo",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/a-barraca-do-beijo/poster.webp",
+      "ratio": 0.667,
+      "sha": "effebcff40fe324fbb64f5d50ae634bc32e6a74bb3d7a0a464fa80dcba783a9e",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "instrumentos-mortais-cidade-dos-ossos",
+      "title": "Instrumentos Mortais: Cidade dos Ossos",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/instrumentos-mortais-cidade-dos-ossos/poster.webp",
+      "ratio": 0.667,
+      "sha": "1511ad56fb2001c404871f22867012483ee71c050a463ee9ce6494b29f3ef9d8",
+      "source": ""
+    },
+    {
+      "category": "filmes",
+      "id": "paranorman",
+      "title": "ParaNorman",
+      "size": [
+        600,
+        900
+      ],
+      "file": "assets/filmes/paranorman/poster.webp",
+      "ratio": 0.667,
+      "sha": "3bb8f0b9ddcc3e1a77aec53488b9dca6291349a33a847cab512d07220f2ee7f1",
+      "source": ""
+    }
+  ],
+  "counts": {
+    "before": 2114,
+    "after": 2045
+  }
+}
