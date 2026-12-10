@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-11-03T03:01:45.754Z",
+  "executedAt": "2026-12-10T15:42:26.756Z",
   "type": "native-drag-parity",
   "checks": [
     {
@@ -50,14 +50,14 @@
         "state": "hinos",
         "geometry": {
           "target": {
-            "x": 240,
-            "y": 322.25,
+            "x": 241,
+            "y": 321.25,
             "width": 749,
             "height": 98.25,
-            "top": 322.25,
-            "right": 989,
-            "bottom": 420.5,
-            "left": 240
+            "top": 321.25,
+            "right": 990,
+            "bottom": 419.5,
+            "left": 241
           },
           "focus": true
         },
@@ -67,7 +67,7 @@
             "zone": 0,
             "point": [
               358,
-              240
+              241
             ],
             "target": "album"
           },
@@ -75,8 +75,8 @@
             "type": "dragover",
             "zone": 1,
             "point": [
-              614,
-              362
+              615,
+              354
             ],
             "target": "tier-dock"
           },
@@ -84,8 +84,8 @@
             "type": "drop",
             "zone": 1,
             "point": [
-              614,
-              362
+              615,
+              354
             ],
             "target": "tier-dock drag-over"
           }
@@ -158,14 +158,14 @@
         "state": "hinos",
         "geometry": {
           "target": {
-            "x": 240,
-            "y": 322.25,
+            "x": 241,
+            "y": 321.25,
             "width": 749,
             "height": 98.25,
-            "top": 322.25,
-            "right": 989,
-            "bottom": 420.5,
-            "left": 240
+            "top": 321.25,
+            "right": 990,
+            "bottom": 419.5,
+            "left": 241
           },
           "focus": true
         },
@@ -175,7 +175,7 @@
             "zone": 0,
             "point": [
               358,
-              240
+              241
             ],
             "target": "album"
           },
@@ -183,8 +183,8 @@
             "type": "dragover",
             "zone": 1,
             "point": [
-              614,
-              362
+              615,
+              354
             ],
             "target": "tier-dock"
           },
@@ -192,8 +192,8 @@
             "type": "drop",
             "zone": 1,
             "point": [
-              614,
-              362
+              615,
+              354
             ],
             "target": "tier-dock drag-over"
           }
