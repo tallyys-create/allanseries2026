@@ -59,7 +59,7 @@ async function loadQuiz() {
   $("start").disabled = true;
   try {
     const [data, seriesPage] = await Promise.all([
-      read(new URL("perguntas.json?v=3", MEDIA), "json"),
+      read(new URL("perguntas.json?v=4", MEDIA), "json"),
       read("series-2026-publico.html?v=20261210", "text"),
     ]);
     // O catálogo oficial continua na página de Séries, também usada pelo importador de imagens.
@@ -164,7 +164,9 @@ function durationButton(option) {
 
 function getBuffer(question) {
   if (!bufferPromise) {
-    bufferPromise = fetch(new URL(question.audio, MEDIA)).then((response) => {
+    const audioUrl = new URL(question.audio, MEDIA);
+    audioUrl.searchParams.set("v", "4");
+    bufferPromise = fetch(audioUrl).then((response) => {
       if (!response.ok) throw new Error("Trecho indisponível");
       return response.arrayBuffer();
     }).then((data) => audioContext.decodeAudioData(data));
