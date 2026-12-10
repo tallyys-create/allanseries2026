@@ -1,0 +1,137 @@
+name: Preparar imagens de Cutie Pie
+on:
+  push:
+    branches: [codex/cutie-pie-series]
+    paths: [.github/workflows/preparar-cutie-pie.yml]
+permissions:
+  contents: write
+jobs:
+  imagens:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+      TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --disable-pip-version-check pillow requests
+      - name: Converter pôsteres e cenas para WebP
+        run: |
+          python - <<'PY'
+          import hashlib
+          import io
+          import json
+          import os
+          from pathlib import Path
+
+          import requests
+          from PIL import Image, ImageOps
+
+          session = requests.Session()
+          session.headers['User-Agent'] = 'AllanWoodTV series catalogue artwork'
+          root = Path('assets/series')
+          tmdb = 'https://image.tmdb.org/t/p/original'
+          title_id = '139353'
+          token = os.environ.get('TMDB_READ_ACCESS_TOKEN')
+          key = os.environ.get('TMDB_API_KEY')
+
+          def get_json(url, **kwargs):
+              try:
+                  response = session.get(url, timeout=12, **kwargs)
+                  response.raise_for_status()
+                  return response.json()
+              except (requests.RequestException, ValueError):
+                  return None
+
+          def tmdb_season(number):
+              if not token and not key:
+                  return {}
+              headers = {'Authorization': f'Bearer {token}'} if token else {}
+              params = {'api_key': key} if not token else {}
+              return get_json(
+                  f'https://api.themoviedb.org/3/tv/{title_id}/season/{number}',
+                  headers=headers,
+                  params=params,
+              ) or {}
+
+          maze_episodes = get_json('https://api.tvmaze.com/shows/58335/episodes') or []
+          maze_seasons = get_json('https://api.tvmaze.com/shows/58335/seasons') or []
+          known_posters = {
+              1: 'https://1.vikiplatform.com/c/38416c/c6d801c416.jpg?x=b',
+              2: 'https://m.media-amazon.com/images/M/MV5BYzRlNDE1YjAtMmNmZi00YjcwLTg1Y2EtOTQyYTg5NTc2MGJkXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg',
+          }
+
+          def save_image(url, destination, kind):
+              try:
+                  response = session.get(url, timeout=15)
+                  response.raise_for_status()
+                  with Image.open(io.BytesIO(response.content)) as original:
+                      picture = ImageOps.exif_transpose(original).convert('RGB')
+                  width, height = picture.size
+                  if kind == 'poster' and not (height > width >= 260):
+                      return None
+                  if kind == 'scene' and not (width > height >= 200):
+                      return None
+                  picture.thumbnail((760, 1140) if kind == 'poster' else (1280, 850))
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  picture.save(destination, format='WEBP', quality=86, method=6)
+                  return hashlib.sha256(destination.read_bytes()).hexdigest()
+              except (requests.RequestException, OSError, ValueError):
+                  return None
+
+          records = {}
+          seen = set()
+          for number, year, slug, target in ((1, '2022', 'cutie-pie', 10), (2, '2023', 'cutie-pie-2-you', 4)):
+              directory = root / slug
+              tmdb_data = tmdb_season(number)
+              maze_season = next((item for item in maze_seasons if item['number'] == number), {})
+              maze_poster = (maze_season.get('image') or {}).get('original')
+              tmdb_poster = tmdb_data.get('poster_path')
+              posters = [
+                  known_posters[number],
+                  maze_poster,
+                  tmdb + tmdb_poster if tmdb_poster else None,
+              ]
+              record = {'poster': None, 'scenes': []}
+              for url in filter(None, posters):
+                  if save_image(url, directory / 'poster.webp', 'poster'):
+                      record['poster'] = url
+                      break
+
+              episodes = {}
+              for episode in maze_episodes:
+                  if episode['season'] == number and (episode.get('airdate') or '').startswith(year):
+                      image = (episode.get('image') or {}).get('original')
+                      if image:
+                          episodes.setdefault(episode['number'], []).append(image)
+              for episode in tmdb_data.get('episodes', []):
+                  if (episode.get('air_date') or '').startswith(year) and episode.get('still_path'):
+                      episodes.setdefault(episode['episode_number'], []).append(tmdb + episode['still_path'])
+              for episode, urls in sorted(episodes.items()):
+                  if len(record['scenes']) >= target:
+                      break
+                  path = directory / 'cenas' / f"{len(record['scenes']) + 1:02d}.webp"
+                  for url in dict.fromkeys(urls):
+                      result = save_image(url, path, 'scene')
+                      if result and result not in seen:
+                          seen.add(result)
+                          record['scenes'].append({'episode': episode, 'source': url, 'path': str(path)})
+                          break
+                      path.unlink(missing_ok=True)
+              if not record['poster'] or len(record['scenes']) < (6 if number == 1 else 4):
+                  raise SystemExit(f'Imagens insuficientes para {slug}: {record}')
+              records[slug] = record
+
+          Path('cutie-pie-import-report.json').write_text(json.dumps(records, indent=2) + '\n')
+          print(json.dumps(records, indent=2))
+          PY
+      - name: Salvar imagens na branch de preparação
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/series/cutie-pie assets/series/cutie-pie-2-you cutie-pie-import-report.json
+          git commit -m "Prepara pôsteres e cenas das duas séries Cutie Pie"
+          git push
