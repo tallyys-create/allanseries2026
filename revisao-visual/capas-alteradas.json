@@ -1,0 +1,102 @@
+{
+  "changed": [
+    {
+      "category": "series",
+      "id": "kallys-mashup",
+      "source": "https://image.tmdb.org/t/p/original/aoxVswqM5Tp1f8tEcSRPY2NjQ4A.jpg",
+      "width": 780,
+      "height": 1170
+    },
+    {
+      "category": "series",
+      "id": "rebelde-way-erreway",
+      "source": "https://image.tmdb.org/t/p/original/3ROiiGuYqXkm1CKX1h3KtmSvI8z.jpg",
+      "width": 550,
+      "height": 774
+    },
+    {
+      "category": "series",
+      "id": "khemjira-forever",
+      "source": "https://pic9.iqiyipic.com/image/20261030/37/77/a_101656010_m_600_en_440_608.webp",
+      "width": 440,
+      "height": 608
+    },
+    {
+      "category": "filmes",
+      "id": "zombies-2",
+      "source": "https://lumiere-a.akamaihd.net/v1/images/p_zombies2_19238_7f505d83.jpeg?region=0%2C0%2C540%2C810",
+      "width": 540,
+      "height": 810
+    },
+    {
+      "category": "filmes",
+      "id": "a-saga-crepusculo-eclipse",
+      "source": "https://image.tmdb.org/t/p/original/vddG4Vzq2ja48UBg4mo7u4zvoBp.jpg",
+      "width": 780,
+      "height": 1170
+    },
+    {
+      "category": "filmes",
+      "id": "the-moment-charli-xcx",
+      "source": "https://api-asset-production.s3.amazonaws.com/media/images/theatrical_poster_The_Moment_Payoff.jpg",
+      "width": 780,
+      "height": 1155
+    },
+    {
+      "category": "filmes",
+      "id": "aminimigos-frenemies",
+      "source": "https://m.media-amazon.com/images/M/MV5BYzI1ZjQxZmMtZDE4Ny00MWZlLTkyYzMtZjBkNTk2MTIyOWRlXkEyXkFqcGc%40._V1_.jpg",
+      "width": 780,
+      "height": 1170
+    },
+    {
+      "category": "series",
+      "id": "la-banda",
+      "source": "imagem já cadastrada, adaptada para formato vertical",
+      "width": 600,
+      "height": 900
+    },
+    {
+      "category": "series",
+      "id": "malhacao-2002",
+      "source": "imagem já cadastrada, adaptada para formato vertical",
+      "width": 600,
+      "height": 900
+    },
+    {
+      "category": "series",
+      "id": "malhacao-2018",
+      "source": "imagem já cadastrada, adaptada para formato vertical",
+      "width": 600,
+      "height": 900
+    },
+    {
+      "category": "series",
+      "id": "a-usurpadollra",
+      "source": "imagem já cadastrada, adaptada para formato vertical",
+      "width": 600,
+      "height": 900
+    },
+    {
+      "category": "series",
+      "id": "corrida-das-blogueiras-8",
+      "source": "imagem já cadastrada, adaptada para formato vertical",
+      "width": 600,
+      "height": 900
+    },
+    {
+      "category": "series",
+      "id": "the-glee-project",
+      "source": "https://artworks.thetvdb.com/banners/seasons/221391-1.jpg",
+      "width": 600,
+      "height": 900
+    }
+  ],
+  "errors": [
+    {
+      "id": "once-upon-a-time",
+      "url": "https://de.web.img3.acsta.net/medias/nmedia/18/84/42/26/20161082.jpg",
+      "error": "proporção ou resolução inadequada"
+    }
+  ]
+}
