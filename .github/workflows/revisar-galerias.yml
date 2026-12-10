@@ -95,8 +95,12 @@ jobs:
                   writer.writerows(records)
           
           for category, page in zip(categories, ("series-2026.html", "filmes-2026.html")):
-              source = Path(page).read_text()
-              catalogue = json.loads(re.search(r"const DEFAULT_SHOWS=(\[[\s\S]*?\n\]);", source).group(1))
+              if category == "series":
+                  source = Path(page).read_text()
+                  catalogue = json.loads(re.search(r"const DEFAULT_SHOWS=(\[[\s\S]*?\n\]);", source).group(1))
+              else:
+                  source = Path("catalogos-extra.js").read_text()
+                  catalogue = json.JSONDecoder().raw_decode(source.split("ALLAN_CATALOG_FILMES", 1)[1].split("=", 1)[1].lstrip())[0]
               catalogues[category] = catalogue
               for entry in catalogue:
                   id = entry["id"]
