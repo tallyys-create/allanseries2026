@@ -1,5 +1,19 @@
 [
   {
+    "id": "1989",
+    "clip": "wyK7YuwUWsU",
+    "caption": "New Romantics",
+    "kind": "Videoclipe",
+    "source": "https://www.youtube.com/watch?v=wyK7YuwUWsU",
+    "original": "https://i.ytimg.com/vi/wyK7YuwUWsU/maxresdefault.jpg",
+    "path": "assets/albuns/taylor-swift/1989/cenas/clipe-wyK7YuwUWsU.webp",
+    "pixels": [
+      1280,
+      705
+    ],
+    "checksum": "b10df45fc97e0b155865457ad22c5480f28fb36dfe5479793b53b69601a1ec72"
+  },
+  {
     "id": "fearless",
     "clip": "8xg3vE8Ie_E",
     "caption": "Love Story",
@@ -376,5 +390,61 @@
       720
     ],
     "checksum": "a76736c155727c33b94702a8799e4f0f43b2916060da86d0ebe6f2a44172be96"
+  },
+  {
+    "id": "debut",
+    "clip": "yCMqcFAigRg",
+    "caption": "Picture to Burn",
+    "kind": "Videoclipe",
+    "source": "https://www.youtube.com/watch?v=yCMqcFAigRg",
+    "original": "https://i.ytimg.com/vi/yCMqcFAigRg/sddefault.jpg",
+    "path": "assets/albuns/taylor-swift/debut/cenas/clipe-yCMqcFAigRg.webp",
+    "pixels": [
+      640,
+      373
+    ],
+    "checksum": "2cd14a6a166c7bac38ba070d8798a027ed3b30e88edf48a77fc08bf019c3aa24"
+  },
+  {
+    "id": "reputation",
+    "clip": "dfnCAmr569k",
+    "caption": "End Game",
+    "kind": "Videoclipe",
+    "source": "https://www.youtube.com/watch?v=dfnCAmr569k",
+    "original": "https://i.ytimg.com/vi/dfnCAmr569k/maxresdefault.jpg",
+    "path": "assets/albuns/taylor-swift/reputation/cenas/clipe-dfnCAmr569k.webp",
+    "pixels": [
+      1280,
+      720
+    ],
+    "checksum": "97889f91a5c7562b4d6d25cf299224f766c970e789206aabd2390c271382e1d4"
+  },
+  {
+    "id": "lover",
+    "clip": "G4I6PhHbH7o",
+    "caption": "Lover",
+    "kind": "Apresentação na BBC Radio 1",
+    "source": "https://www.youtube.com/watch?v=G4I6PhHbH7o",
+    "original": "https://i.ytimg.com/vi/G4I6PhHbH7o/maxresdefault.jpg",
+    "path": "assets/albuns/taylor-swift/lover/cenas/clipe-G4I6PhHbH7o.webp",
+    "pixels": [
+      1280,
+      720
+    ],
+    "checksum": "f8e3f2b9e46801523940cab119dd5347c4448131a1bc037d17fe06f966c4209d"
+  },
+  {
+    "id": "red-tv",
+    "clip": "tollGa3S0o8",
+    "caption": "All Too Well: The Short Film",
+    "kind": "Curta-metragem",
+    "source": "https://www.youtube.com/watch?v=tollGa3S0o8",
+    "original": "https://i.ytimg.com/vi/tollGa3S0o8/maxresdefault.jpg",
+    "path": "assets/albuns/taylor-swift/red-tv/cenas/clipe-tollGa3S0o8.webp",
+    "pixels": [
+      1280,
+      713
+    ],
+    "checksum": "650d579a1f47e753d1a1741e761f354f77b35483a378df4592c042009b7e2fd4"
   }
 ]
