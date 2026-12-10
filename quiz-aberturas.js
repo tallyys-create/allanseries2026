@@ -59,15 +59,17 @@ async function loadQuiz() {
   $("start").disabled = true;
   try {
     const [data, seriesPage] = await Promise.all([
-      read(new URL("perguntas.json?v=2", MEDIA), "json"),
-      read("series-2026-publico.html", "text"),
+      read(new URL("perguntas.json?v=3", MEDIA), "json"),
+      read("series-2026-publico.html?v=20261210", "text"),
     ]);
     // O catálogo oficial continua na página de Séries, também usada pelo importador de imagens.
     const catalogueJSON = seriesPage.match(/const DEFAULT_SHOWS=(\[[\s\S]*?\n\]);/)?.[1];
     if (!catalogueJSON || !Array.isArray(data)) throw new Error("Dados do catálogo indisponíveis.");
+    const excludedJSON = seriesPage.match(/const OUTSIDE_2026_IDS=new Set\((\[[^\n]*\])\);/)?.[1];
+    const excluded = new Set(excludedJSON ? JSON.parse(excludedJSON) : []);
     lookup.clear();
     for (const { id, title, image } of JSON.parse(catalogueJSON)) {
-      lookup.set(id, { id, title, poster: image });
+      if (!excluded.has(id)) lookup.set(id, { id, title, poster: image });
     }
     const validChoices = ({ answerId, alternatives }) => Array.isArray(alternatives)
       && alternatives.length === 7 && new Set([answerId, ...alternatives]).size === 8

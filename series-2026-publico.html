@@ -516,6 +516,8 @@ const DEFAULT_TIERS=[
  {id:'t5',name:'SÓ DEUS SABE COMO TERMINEI',description:'Exigiu paciência e muita força de vontade.',color:'#75b9d9'},
  {id:'t6',name:'ME DEVOLVE MEU TEMPO!',description:'Nunca mais quero passar por isso.',color:'#b182d4'}
 ];
+// Títulos fora da seleção da live continuam no catálogo de dados e nos backups.
+const OUTSIDE_2026_IDS=new Set(["american-horror-story-13","estilhacos","gelboys","given","khemjira-forever","la-reina-del-flow","love-victor","my-golden-blood","ninguem-ta-olhando","o-amor-da-minha-vida","soy-luna-de-volta-a-pista","the-glee-project","vicky-rpm"]);
 const DEFAULT_SHOWS=[
   {
     "id": "alice-in-borderland",
@@ -3250,6 +3252,46 @@ const DEFAULT_SHOWS=[
       "Japão"
     ],
     "platform": ""
+  },
+  {
+    "id": "mr-fanboy",
+    "title": "Mr. Fanboy",
+    "year": "2026",
+    "country": "Tailândia",
+    "episodes": "12 episódios",
+    "genre": "Boys Love · Romance · Drama",
+    "tint": "#d9a94e",
+    "description": "Wan é fã de Nine e acaba confundido com um admirador invasivo por Third, parceiro do seu ídolo. Quando os três vão trabalhar na mesma série, Wan descobre os bastidores da fama e começa a reavaliar o que sente por cada um.",
+    "memory": "Save como Wan, Auau como Third; o teste de elenco, o set de gravação e a relação de Wan com seu ídolo Nine.",
+    "image": "https://pic3.iqiyipic.com/image/20260827/e7/e6/a_101368218_m_600_en_440_608.webp",
+    "gallery": [
+      "https://static.tvmaze.com/uploads/images/original_untouched/639/1598509.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/640/1600425.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/641/1603052.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/645/1613905.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/645/1613948.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/645/1613959.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/645/1614277.jpg",
+      "https://static.tvmaze.com/uploads/images/original_untouched/646/1616805.jpg"
+    ],
+    "aliases": [
+      "Mr.Fanboy",
+      "Mr Fanboy",
+      "รักสุดใจนายแฟนบอย"
+    ],
+    "tags": [
+      "Boys Love",
+      "BL",
+      "Romance",
+      "Drama",
+      "Dorama",
+      "LGBTQ+",
+      "Idol",
+      "Tailandesa",
+      "Tailândia",
+      "iQIYI"
+    ],
+    "platform": "iQIYI"
   }
 ];
 const BACKUP_POSTERS={
@@ -3494,9 +3536,15 @@ function validate(data){return data&&Array.isArray(data.tiers)&&Array.isArray(da
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){toast('Espaço de armazenamento cheio. Exporte um backup JSON.');return false}}
 function checkpoint(){history.push(JSON.stringify(state));if(history.length>35)history.shift()}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.remove('on'),2800)}
-function locationOf(id){return state.locations[id]||'pool'}
+function locationOf(id){
+  return OUTSIDE_2026_IDS.has(id) ? 'outside-2026' : state.locations[id]||'pool';
+}
+function isVisibleInTier(id){
+  const location=locationOf(id);
+  return location!=='unwatched'&&location!=='outside-2026';
+}
 function isJudged(id){return state.tiers.some(t=>t.id===locationOf(id))}
-function visibleShows(){return state.shows.filter(s=>locationOf(s.id)!=='unwatched')}
+function visibleShows(){return state.shows.filter(s=>isVisibleInTier(s.id))}
 function counts(){const visible=visibleShows();const sorted=visible.filter(s=>isJudged(s.id)).length;$('totalCount').textContent=visible.length;$('rankedCount').textContent=sorted;$('pendingCount').textContent=visible.length-sorted;$('undoBtn').disabled=!history.length;const hidden=state.shows.filter(s=>locationOf(s.id)==='unwatched').length;const manage=$('manageUnwatchedBtn');if(manage){manage.hidden=!hidden;manage.textContent=`↩ Não assistidas (${hidden})`;}}
 function imgHtml(show){return `<div class="cardfallback" style="--fallback:${esc(show.tint||'#885780')}">${esc(show.title)}</div><img alt="" loading="lazy" decoding="async">`}
 
@@ -3541,7 +3589,7 @@ function resetLibraryPage(){libraryLimit=LIBRARY_BATCH;renderLibrary()}
 function populateCountryFilter(){
  const el=$('countryFilter');if(!el)return;
  const previous=el.value;
- const countries=[...new Set(state.shows.flatMap(s=>String(s.country||'').split(/[,/·]/).map(x=>x.trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ const countries=[...new Set(visibleShows().flatMap(s=>String(s.country||'').split(/[,/·]/).map(x=>x.trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
  el.replaceChildren(new Option('Todos',''),...countries.map(c=>new Option(c,c)));
  if(countries.includes(previous))el.value=previous;
 }
@@ -3553,8 +3601,8 @@ function renderLibrary(){
  const status=$('statusFilter').value;
  const filterActive=!!(q||country||genre||platform);
  const area=$('libraryGrid');area.replaceChildren();installDrop(area,'pool');
- const full=state.shows.filter(s=>{
-   const loc=locationOf(s.id);if(loc==='unwatched')return false;
+ const full=visibleShows().filter(s=>{
+   const loc=locationOf(s.id);
    if(status==='pool'&&loc!=='pool')return false;
    if(status==='judged'&&!isJudged(s.id))return false;
    if(status==='auto'&&!filterActive&&loc!=='pool')return false;
@@ -3969,7 +4017,7 @@ function installDrop(zone,target){
 }
 function move(id,to,before=null){
   const item=state.shows.find(s=>s.id===id);
-  if(!item||locationOf(id)==='unwatched'||!(to==='pool'||state.tiers.some(t=>t.id===to)))return;
+  if(!item||!isVisibleInTier(id)||!(to==='pool'||state.tiers.some(t=>t.id===to)))return;
   checkpoint();
   state.locations[id]=to;
   state.shows=state.shows.filter(s=>s.id!==id);
@@ -4092,7 +4140,7 @@ function restartGallery(){
 
 function openDetails(id){
   const s=state.shows.find(x=>x.id===id);
-  if(!s||locationOf(id)==='unwatched')return;
+  if(!s||!isVisibleInTier(id))return;
   modalType='details'; activeId=id; galleryIndex=0; galleryPaused=false;
   if(galleryDirectoryFailed)probeLocalGallery(s);
   else if(!galleryDirectoryRequest)loadGalleryDirectory();
@@ -4267,7 +4315,7 @@ function bind(){initSceneFullscreen();initAudienceIdentity();initCatalogLayout()
  $('showMoreBtn').onclick=()=>{libraryLimit+=LIBRARY_BATCH;renderLibrary();};
  ['countryFilter','genreFilter','platformFilter','statusFilter'].forEach(id=>$(id).onchange=resetLibraryPage);
  $('clearFiltersBtn').onclick=()=>{$('searchInput').value='';['countryFilter','genreFilter','platformFilter'].forEach(id=>$(id).value='');$('statusFilter').value='auto';resetLibraryPage();};
- $('addSeriesBtn').onclick=()=>openShowForm();$('manageUnwatchedBtn').onclick=manageUnwatched;$('restoreShowsBtn').onclick=()=>{const missing=DEFAULT_SHOWS.filter(base=>!state.shows.some(s=>s.id===base.id));if(!missing.length){toast('Todas as séries originais já estão cadastradas.');return}const names=missing.map(s=>s.title).join(', ');if(!confirm(`Recuperar ${missing.length} série(s) original(is)?\n\n${names}\n\nSuas categorias, classificações e outras fichas serão mantidas.`))return;checkpoint();missing.forEach(show=>{state.shows.push(structuredClone(show));state.locations[show.id]='pool'});save();render();toast(`${missing.length} série(s) recuperada(s)!`)};$('searchInput').oninput=resetLibraryPage;document.querySelectorAll('[data-quick-tag]').forEach(button=>button.onclick=()=>{const input=$('searchInput'),tag=button.dataset.quickTag;input.value=normalizeSearch(input.value)===normalizeSearch(tag)?'':tag;resetLibraryPage();input.focus()});$('resetBtn').onclick=()=>{if(!confirm('Remover TODAS as séries das categorias? As fichas continuarão salvas.'))return;checkpoint();state.shows.forEach(s=>{if(locationOf(s.id)!=='unwatched')state.locations[s.id]='pool'});save();render();toast('Ranking zerado.')};$('undoBtn').onclick=()=>{if(!history.length)return;state=JSON.parse(history.pop());save();render();toast('Última alteração desfeita.')};$('randomBtn').onclick=()=>{const options=state.shows.filter(s=>locationOf(s.id)==='pool');if(!options.length)return toast('Todas as séries já foram julgadas!');openDetails(options[Math.floor(Math.random()*options.length)].id);toast('A próxima série foi sorteada!')};$('presentBtn').onclick=togglePresentation;$('exitLiveBtn').onclick=togglePresentation;$('exportPngBtn').onclick=()=>exportPng(false);$('sharePublicBtn').onclick=()=>exportPng(true);$('backupBtn').onclick=()=>{download(new Blob([JSON.stringify({version:1,created:new Date().toISOString(),...state},null,2)],{type:'application/json'}),'allanwoodtv-backup-vereditos.json')};$('importBtn').onclick=()=>$('backupFile').click();$('backupFile').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!validate(obj))throw Error('Formato');if(!confirm('Substituir o ranking atual pelos dados do backup?'))return;checkpoint();state= obj.tiers.some(t=>!('description' in t))?applyReferenceTiers(obj):{tiers:obj.tiers,shows:obj.shows,locations:obj.locations};mergeNewCatalogEntries();state.shows.forEach(show=>delete show.video);migrateTags();migrateLoveStageAnime();migrateMissingPosterFix();migrateOfficialTitles();save();populateCountryFilter();resetLibraryPage();toast('Backup importado.')}catch{toast('O arquivo JSON não é um backup válido.')}finally{ev.target.value=''}}}
+ $('addSeriesBtn').onclick=()=>openShowForm();$('manageUnwatchedBtn').onclick=manageUnwatched;$('restoreShowsBtn').onclick=()=>{const missing=DEFAULT_SHOWS.filter(base=>!OUTSIDE_2026_IDS.has(base.id)&&!state.shows.some(s=>s.id===base.id));if(!missing.length){toast('Todas as séries originais já estão cadastradas.');return}const names=missing.map(s=>s.title).join(', ');if(!confirm(`Recuperar ${missing.length} série(s) original(is)?\n\n${names}\n\nSuas categorias, classificações e outras fichas serão mantidas.`))return;checkpoint();missing.forEach(show=>{state.shows.push(structuredClone(show));state.locations[show.id]='pool'});save();render();toast(`${missing.length} série(s) recuperada(s)!`)};$('searchInput').oninput=resetLibraryPage;document.querySelectorAll('[data-quick-tag]').forEach(button=>button.onclick=()=>{const input=$('searchInput'),tag=button.dataset.quickTag;input.value=normalizeSearch(input.value)===normalizeSearch(tag)?'':tag;resetLibraryPage();input.focus()});$('resetBtn').onclick=()=>{if(!confirm('Remover TODAS as séries das categorias? As fichas continuarão salvas.'))return;checkpoint();visibleShows().forEach(s=>{state.locations[s.id]='pool'});save();render();toast('Ranking zerado.')};$('undoBtn').onclick=()=>{if(!history.length)return;state=JSON.parse(history.pop());save();render();toast('Última alteração desfeita.')};$('randomBtn').onclick=()=>{const options=state.shows.filter(s=>locationOf(s.id)==='pool');if(!options.length)return toast('Todas as séries já foram julgadas!');openDetails(options[Math.floor(Math.random()*options.length)].id);toast('A próxima série foi sorteada!')};$('presentBtn').onclick=togglePresentation;$('exitLiveBtn').onclick=togglePresentation;$('exportPngBtn').onclick=()=>exportPng(false);$('sharePublicBtn').onclick=()=>exportPng(true);$('backupBtn').onclick=()=>{download(new Blob([JSON.stringify({version:1,created:new Date().toISOString(),...state},null,2)],{type:'application/json'}),'allanwoodtv-backup-vereditos.json')};$('importBtn').onclick=()=>$('backupFile').click();$('backupFile').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!validate(obj))throw Error('Formato');if(!confirm('Substituir o ranking atual pelos dados do backup?'))return;checkpoint();state= obj.tiers.some(t=>!('description' in t))?applyReferenceTiers(obj):{tiers:obj.tiers,shows:obj.shows,locations:obj.locations};mergeNewCatalogEntries();state.shows.forEach(show=>delete show.video);migrateTags();migrateLoveStageAnime();migrateMissingPosterFix();migrateOfficialTitles();save();populateCountryFilter();resetLibraryPage();toast('Backup importado.')}catch{toast('O arquivo JSON não é um backup válido.')}finally{ev.target.value=''}}}
 
 
 /* Tamanho de capas configurável sem alterar o ranking. */
