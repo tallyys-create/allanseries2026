@@ -3,7 +3,7 @@
 const app=window.TAYLOR_APP, $=id=>document.getElementById(id);
 if(!app)return;
 const dlg=$("albumDialog"),light=$("lightbox"),tracksDialog=$("tracklistDialog"),INTERVAL=5000;
-let album=null,photos=[],slideIndex=0,timer=null,paused=false;
+let album=null,photos=[],slideIndex=0,timer=null,paused=false,activeTrackButton=null;
 
 function stopSlideshow(){
  if(timer!==null){clearInterval(timer);timer=null;}
@@ -130,6 +130,80 @@ function gallery(a){
  }
  setSlide(0);
 }
+function closeTrackPreview({restoreFocus=false}={}){
+ const button=activeTrackButton;
+ activeTrackButton=null;
+ if(button)button.setAttribute("aria-expanded","false");
+ $("trackPreviewPlayer").replaceChildren();
+ $("trackPreview").hidden=true;
+ $("trackPreviewLink").removeAttribute("href");
+ if(restoreFocus&&tracksDialog.open)button?.focus();
+}
+function trackUrl(edition,entry){
+ const url=new URL(edition.url);
+ if(entry){
+   url.pathname=url.pathname.replace(/^\/[a-z]{2}\//i,"/"+entry.region+"/");
+   url.searchParams.set("i",String(entry.id));
+ }
+ return url;
+}
+function openTrackPreview(title,edition,entry,button){
+ if(activeTrackButton===button){
+   closeTrackPreview({restoreFocus:true});
+   return;
+ }
+ closeTrackPreview();
+ activeTrackButton=button;
+ button.setAttribute("aria-expanded","true");
+ const link=trackUrl(edition,entry);
+ $("trackPreviewLink").href=link.href;
+ $("trackPreviewTitle").textContent=title;
+ const player=document.createElement("iframe");
+ player.title="Prévia no Apple Music: "+title;
+ player.allow="autoplay *; encrypted-media *";
+ link.hostname="embed.music.apple.com";
+ link.searchParams.set("theme","dark");
+ player.src=link.href;
+ $("trackPreviewPlayer").replaceChildren(player);
+ $("trackPreview").hidden=false;
+ $("trackPreviewTitle").focus();
+}
+function renderTracklist(a){
+ closeTrackPreview();
+ const list=$("albumTracks");
+ list.replaceChildren();
+ const edition=window.TAYLOR_TRACK_PREVIEWS?.[a.id];
+ for(const title of a.tracks.length?a.tracks:["Tracklist em revisão"]){
+   const row=document.createElement("li");
+   const label=document.createElement("span");
+   label.className="track-name";
+   label.textContent=title;
+   row.append(label);
+   const entry=edition?.tracks[title];
+   if(entry?.preview){
+     const button=document.createElement("button");
+     button.type="button";button.className="btn track-preview-trigger";
+     button.textContent="▶ Prévia";
+     button.setAttribute("aria-label","Prévia de "+title);
+     button.setAttribute("aria-controls","trackPreview");
+     button.setAttribute("aria-expanded","false");
+     button.onclick=()=>openTrackPreview(title,edition,entry,button);
+     row.append(button);
+   }else if(edition){
+     const link=document.createElement("a");
+     link.className="track-fallback";
+     link.target="_blank";link.rel="noopener noreferrer";
+     link.href=trackUrl(edition,entry).href;
+     link.textContent=entry?"Ouvir faixa ↗":"Abrir álbum ↗";
+     link.setAttribute("aria-label",entry
+       ?"Ouvir "+title+" no Apple Music"
+       :"Abrir "+a.title+" no Apple Music, prévia de "+title+" indisponível");
+     row.append(link);
+   }
+   list.append(row);
+ }
+}
+
 window.TAYLOR_OPEN=id=>{
  const a=app.byId[id];if(!a)return;
  stopSlideshow();if(light.open)light.close();
@@ -144,8 +218,7 @@ window.TAYLOR_OPEN=id=>{
  $("tracklistCount").textContent=String(a.tracks.length||"—")+" faixas";
  $("trackDialogTitle").textContent=a.title;
  $("trackDialogMeta").textContent=a.year+" · "+a.genre+" · "+a.tracks.length+" faixas";
- const list=$("albumTracks");list.replaceChildren();
- (a.tracks.length?a.tracks:["Tracklist em revisão"]).forEach(x=>{const li=document.createElement("li");li.textContent=x;list.append(li)});
+ renderTracklist(a);
  const verdict=app.tiers.find(t=>t.id===app.getState()[a.id]);
  $("albumVerdict").textContent=verdict?.name||"Aguardando julgamento";
  const box=$("rankChoices");box.replaceChildren();
@@ -168,8 +241,9 @@ window.TAYLOR_OPEN=id=>{
 };
 $("openTracklist").onclick=()=>{if(!tracksDialog.open)tracksDialog.showModal()};
 $("closeTracklist").onclick=()=>tracksDialog.close();
+$("closeTrackPreview").onclick=()=>closeTrackPreview({restoreFocus:true});
 tracksDialog.addEventListener("click",e=>{if(e.target===tracksDialog)tracksDialog.close()});
-tracksDialog.addEventListener("close",()=>{if(dlg.open)$("openTracklist").focus()});
+tracksDialog.addEventListener("close",()=>{closeTrackPreview();if(dlg.open)$("openTracklist").focus()});
 $("closeAlbum").onclick=()=>dlg.close();
 $("fullGallery").onclick=openFullscreen;
 $("lightboxClose").onclick=()=>light.close();

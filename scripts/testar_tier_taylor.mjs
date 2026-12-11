@@ -64,7 +64,23 @@ try{
   test(mode+": ficha sem barra de rolagem externa",modalNoScroll,modalNoScroll);
   await page.locator("#openTracklist").click();
   test(mode+": tracklist abre em janela própria",await page.locator("#tracklistDialog").evaluate(el=>el.open),true);
+  await page.route("https://embed.music.apple.com/**", route=>route.fulfill({contentType:"text/html",body:"<title>Apple Music Preview</title>"}));
+  const previewButtons=page.locator("#albumTracks .track-preview-trigger");
+  test(mode+": prévias nas faixas",await previewButtons.count()>=10,await previewButtons.count());
+  await previewButtons.first().click();
+  const player=page.locator("#trackPreviewPlayer iframe");
+  let playerUrl=new URL(await player.getAttribute("src"));
+  const firstId=playerUrl.searchParams.get("i");
+  test(mode+": player aponta para a edição cadastrada",playerUrl.host==="embed.music.apple.com"&&playerUrl.pathname.endsWith("/1860454442")&&!!firstId,playerUrl.href);
+  await previewButtons.nth(1).click();
+  playerUrl=new URL(await player.getAttribute("src"));
+  test(mode+": troca de faixa substitui o player",await player.count()===1&&playerUrl.searchParams.get("i")!==firstId,playerUrl.href);
+  await page.locator("#closeTrackPreview").click();
+  test(mode+": fechar a prévia descarrega o player",await player.count()===0,await player.count());
+  await previewButtons.first().click();
+
   await page.locator("#closeTracklist").click();
+  await player.waitFor({state:"detached"});
   await page.locator("#closeAlbum").click();
   // Regressão em resoluções próximas às da captura enviada.
   for(const [width,height] of [[1200,600],[1366,768]]){
