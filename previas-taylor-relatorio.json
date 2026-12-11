@@ -13,7 +13,11 @@
           "region": "br",
           "preview": true
         },
-        null,
+        {
+          "id": 1860454450,
+          "region": "br",
+          "preview": true
+        },
         {
           "id": 1860454452,
           "region": "br",
@@ -729,7 +733,11 @@
           "region": "br",
           "preview": true
         },
-        null,
+        {
+          "id": 1552791568,
+          "region": "br",
+          "preview": true
+        },
         {
           "id": 1552791572,
           "region": "br",
@@ -770,7 +778,11 @@
           "region": "br",
           "preview": true
         },
-        null,
+        {
+          "id": 1552791985,
+          "region": "br",
+          "preview": true
+        },
         {
           "id": 1552791988,
           "region": "br",
@@ -791,12 +803,36 @@
           "region": "br",
           "preview": true
         },
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        {
+          "id": 1552792302,
+          "region": "br",
+          "preview": true
+        },
+        {
+          "id": 1552792305,
+          "region": "br",
+          "preview": true
+        },
+        {
+          "id": 1552792315,
+          "region": "br",
+          "preview": true
+        },
+        {
+          "id": 1552792323,
+          "region": "br",
+          "preview": true
+        },
+        {
+          "id": 1552792508,
+          "region": "br",
+          "preview": true
+        },
+        {
+          "id": 1552792518,
+          "region": "br",
+          "preview": true
+        }
       ]
     },
     "red-tv": {
@@ -847,7 +883,11 @@
           "region": "br",
           "preview": true
         },
-        null,
+        {
+          "id": 1589139943,
+          "region": "br",
+          "preview": true
+        },
         {
           "id": 1589139946,
           "region": "br",
@@ -863,7 +903,11 @@
           "region": "br",
           "preview": true
         },
-        null,
+        {
+          "id": 1589139954,
+          "region": "br",
+          "preview": true
+        },
         {
           "id": 1589139957,
           "region": "br",
@@ -904,7 +948,11 @@
           "region": "br",
           "preview": true
         },
-        null,
+        {
+          "id": 1589140453,
+          "region": "br",
+          "preview": true
+        },
         {
           "id": 1589140457,
           "region": "br",
@@ -915,13 +963,21 @@
           "region": "br",
           "preview": true
         },
-        null,
+        {
+          "id": 1589140468,
+          "region": "br",
+          "preview": true
+        },
         {
           "id": 1589140473,
           "region": "br",
           "preview": true
         },
-        null,
+        {
+          "id": 1589140776,
+          "region": "br",
+          "preview": true
+        },
         {
           "id": 1589140779,
           "region": "br",
@@ -1087,7 +1143,11 @@
           "region": "br",
           "preview": true
         },
-        null,
+        {
+          "id": 1690841057,
+          "region": "br",
+          "preview": true
+        },
         {
           "id": 1690841068,
           "region": "br",
@@ -1098,7 +1158,11 @@
           "region": "br",
           "preview": true
         },
-        null,
+        {
+          "id": 1690841083,
+          "region": "br",
+          "preview": true
+        },
         {
           "id": 1690841273,
           "region": "br",
@@ -1194,11 +1258,31 @@
           "region": "br",
           "preview": true
         },
-        null,
-        null,
-        null,
-        null,
-        null
+        {
+          "id": 1708309202,
+          "region": "br",
+          "preview": true
+        },
+        {
+          "id": 1708309203,
+          "region": "br",
+          "preview": true
+        },
+        {
+          "id": 1708309206,
+          "region": "br",
+          "preview": true
+        },
+        {
+          "id": 1708309208,
+          "region": "br",
+          "preview": true
+        },
+        {
+          "id": 1708309430,
+          "region": "br",
+          "preview": true
+        }
       ]
     },
     "ttpd": {
@@ -1597,37 +1681,5 @@
       ]
     }
   },
-  "missing": {
-    "debut": [
-      "Teardrops on My Guitar"
-    ],
-    "fearless-tv": [
-      "Breathe (feat. Colbie Caillat)",
-      "Forever & Always (Piano Version)",
-      "You All Over Me (feat. Maren Morris)",
-      "Mr. Perfectly Fine",
-      "We Were Happy",
-      "That's When (feat. Keith Urban)",
-      "Don't You",
-      "Bye Bye Baby"
-    ],
-    "red-tv": [
-      "The Last Time (feat. Gary Lightbody)",
-      "Everything Has Changed (feat. Ed Sheeran)",
-      "Nothing New (feat. Phoebe Bridgers)",
-      "I Bet You Think About Me (feat. Chris Stapleton)",
-      "Run (feat. Ed Sheeran)"
-    ],
-    "speak-now-tv": [
-      "Electric Touch (feat. Fall Out Boy)",
-      "Castles Crumbling (feat. Hayley Williams)"
-    ],
-    "1989-tv": [
-      "Slut!",
-      "Say Don't Go",
-      "Now That We Don't Talk",
-      "Suburban Legends",
-      "Is It Over Now?"
-    ]
-  }
+  "missing": {}
 }
