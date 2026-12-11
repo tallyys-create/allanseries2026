@@ -1,0 +1,96 @@
+name: Conferir faixas nas edições Apple Music
+on:
+  push:
+    branches: [codex/previas-albuns-taylor]
+    paths: [.github/workflows/preparar-previas-taylor.yml]
+permissions:
+  contents: write
+jobs:
+  dados:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node <<'JS'
+          const vm=require('node:vm'), fs=require('node:fs');
+          const html=fs.readFileSync('albuns-taylor.html','utf8');
+          const window={};
+          const ctx=vm.createContext({window});
+          for (const [,file] of html.matchAll(/src="(albuns-taylor-(?:dados|faixas[^"]*))\.js\?/g)) {
+            vm.runInContext(fs.readFileSync(file+'.js','utf8'),ctx,{filename:file});
+          }
+          const albums=window.TAYLOR_ALBUMS;
+          if(albums.length!==18||albums.some(a=>!a.tracks.length))throw Error('Tracklist incompleta');
+          fs.writeFileSync('/tmp/taylor-tracklists.json',JSON.stringify(albums));
+          JS
+      - name: Consultar somente os IDs oficiais das edições cadastradas
+        run: |
+          python - <<'PY'
+          import json, re, time, unicodedata
+          from urllib.parse import urlencode
+          from urllib.request import urlopen, Request
+          from pathlib import Path
+
+          tracks = json.loads(Path('/tmp/taylor-tracklists.json').read_text())
+          editions = json.loads(Path('assets/albuns/taylor-swift/RELATORIO_CAPAS.json').read_text())["albuns"]
+
+          def normalize(value):
+              value = str(value).lower().replace("’", "'")
+              value = re.sub(r"\((feat\.?|featuring|with)\s[^)]*\)", "", value)
+              value = re.sub(r"\(taylor's version\)|\(from the vault\)", "", value)
+              value = unicodedata.normalize("NFKD", value)
+              value = "".join(c for c in value if not unicodedata.combining(c))
+              return " ".join(re.findall(r"[a-z0-9]+", value))
+
+          def lookup(collection, country):
+              query = urlencode({"id": collection, "country": country,"entity":"song","limit":200})
+              request = Request("https://itunes.apple.com/lookup?" + query, headers={"User-Agent":"AllanWoodTV catalog validation"})
+              for attempt in range(3):
+                  try:
+                      with urlopen(request, timeout=12) as response:
+                          result = json.load(response)["results"]
+                      return result
+                  except (OSError, ValueError):
+                      time.sleep(2 + attempt)
+              return []
+
+          out, missing = {}, {}
+          for album in tracks:
+              code = album["id"]
+              info = editions[code]
+              collection = info["collection_id"]
+              by_region = {}
+              for region in ("br","us"):
+                  results = lookup(collection,region)
+                  same_album = any(r.get("wrapperType")=="collection" and r.get("collectionId")==collection
+                                  and normalize(r.get("artistName"))=="taylor swift" for r in results)
+                  if same_album:
+                      by_region[region] = [r for r in results if r.get("kind")=="song" and r.get("collectionId")==collection]
+                  time.sleep(.3)
+              entries = []
+              for title in album["tracks"]:
+                  key = normalize(title)
+                  choices = [(r,region) for region, songs in by_region.items() for r in songs if normalize(r["trackName"])==key]
+                  choices.sort(key=lambda pair: (bool(pair[0].get("previewUrl")),pair[1]=="br"), reverse=True)
+                  record = {}
+                  if choices:
+                      song, region = choices[0]
+                      record = {"id":song["trackId"],"region":region,"preview":bool(song.get("previewUrl"))}
+                  else:
+                      missing.setdefault(code,[]).append(title)
+                  entries.append(record or None)
+              source = info["fonte"].split("?")[0]
+              out[code] = {"url":source,"tracks":entries}
+              print(code,len(album["tracks"]),sum(bool(t and t["preview"]) for t in entries),
+                    "localizadas",sum(bool(t) for t in entries),flush=True)
+          report = {"albums":out, "missing":missing}
+          assert sum(bool(t and t["preview"]) for a in out.values() for t in a["tracks"])>200
+          Path("previas-taylor-relatorio.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add previas-taylor-relatorio.json
+          git commit -m "Registra a correspondência das faixas oficiais"
+          git push
