@@ -37,8 +37,8 @@ jobs:
 
           def normalize(value):
               value = str(value).lower().replace("’", "'")
-              value = re.sub(r"\((feat\.?|featuring|with)\s[^)]*\)", "", value)
-              value = re.sub(r"\(taylor's version\)|\(from the vault\)", "", value)
+              value = re.sub(r"\b(?:feat\.?|featuring)\s+[^)\]]+", "", value)
+              value = re.sub(r"taylor's version|from the vault", "", value)
               value = unicodedata.normalize("NFKD", value)
               value = "".join(c for c in value if not unicodedata.combining(c))
               return " ".join(re.findall(r"[a-z0-9]+", value))
@@ -71,7 +71,11 @@ jobs:
               entries = []
               for title in album["tracks"]:
                   key = normalize(title)
-                  choices = [(r,region) for region, songs in by_region.items() for r in songs if normalize(r["trackName"])==key]
+                  if code == 'debut' and key == 'teardrops on my guitar':
+                      allowed = {key, key + ' radio single remix'}
+                  else:
+                      allowed = {key}
+                  choices = [(r,region) for region, songs in by_region.items() for r in songs if normalize(r["trackName"]) in allowed]
                   choices.sort(key=lambda pair: (bool(pair[0].get("previewUrl")),pair[1]=="br"), reverse=True)
                   record = {}
                   if choices:
@@ -79,6 +83,7 @@ jobs:
                       record = {"id":song["trackId"],"region":region,"preview":bool(song.get("previewUrl"))}
                   else:
                       missing.setdefault(code,[]).append(title)
+                      print("Sem par:", code,title,[r["trackName"] for r in by_region.get("us",[]) if key.split()[0] in normalize(r["trackName"]).split()][:10])
                   entries.append(record or None)
               source = info["fonte"].split("?")[0]
               out[code] = {"url":source,"tracks":entries}
