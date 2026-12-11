@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-12-10T15:42:01.709Z",
+  "executedAt": "2026-12-11T22:18:29.329Z",
   "type": "ui-regression",
   "browser": "chromium",
   "results": [
@@ -83,6 +83,26 @@
       "name": "publico: tracklist abre em janela própria",
       "pass": true,
       "detail": true
+    },
+    {
+      "name": "publico: prévias nas faixas",
+      "pass": true,
+      "detail": 11
+    },
+    {
+      "name": "publico: player aponta para a edição cadastrada",
+      "pass": true,
+      "detail": "https://embed.music.apple.com/br/album/taylor-swift/1860454442?i=1860454446&theme=dark"
+    },
+    {
+      "name": "publico: troca de faixa substitui o player",
+      "pass": true,
+      "detail": "https://embed.music.apple.com/br/album/taylor-swift/1860454442?i=1860454449&theme=dark"
+    },
+    {
+      "name": "publico: fechar a prévia descarrega o player",
+      "pass": true,
+      "detail": 0
     },
     {
       "name": "publico: ficha cabe em 1200x600",
@@ -213,6 +233,26 @@
       "detail": true
     },
     {
+      "name": "allan: prévias nas faixas",
+      "pass": true,
+      "detail": 11
+    },
+    {
+      "name": "allan: player aponta para a edição cadastrada",
+      "pass": true,
+      "detail": "https://embed.music.apple.com/br/album/taylor-swift/1860454442?i=1860454446&theme=dark"
+    },
+    {
+      "name": "allan: troca de faixa substitui o player",
+      "pass": true,
+      "detail": "https://embed.music.apple.com/br/album/taylor-swift/1860454442?i=1860454449&theme=dark"
+    },
+    {
+      "name": "allan: fechar a prévia descarrega o player",
+      "pass": true,
+      "detail": 0
+    },
+    {
       "name": "allan: ficha cabe em 1200x600",
       "pass": true,
       "detail": {
@@ -261,7 +301,7 @@
     }
   ],
   "errors": [],
-  "passed": 44,
-  "total": 44,
+  "passed": 52,
+  "total": 52,
   "success": true
 }
