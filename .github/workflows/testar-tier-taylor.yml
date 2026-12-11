@@ -38,6 +38,12 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/taylor-http.log 2>&1 &
           echo $! >/tmp/taylor-http.pid
           sleep 3
+      - name: Conferir o player oficial das duas gravações de Fearless
+        run: |
+          curl --retry 2 -fsSL --max-time 20 'https://embed.music.apple.com/br/album/fearless/1440924803?i=1440924805' -o /tmp/fearless-embed.html
+          curl --retry 2 -fsSL --max-time 20 'https://embed.music.apple.com/br/album/fearless-taylors-version/1552791073?i=1552791228' -o /tmp/fearless-tv-embed.html
+          grep -qi 'Fearless' /tmp/fearless-embed.html
+          grep -qi 'Fearless' /tmp/fearless-tv-embed.html
       - name: Testar as duas versões e registrar problemas
         shell: bash
         run: node scripts/testar_tier_taylor.mjs
@@ -62,8 +68,7 @@ jobs:
           git add assets/albuns/taylor-swift/RELATORIO_PARIDADE.json assets/albuns/taylor-swift/RELATORIO_TESTES_UI.json assets/albuns/taylor-swift/RELATORIO_DRAG.json assets/albuns/taylor-swift/RELATORIO_EXPORTACAO.json
           if ! git diff --cached --quiet; then
             git commit -m "Registra teste de interface da tier Taylor"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            git push origin HEAD:codex/previas-albuns-taylor
           fi
       - name: Guardar capturas de tela
         uses: actions/upload-artifact@v4
