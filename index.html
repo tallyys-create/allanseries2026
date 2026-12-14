@@ -240,6 +240,8 @@ footer{margin-top:35px}
 .portal-jump a:last-child{background:#ffb55f;color:#251b11;border-color:#ffb55f}
 .quiz-section{margin:24px 0 30px;scroll-margin-top:16px}
 .portal-quiz{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 94% 80%,#c37e4233,transparent 60%),linear-gradient(130deg,#1c3024,#152219 60%,#33271a);border:1px solid #ffca7a55;border-radius:19px;padding:clamp(18px,3vw,35px);text-decoration:none;color:#fff8ec}
+.portal-quiz.character{margin-bottom:16px;background:linear-gradient(120deg,#223924,#152219 64%,#466436)}
+.character img{width:clamp(78px,14vw,155px);justify-self:center;transform:rotate(6deg);border:3px solid #fff8ec;border-radius:14px;box-shadow:-9px 7px #ffb45b}
 .portal-quiz:hover{border-color:#ffc681}
 .portal-quiz-copy{display:grid;gap:7px;justify-items:start}
 .portal-quiz-copy strong{font:900 clamp(24px,5vw,49px)/.98 'Outfit',sans-serif;letter-spacing:-.045em}
@@ -305,6 +307,14 @@ footer{margin-top:35px}
 <p class="tip">Cada telespectador organiza a própria tier. O ranking do Allan é independente dos rankings do público.</p>
 <section class="quiz-section" id="quizzes" aria-labelledby="quizzesTitle">
  <div class="available-header"><h2 id="quizzesTitle">Quizzes</h2></div>
+ <a class="portal-quiz character" href="./quiz-personagens.html">
+  <span class="portal-quiz-copy">
+   <strong>Acerte o Personagem <span>pela Parte do Corpo</span></strong>
+   <span>4 fotos · 3 dificuldades · Reconheça o personagem por um detalhe.</span>
+   <span class="portal-quiz-action">Jogar quiz →</span>
+  </span>
+  <img src="assets/quizzes/personagens/0-1.png" alt="" loading="lazy">
+ </a>
  <a class="portal-quiz" href="./quiz-aberturas.html">
   <span class="portal-quiz-copy">
    <strong>Aberturas <span>de Séries</span></strong>
