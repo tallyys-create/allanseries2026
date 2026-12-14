@@ -14,7 +14,7 @@ main>button.aw-theme{float:right}
 .site-bar .fullscreen[hidden]+.aw-theme{grid-column:4}
 .portal-return .aw-theme{order:5}
 .hero-welcome #welcomeTitle>.aw-normal{display:contents;color:inherit;background:none}
-.aw-awards,html[data-aw-theme=premiacao] .aw-normal{display:none!important}
+html:not([data-aw-theme=premiacao]) .aw-awards,html[data-aw-theme=premiacao] .aw-normal{display:none!important}
 html[data-aw-theme=premiacao] .aw-awards{display:inline}
 @media(max-width:700px){
  .page .top-label{display:none}
