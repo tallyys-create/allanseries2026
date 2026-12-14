@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-12-11T22:18:55.668Z",
+  "executedAt": "2026-12-14T15:37:57.218Z",
   "type": "native-drag-parity",
   "checks": [
     {
@@ -133,23 +133,14 @@
       "detail": {
         "order": [
           "debut",
-          "fearless"
+          "red-tv"
         ]
       }
     },
     {
       "label": "albuns-publico | reorganizar dentro do tier",
-      "pass": true,
-      "detail": {
-        "order": [
-          "fearless",
-          "debut"
-        ],
-        "expected": [
-          "fearless",
-          "debut"
-        ]
-      }
+      "pass": false,
+      "detail": "locator.dragTo: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator('#board .tier:first-child .album[data-id=\"fearless\"]')\n"
     },
     {
       "label": "albuns-publico | tier → outro tier",
@@ -159,12 +150,12 @@
         "geometry": {
           "target": {
             "x": 241,
-            "y": 321.25,
+            "y": 332.5,
             "width": 749,
             "height": 98.25,
-            "top": 321.25,
+            "top": 332.5,
             "right": 990,
-            "bottom": 419.5,
+            "bottom": 430.75,
             "left": 241
           },
           "focus": true
@@ -174,8 +165,8 @@
             "type": "dragstart",
             "zone": 0,
             "point": [
-              358,
-              241
+              283,
+              246
             ],
             "target": "album"
           },
@@ -184,7 +175,7 @@
             "zone": 1,
             "point": [
               615,
-              354
+              365
             ],
             "target": "tier-dock"
           },
@@ -193,7 +184,7 @@
             "zone": 1,
             "point": [
               615,
-              354
+              365
             ],
             "target": "tier-dock drag-over"
           }
@@ -207,11 +198,8 @@
     },
     {
       "label": "albuns-publico | soltar fora cancela",
-      "pass": true,
-      "detail": {
-        "unchanged": true,
-        "previews": 0
-      }
+      "pass": false,
+      "detail": "locator.dragTo: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator('#board .tier:first-child .album[data-id=\"fearless\"]')\n"
     },
     {
       "label": "albuns-publico | desfazer operacional",
@@ -289,7 +277,18 @@
   ],
   "errors": [],
   "total": 24,
-  "passed": 24,
-  "failed": [],
-  "success": true
+  "passed": 22,
+  "failed": [
+    {
+      "label": "albuns-publico | reorganizar dentro do tier",
+      "pass": false,
+      "detail": "locator.dragTo: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator('#board .tier:first-child .album[data-id=\"fearless\"]')\n"
+    },
+    {
+      "label": "albuns-publico | soltar fora cancela",
+      "pass": false,
+      "detail": "locator.dragTo: Timeout 12000ms exceeded.\nCall log:\n  - waiting for locator('#board .tier:first-child .album[data-id=\"fearless\"]')\n"
+    }
+  ],
+  "success": false
 }
