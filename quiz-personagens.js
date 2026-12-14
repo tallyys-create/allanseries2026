@@ -1,4 +1,4 @@
-import shows from "./personagens.js";
+import shows from "./personagens.js?v=3";
 
 const $ = id => document.getElementById(id);
 const screens = ["welcome","question","results"];
@@ -35,7 +35,7 @@ const catalog = shows.flatMap(show => show.names.map(entry => {
 const rounds = [
   ["cabelo castanho ondulado","Luna Valente","Violetta Castillo","Cléo Sertori","Daisy O'Brian","Bia Urquiza","Rory Gilmore","Tori Vega","Elena Gilbert"],
   ["mão com um anel","Isabel Conklin","Taylor Jewel","Ruby Bell","Sarah Cameron","Elena Gilbert","Lydia Beaufort","Kiara Carrera","Ámbar Smith"],
-  ["cabelo claro e cacheado","Bruno","Jeremiah Fisher","Nick Nelson","Lewis McCartney","JJ Maybank","Will Benjamin","Ricky Bowen","Charlie Spring"],
+  ["cabelo claro e cacheado","Bruno","Jeremiah Fisher","Nick Nelson","Léo McCartney","JJ Maybank","Will Benjamin","Ricky Bowen","Charlie Spring"],
   ["tronco e ombros","James Beaufort","Garrett Graham","Conrad Fisher","Rafe Cameron","Jeremiah Fisher","Paxton Hall-Yoshida","Will Benjamin","Stefan Salvatore"]
 ].map(([detail,...names],i)=>({id:i+1,detail,options:names.map(name=>{
   const hits = catalog.filter(c=>c.name===name);
