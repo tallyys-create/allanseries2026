@@ -6,12 +6,12 @@
   const direct = url.searchParams.get("tema");
   const meta = document.querySelector('meta[name="theme-color"]');
   const original = meta?.content;
-  let current = "original";
+  let current = "premiacao";
   let control;
   const trophy = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v5c0 9-12 9-12 0zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-5 1h10"/><path d="m12 5 1 2 2 .5-1.6 1.4.3 2-1.7-1-1.7 1 .3-2L9 7.5l2-.5Z" fill="currentColor" stroke="none"/></svg>';
 
   function paint(value) {
-    current = value === "premiacao" ? value : "original";
+    current = value === "original" ? value : "premiacao";
     const gold = current === "premiacao";
     root.dataset.awTheme = current;
     if (meta) meta.content = gold ? "#100e11" : original;
@@ -27,7 +27,7 @@
   }
   if (["premiacao","original"].includes(direct)) save(direct);
   else {
-    try { paint(localStorage.getItem(key)); } catch { paint("original"); }
+    try { paint(localStorage.getItem(key)); } catch { paint("premiacao"); }
   }
   window.addEventListener("storage",e => { if(e.key === key) paint(e.newValue); });
   window.addEventListener("pageshow",e => {
