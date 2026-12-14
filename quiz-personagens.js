@@ -2,8 +2,8 @@ import shows from "./personagens.js?v=3";
 
 const $ = id => document.getElementById(id);
 const screens = ["welcome","question","results"];
-let screen, scoreFile, scoreImageUrl, playerName, correctCount, level, questions, current, selected, revealed;
-const input = $("query");
+let screen, scoreFile, scoreImageUrl, playerName, correctCount, questions, current, selected, revealed;
+
 const folder = "assets/quizzes/personagens/";
 function showScreen(id, heading) {
   screen = id;
@@ -21,17 +21,12 @@ function shuffle(items) {
   return copy;
 }
 
-const normalize = value => value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
 const catalog = shows.flatMap(show => show.names.map(entry => {
-  const [name,...aliases] = entry.split("|");
-  const names = [name,...aliases];
-  const titles = [show.title,...show.aliases];
-  const terms = [...names,...titles];
-  return {name,show,label:name+" ("+show.title+")", names:names.map(normalize),
-    keys:[...new Set([...terms,...terms.flatMap(t=>t.split(/\s+/)),name+show.title].map(normalize).filter(Boolean))]};
+  const name = entry.split("|")[0];
+  return {name, show, label:name+" ("+show.title+")"};
 }));
 
-// A primeira opção é a resposta. As três seguintes entram em ambos os níveis de múltipla escolha.
+// A primeira opção é a resposta. As outras sete são alternativas.
 const rounds = [
   ["cabelo castanho ondulado","Luna Valente","Violetta Castillo","Cléo Sertori","Daisy O'Brian","Bia Urquiza","Rory Gilmore","Tori Vega","Elena Gilbert"],
   ["mão com um anel","Isabel Conklin","Taylor Jewel","Ruby Bell","Sarah Cameron","Elena Gilbert","Lydia Beaufort","Kiara Carrera","Ámbar Smith"],
@@ -43,39 +38,9 @@ const rounds = [
   return hits[0];
 })}));
 
-// Distância de edição com troca de letras vizinhas.
-function distance(a,b) {
-  let prev, row = Array.from({length:b.length+1},(_,i)=>i);
-  for(let i=1;i<=a.length;i++){
-    const next=[i];
-    for(let j=1;j<=b.length;j++){
-      next[j]=Math.min(row[j]+1,next[j-1]+1,row[j-1]+Number(a[i-1]!==b[j-1]));
-      if(i>1 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1]) next[j]=Math.min(next[j],prev[j-2]+1);
-    }
-    prev=row; row=next;
-  }
-  return row[b.length];
-}
-
-function rank(c,q) {
-  if(c.names.includes(q)) return 0;
-  if(c.keys.includes(q)) return 1;
-  if(c.keys.some(k=>k.startsWith(q))) return 2;
-  if(c.keys.some(k=>k.includes(q))) return 3;
-  const limit=q.length>=7?2:q.length>=3?1:0;
-  if(limit && c.keys.some(k=>k.length>=q.length-limit && distance(q,k.slice(0,q.length))<=limit)) return 4;
-  return Infinity;
-}
-
 function choose(c) {
   selected=c;
   $("confirm").disabled=!c;
-  if(level==="Difícil" && c) {
-    input.value=c.label;
-    $("choices").replaceChildren();
-    $("matches").textContent="Sua escolha: "+c.label;
-    $("confirm").focus();
-  }
 }
 
 function options(items) {
@@ -97,28 +62,32 @@ function options(items) {
   box.scrollTop=0;
 }
 
-input.oninput=()=>{
-  choose(null);
-  const q=normalize(input.value);
-  const hits=q?catalog.map(c=>({c,r:rank(c,q)})).filter(x=>isFinite(x.r))
-    .sort((a,b)=>a.r-b.r||a.c.name.localeCompare(b.c.name,"pt")):[];
-  options(hits.map(x=>x.c));
-  $("matches").textContent=!q?"":hits.length?"Selecione uma sugestão para confirmar.":"Nenhum resultado. Tente outra grafia ou o nome da série.";
-};
-$("play").onkeydown=e=>{
-  if(level!=="Difícil" || e.isComposing) return;
-  if(e.target===input && e.key==="Enter"){
-    e.preventDefault();
-    if(selected) $("confirm").click();
-    else $("choices").firstElementChild?.click();
+const viewer = $("viewer");
+const viewport = $("viewport");
+const large = $("large-photo");
+function setZoom(active) {
+  $("zoom").setAttribute("aria-pressed",String(active));
+  $("zoom").textContent = active ? "Ajustar à tela" : "Zoom 2×";
+  viewport.classList.toggle("magnified",active);
+  if (active) {
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth)/2;
+    viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight)/2;
   }
-  if(e.target!==input && !$("choices").contains(e.target)) return;
-  if(e.key==="ArrowDown" || e.key==="ArrowUp"){
-    e.preventDefault();
-    const next=e.target===input?$("choices").firstElementChild:e.key==="ArrowDown"?e.target.nextElementSibling:e.target.previousElementSibling||input;
-    next?.focus();
-  }
+}
+$("expand").onclick = () => {
+  const visible = $(revealed ? "full" : "hint");
+  large.src = visible.src;
+  large.alt = visible.alt;
+  setZoom(false);
+  viewer.showModal();
 };
+$("zoom").onclick = () => setZoom(!viewport.classList.contains("magnified"));
+large.onclick = $("zoom").onclick;
+$("close-viewer").onclick = () => viewer.close();
+viewer.onclick = e => {
+  if (e.target === viewer || e.target === viewport) viewer.close();
+};
+viewer.onclose = () => large.removeAttribute("src");
 
 function updateScore(){
   $("live-score").textContent=correctCount+(correctCount===1?" acerto":" acertos");
@@ -133,18 +102,13 @@ function startRound(){
   $("round-progress").max=questions.length;
   $("round-progress").value=current+1;
   updateScore();
-  $("mode").textContent="Nível "+level;
   $("flip").classList.remove("turned");
   $("hint").src=folder+"0-"+round.id+".png";
   $("hint").alt="Pista: "+round.detail;
   $("full").src=folder+"1-"+round.id+".png";
   $("full").setAttribute("aria-hidden","true");
   $("hint").removeAttribute("aria-hidden");
-  const hard=level==="Difícil";
-  $("search").hidden=!hard;
-  input.value="";
-  $("matches").textContent="";
-  options(hard?[]:shuffle(round.options.slice(0,level==="Fácil"?4:8)));
+  options(shuffle(round.options));
   showScreen("question","question-title");
 }
 
@@ -177,7 +141,6 @@ $("skip").onclick=()=>reveal(null);
 $("next-round").onclick=()=>{if(++current<questions.length) startRound();else showResults()};
 $("start-form").onsubmit=e=>{
   e.preventDefault();
-  level=e.target.elements.level.value;
   playerName=$("player-name").value.replace(/[\p{Cc}\p{Bidi_Control}]/gu,"").replace(/\s+/g," ").trim();
   questions=shuffle(rounds);
   current=correctCount=0;
@@ -245,7 +208,7 @@ function renderScoreCard(result) {
   if (result.name) text(result.name, 540, 470, 800, 62, "#fff8ed", 845);
   text(result.correct + "/" + result.total, 540, 707, 900, 238, "#ffb457", 790);
   text("ACERTOS", 540, 766, 800, 35, "#ffcf91", 790);
-  const count = "Nível " + result.level;
+  const count = Math.round(100 * result.correct / result.total) + "% de acertos";
   text(count, 540, 875, 800, 51, "#a5ea9c", 850);
   text(new URL(".", result.link).href.replace(/^https?:\/\//, "").replace(/\/$/, ""),
     540, 970, 600, 29, "#b9c9ba", 845);
@@ -284,17 +247,17 @@ function showResults() {
   $("total").textContent = correctCount + "/" + questions.length;
   $("result-player").textContent = playerName;
   $("result-player").hidden = !playerName;
-  $("accuracy").textContent = "Acertos · Nível " + level;
+  $("accuracy").textContent = "Acertos";
   $("share-status").textContent = "";
   $("share-copy").hidden = true;
   showScreen("results", "results-title");
-  prepareScoreCard({ name: playerName, level, correct: correctCount, total: questions.length, link: quizLink() });
+  prepareScoreCard({ name: playerName, correct: correctCount, total: questions.length, link: quizLink() });
 }
 
 async function shareScore() {
   const link = quizLink();
   const title = "Acerte o Personagem pela Parte do Corpo · AllanWoodTV";
-  const label = correctCount + " de " + questions.length + " no nível " + level;
+  const label = correctCount + " de " + questions.length;
   const lead = playerName ? playerName + " fez " : "Fiz ";
   const message = lead + label + " no quiz Acerte o Personagem pela Parte do Corpo do AllanWoodTV!";
   const payload = { title, text: message, url: link };

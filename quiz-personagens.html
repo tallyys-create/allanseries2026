@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="quiz-aberturas.css?v=3">
-  <link rel="stylesheet" href="quiz-personagens.css">
-  <script src="quiz-personagens.js?v=2" type="module"></script>
+  <link rel="stylesheet" href="quiz-personagens.css?v=2">
+  <script src="quiz-personagens.js?v=3" type="module"></script>
 </head>
 <body>
   <header class="site-bar">
@@ -36,16 +36,10 @@
         <h2>Como jogar</h2>
         <ol>
           <li>Observe a parte do corpo que ficou visível na foto.</li>
-          <li>Escolha um personagem ou, no difícil, digite o nome ou a série e selecione uma sugestão.</li>
+          <li>Toque na foto para ampliar e escolha uma das oito alternativas.</li>
           <li>Confirme para virar a carta. O placar mostra quantas você acertou.</li>
         </ol>
         <form id="start-form" class="start-form">
-          <fieldset>
-            <legend>Dificuldade</legend>
-            <label><input type="radio" name="level" value="Fácil" checked><b>Fácil</b><span>4 opções</span></label>
-            <label><input type="radio" name="level" value="Médio" ><b>Médio</b><span>8 opções</span></label>
-            <label><input type="radio" name="level" value="Difícil" ><b>Difícil</b><span>Digitar</span></label>
-          </fieldset>
           <label for="player-name">Nome ou apelido <span>(opcional)</span></label>
           <input id="player-name" name="player" type="text" maxlength="40" placeholder="Como você quer aparecer no placar?" autocomplete="nickname">
           <button class="primary" id="start" type="submit">▶ Jogar</button>
@@ -63,15 +57,13 @@
         <div class="photo"><div id="flip">
           <img id="hint" alt="Pista visual">
           <img id="full" alt="" aria-hidden="true">
-        </div></div>
+        </div>
+          <button id="expand" aria-haspopup="dialog" type="button">
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6 M6 10h8 M10 6v8"/></svg>Ampliar</span>
+          </button>
+        </div>
         <div id="play">
-          <p class="eyebrow" id="mode"></p>
           <h2 id="question-title" tabindex="-1">Quem é esse personagem?</h2>
-          <div id="search" hidden>
-            <label for="query">Busque pelo personagem ou pela série</label>
-            <input type="search" id="query" autocomplete="off" maxlength="90" placeholder="Ex. Cassandra" aria-controls="choices">
-            <p class="muted" id="matches" role="status"></p>
-          </div>
           <div id="choices"></div>
           <div class="confirm">
             <button class="quiet" id="skip">Não sei</button>
@@ -113,5 +105,14 @@
       </div>
     </section>
   </main>
+  <dialog id="viewer" aria-label="Imagem ampliada">
+    <div class="tools">
+      <button class="quiet" id="zoom" aria-pressed="false">Zoom 2×</button>
+      <button class="primary" id="close-viewer" autofocus>Fechar ×</button>
+    </div>
+    <div id="viewport" tabindex="0" aria-label="Área da foto">
+      <img id="large-photo" alt="">
+    </div>
+  </dialog>
 </body>
 </html>
