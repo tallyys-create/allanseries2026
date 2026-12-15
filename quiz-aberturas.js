@@ -270,6 +270,22 @@ function updateChoice() {
   $("confirm").disabled = !choice || !longest;
 }
 
+// Alterna a apresentação sem reiniciar a abertura nem recalcular o placar.
+function setDisplayMode(background) {
+  $("reveal").classList.toggle("cinema", background);
+  $("display-mode").textContent = background ? "Vídeo em janela" : "Vídeo ao fundo";
+}
+
+setDisplayMode(new URL(location.href).searchParams.get("exibicao") === "fundo");
+$("display-mode").addEventListener("click", () => {
+  const background = !$("reveal").classList.contains("cinema");
+  setDisplayMode(background);
+  const url = new URL(location.href);
+  if (background) url.searchParams.set("exibicao", "fundo");
+  else url.searchParams.delete("exibicao");
+  history.replaceState(history.state, "", url.href);
+});
+
 function reveal() {
   if (screen !== "question" || !choice || !longest) return;
   stopClip();

@@ -147,3 +147,41 @@ video { display: block; width: 100%; max-height: 67dvh; aspect-ratio: 16 / 9; ob
   .rules ol { gap: 6px; }
 }
 
+
+/* Prévia de abertura ao fundo. O mesmo player mantém os controles nativos. */
+.reveal-actions {display:flex;flex-wrap:wrap;gap:9px}
+body:has(#reveal.cinema:not([hidden])) .site-bar {
+  position:relative;z-index:3;background:linear-gradient(#08090be6,transparent);border-color:transparent;
+}
+#reveal.cinema {display:flex;align-items:flex-end;min-height:calc(100dvh - 66px - clamp(32px,6vw,84px));padding-bottom:max(86px,10dvh)}
+.cinema .video-wrap {position:fixed;inset:0;z-index:0;background:#09090b}
+.cinema #opening {width:100%;height:100%;max-height:none;object-fit:cover;border:0;border-radius:0;background:#09090b}
+.cinema #opening:fullscreen {object-fit:contain}
+.cinema .video-wrap::after {
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#050509df,transparent 76%),linear-gradient(0deg,#07070bb0,transparent 55%);
+}
+.cinema .reveal-copy {
+ display:grid;position:relative;z-index:1;width:min(610px,62vw);gap:12px;
+ text-shadow:0 2px 14px #000;pointer-events:none;
+}
+.cinema .reveal-actions {pointer-events:auto;margin-top:5px}
+.cinema #display-mode {background:#0b0b0dcc;color:#fff;border:1px solid #fff7}
+.cinema #verdict {font-size:clamp(.95rem,1.6vw,1.25rem);color:#c4ffbd}
+.cinema #verdict[data-correct=false] {color:#ffb19f}
+.cinema #answer-detail {color:#fff;font-size:1rem}
+.cinema #reveal-title {font-size:clamp(2rem,4.6vw,4.8rem);line-height:1.04}
+.cinema #earned {font-size:clamp(2.1rem,4vw,4rem)}
+.cinema #video-status {position:absolute;top:18%;right:5%;z-index:2;background:#09090bd9;color:white;padding:10px;border-radius:10px;pointer-events:none}
+@media(max-width:760px){
+ .reveal:not(.cinema) .reveal-actions {grid-row:6}
+ .cinema .reveal-copy {width:100%;gap:8px}
+ .cinema .video-wrap::after {background:linear-gradient(0deg,#060609f2 10%,#060609bb 37%,transparent 78%)}
+ .cinema #reveal-title {font-size:clamp(1.65rem,6vw,2.3rem)}
+ .cinema .reveal-actions button {font-size:.87rem;padding-inline:10px}
+}
+@media(max-height:530px){
+ #reveal.cinema {padding-bottom:72px}
+ .cinema .reveal-copy {gap:5px}
+ .cinema #reveal-title,.cinema #earned {font-size:1.6rem}
+}

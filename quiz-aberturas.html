@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="quiz-aberturas.css?v=3">
-  <script src="quiz-aberturas.js?v=5" type="module"></script>
+  <link rel="stylesheet" href="quiz-aberturas.css?v=4">
+  <script src="quiz-aberturas.js?v=6" type="module"></script>
 <link rel="stylesheet" href="tema.css?v=1">
 <script src="tema.js?v=1"></script>
 </head>
@@ -91,7 +91,10 @@
         <h2 id="reveal-title" tabindex="-1"></h2>
         <p id="answer-detail" class="muted"></p>
         <p id="earned" class="earned"></p>
-        <button id="next-round" class="primary" type="button">Próxima pergunta →</button>
+        <div class="reveal-actions">
+          <button id="next-round" class="primary" type="button">Próxima pergunta →</button>
+          <button id="display-mode" class="quiet" type="button">Vídeo ao fundo</button>
+        </div>
       </div>
       <div class="video-wrap">
         <video id="opening" controls playsinline preload="metadata" aria-label="Vídeo da abertura revelada"></video>
