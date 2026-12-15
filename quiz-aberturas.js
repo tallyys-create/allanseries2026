@@ -276,13 +276,17 @@ function setDisplayMode(background) {
   $("display-mode").textContent = background ? "Vídeo em janela" : "Vídeo ao fundo";
 }
 
-setDisplayMode(new URL(location.href).searchParams.get("exibicao") === "fundo");
+// A escolha inicial vale para toda a partida, mesmo ao girar o aparelho.
+const displayMode = new URL(location.href).searchParams.get("exibicao");
+const phone = navigator.userAgentData?.mobile === true ||
+  /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent) ||
+  matchMedia("(max-width: 760px), (pointer: coarse) and (max-height: 540px)").matches;
+setDisplayMode(displayMode === "fundo" || (displayMode !== "janela" && !phone));
 $("display-mode").addEventListener("click", () => {
   const background = !$("reveal").classList.contains("cinema");
   setDisplayMode(background);
   const url = new URL(location.href);
-  if (background) url.searchParams.set("exibicao", "fundo");
-  else url.searchParams.delete("exibicao");
+  url.searchParams.set("exibicao", background ? "fundo" : "janela");
   history.replaceState(history.state, "", url.href);
 });
 
