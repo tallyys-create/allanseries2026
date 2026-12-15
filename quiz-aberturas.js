@@ -62,7 +62,7 @@ async function loadQuiz() {
   $("start").disabled = true;
   try {
     const [data, seriesPage] = await Promise.all([
-      read(new URL("perguntas.json?v=4", MEDIA), "json"),
+      read(new URL("perguntas.json?v=5", MEDIA), "json"),
       read("series-2026-publico.html?v=20261210", "text"),
     ]);
     // O catálogo oficial continua na página de Séries, também usada pelo importador de imagens.
