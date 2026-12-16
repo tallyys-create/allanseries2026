@@ -523,5 +523,110 @@
     "audio": "2d5971437722.mp3",
     "video": "2d5971437722.mp4",
     "audioSeconds": 30
+  },
+  {
+    "answerId": "cavaleiros-do-zodiaco-lost-canvas",
+    "alternatives": [
+      "attack-on-titan",
+      "one-piece",
+      "sakura-card-captor",
+      "love-stage",
+      "miraculous",
+      "shadowhunters",
+      "fate-saga-winx"
+    ],
+    "audio": "e9fcb174e3fc.mp3",
+    "video": "e9fcb174e3fc.mp4",
+    "audioSeconds": 30
+  },
+  {
+    "answerId": "victorious",
+    "alternatives": [
+      "icarly",
+      "big-time-rush",
+      "hannah-montana-serie",
+      "glee",
+      "high-school-musical-the-series",
+      "kallys-mashup",
+      "julie-and-the-phantoms"
+    ],
+    "audio": "eb85a5e9e708.mp3",
+    "video": "eb85a5e9e708.mp4",
+    "audioSeconds": 30
+  },
+  {
+    "answerId": "miraculous",
+    "alternatives": [
+      "sakura-card-captor",
+      "ever-after-high",
+      "supergirl",
+      "fate-saga-winx",
+      "barbie-life-in-the-dreamhouse",
+      "grachi",
+      "h2o-meninas-sereias"
+    ],
+    "audio": "ede540561ebb.mp3",
+    "video": "ede540561ebb.mp4",
+    "audioSeconds": 30
+  },
+  {
+    "answerId": "totalmente-demais",
+    "alternatives": [
+      "malhacao-2002",
+      "malhacao-2018",
+      "rebelde-brasil",
+      "julie-e-os-fantasmas",
+      "de-volta-aos-15",
+      "cumplices-de-um-resgate",
+      "juacas"
+    ],
+    "audio": "0918f401e945.mp3",
+    "video": "0918f401e945.mp4",
+    "audioSeconds": 30
+  },
+  {
+    "answerId": "violetta",
+    "alternatives": [
+      "soy-luna",
+      "bia",
+      "kallys-mashup",
+      "club-57",
+      "chica-vampiro",
+      "grachi",
+      "la-banda"
+    ],
+    "audio": "51ad9df227ba.mp3",
+    "video": "51ad9df227ba.mp4",
+    "audioSeconds": 30
+  },
+  {
+    "answerId": "rebelde-mexico-2004",
+    "alternatives": [
+      "rebelde-brasil",
+      "rebelde-way-erreway",
+      "rebelde-netflix",
+      "la-banda",
+      "violetta",
+      "glee",
+      "kallys-mashup"
+    ],
+    "audio": "904f8076e6a8.mp3",
+    "video": "904f8076e6a8.mp4",
+    "audioSeconds": 30
+  },
+  {
+    "answerId": "rebelde-brasil",
+    "alternatives": [
+      "rebelde-mexico-2004",
+      "rebelde-way-erreway",
+      "rebelde-netflix",
+      "malhacao-2002",
+      "malhacao-2018",
+      "julie-e-os-fantasmas",
+      "cumplices-de-um-resgate"
+    ],
+    "audio": "213412f001f9.mp3",
+    "video": "213412f001f9.mp4",
+    "audioSeconds": 30
   }
 ]
