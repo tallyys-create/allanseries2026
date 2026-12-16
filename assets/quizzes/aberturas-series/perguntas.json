@@ -418,5 +418,110 @@
     "audio": "3d69846a0ae7.mp3",
     "video": "3d69846a0ae7.mp4",
     "audioSeconds": 30
+  },
+  {
+    "answerId": "zoomvivor",
+    "alternatives": [
+      "khemjira",
+      "garota-de-fora",
+      "alice-in-borderland",
+      "screen-queens",
+      "the-vampire-diaries",
+      "shadowhunters",
+      "cassandra"
+    ],
+    "audio": "c44892ecc145.mp3",
+    "video": "c44892ecc145.mp4",
+    "audioSeconds": 30
+  },
+  {
+    "answerId": "the-next-prince",
+    "alternatives": [
+      "cutie-pie",
+      "cutie-pie-2-you",
+      "khemjira",
+      "thame-e-po",
+      "mr-fanboy",
+      "duang-with-you",
+      "only-friends"
+    ],
+    "audio": "54e823ac6a3f.mp3",
+    "video": "54e823ac6a3f.mp4",
+    "audioSeconds": 30
+  },
+  {
+    "answerId": "mr-fanboy",
+    "alternatives": [
+      "thame-e-po",
+      "duang-with-you",
+      "cutie-pie",
+      "only-friends",
+      "the-next-prince",
+      "semantic-error",
+      "cutie-pie-2-you"
+    ],
+    "audio": "c20335d260bf.mp3",
+    "video": "c20335d260bf.mp4",
+    "audioSeconds": 30
+  },
+  {
+    "answerId": "only-friends",
+    "alternatives": [
+      "thame-e-po",
+      "mr-fanboy",
+      "semantic-error",
+      "duang-with-you",
+      "zoomvivor",
+      "cutie-pie",
+      "heartstopper"
+    ],
+    "audio": "329f413436fb.mp3",
+    "video": "329f413436fb.mp4",
+    "audioSeconds": 30
+  },
+  {
+    "answerId": "khemjira",
+    "alternatives": [
+      "zoomvivor",
+      "the-next-prince",
+      "garota-de-fora",
+      "cutie-pie",
+      "alice-in-borderland",
+      "shadowhunters",
+      "the-vampire-diaries"
+    ],
+    "audio": "e391e62ca264.mp3",
+    "video": "e391e62ca264.mp4",
+    "audioSeconds": 30
+  },
+  {
+    "answerId": "kallys-mashup",
+    "alternatives": [
+      "violetta",
+      "bia",
+      "soy-luna",
+      "julie-e-os-fantasmas",
+      "grachi",
+      "club-57",
+      "victorious"
+    ],
+    "audio": "9fc8d8231df8.mp3",
+    "video": "9fc8d8231df8.mp4",
+    "audioSeconds": 20.111
+  },
+  {
+    "answerId": "julie-e-os-fantasmas",
+    "alternatives": [
+      "julie-and-the-phantoms",
+      "kallys-mashup",
+      "cumplices-de-um-resgate",
+      "rebelde-brasil",
+      "grachi",
+      "chica-vampiro",
+      "bia"
+    ],
+    "audio": "2d5971437722.mp3",
+    "video": "2d5971437722.mp4",
+    "audioSeconds": 30
   }
 ]
