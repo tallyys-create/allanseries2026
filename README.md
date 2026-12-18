@@ -1,20 +1,7 @@
-# AllanWoodTV — Tribunal de Tiers
+# AllanWoodTV · Quizzes
 
-Portal público com versões separadas para o Allan e os telespectadores.
+Portal independente de quizzes, separado das tiers e do Melhores do Ano. Branch `quizzes`. Site estático em `public/`; `npx wrangler deploy` publica apenas este projeto.
 
-- Página inicial: `index.html`
-- Tier oficial de Séries 2026: `series-2026.html`
-- Tier do público: `series-2026-publico.html`
-- Estilos globais para todas as tiers presentes e futuras: `tier-global.css`
-
-## Pôsteres e cenas
-
-Para cada série, use apenas **`assets/series/<id>/poster.webp`**. O mesmo arquivo aparece na miniatura do catálogo, dentro da categoria e na ficha da série. **Não crie `poster-mini.webp`.** Caso não exista o pôster local, o site tenta a imagem externa cadastrada na ficha.
-
-As cenas ficam em **`assets/series/<id>/cenas/`** e podem ser vistas em tela ampliada com setas e navegação por toque. O índice `assets/series/INDICE.csv` indica as pastas das séries.
-
-A opção **Extragrandes** amplia capas sem modificar os vereditos já salvos.
-
-## Organização
-
-As melhorias globais de interface devem ser aplicadas às duas versões de cada tier. Preferências visuais e rankings do Allan e do público permanecem separados.
+- Aberturas: 42 rodadas, catálogo próprio (`catalogo-series.json`).
+- Parte do Corpo: 17 rodadas ativas, oito opções; questão 6 desativada pois a foto de resposta da Cassandra está duplicada com a nº 13. Aguardando correção.
+- Imagens originais das quatro primeiras questões em PNG, as novas em WebP para reduzir tempo de carregamento.
