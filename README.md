@@ -18,3 +18,7 @@ A opção **Extragrandes** amplia capas sem modificar os vereditos já salvos.
 ## Organização
 
 As melhorias globais de interface devem ser aplicadas às duas versões de cada tier. Preferências visuais e rankings do Allan e do público permanecem separados.
+
+## Quizzes
+
+Os quizzes agora moram no projeto independente https://github.com/tallyys-create/quizzes e estão publicados em https://quizzes.allanwoodtv.workers.dev. As URLs antigas redirecionam para o novo portal. Os arquivos legados foram preservados no histórico.
